@@ -11,16 +11,25 @@
     } from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import HTML from "@Core/Html/Html";
+    import FRegionalPricing from "@Content/Features/Store/Common/FRegionalPricing.svelte";
+    import type {StoreItem_PurchaseOption} from "@Protobufs/Compiled/proto.bundle";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
     import external from "@Content/externalLink";
 
     interface Props {
         data: TPriceOverview,
+        regional?: {
+            user: UserInterface,
+            countries: string[],
+            prices: Map<string, StoreItem_PurchaseOption.$Properties>
+        },
         marginTop?: string,
         marginBottom?: string
     }
 
     let {
         data,
+        regional = undefined,
         marginTop,
         marginBottom
     }: Props = $props();
@@ -34,48 +43,56 @@
 
 
 <div class="itad-pricing" style:margin-top={marginTop} style:margin-bottom={marginBottom}>
-    {#if data.current}
-        <a href={data.urls.info} {@attach external}>{L(__pricing_lowestPrice)}</a>
+    <div class="prices">
+        {#if data.current}
+            <a href={data.urls.info} {@attach external}>{L(__pricing_lowestPrice)}</a>
 
-        <span class="price">
-            <PriceWithAlt price={data.current.price} />
-        </span>
+            <span class="price">
+                <PriceWithAlt price={data.current.price} />
+            </span>
 
-        <a href={data.current.url} class="main" {@attach external}>
-            {#if data.current.cut > 0}
-                <span class="cut">-{data.current.cut}%</span>
-            {/if}
+            <a href={data.current.url} class="main" {@attach external}>
+                {#if data.current.cut > 0}
+                    <span class="cut">-{data.current.cut}%</span>
+                {/if}
 
-            {#if data.current.voucher}
-                <span class="voucher">{L(__pricing_withVoucher, {"voucher": data.current.voucher})}</span>
-            {/if}
+                {#if data.current.voucher}
+                    <span class="voucher">{L(__pricing_withVoucher, {"voucher": data.current.voucher})}</span>
+                {/if}
 
-            {@html L(__pricing_store, {"store": HTML.escape(data.current.shop.name)})}
-            {#if currentDrms.length > 0}
-                <span class="drm">({currentDrms.join(", ")})</span>
-            {/if}
-        </a>
-    {/if}
+                {@html L(__pricing_store, {"store": HTML.escape(data.current.shop.name)})}
+                {#if currentDrms.length > 0}
+                    <span class="drm">({currentDrms.join(", ")})</span>
+                {/if}
+            </a>
+        {/if}
 
-    {#if data.lowest}
-        <a href={data.urls.history} {@attach external}>{L(__pricing_historicalLow)}</a>
+        {#if data.lowest}
+            <a href={data.urls.history} {@attach external}>{L(__pricing_historicalLow)}</a>
 
-        <span class="price">
-            <PriceWithAlt price={data.lowest.price} />
-        </span>
+            <span class="price">
+                <PriceWithAlt price={data.lowest.price} />
+            </span>
 
-        <div class="main">
-            {#if data.lowest.cut > 0}
-                <span class="cut">-{data.lowest.cut}%</span>
-            {/if}
-            {@html L(__pricing_store, {"store": HTML.escape(data.lowest.shop.name)})}
-            {new Date(data.lowest.timestamp).toLocaleDateString()}
+            <div class="main">
+                {#if data.lowest.cut > 0}
+                    <span class="cut">-{data.lowest.cut}%</span>
+                {/if}
+                {@html L(__pricing_store, {"store": HTML.escape(data.lowest.shop.name)})}
+                {new Date(data.lowest.timestamp).toLocaleDateString()}
+            </div>
+        {/if}
+
+        {#if data.bundled}
+            <a href={data.urls.info} {@attach external}>{L(__pricing_bundled)}</a>
+            <div class="bundled">{L(__pricing_bundleCount, {"count": data.bundled})}</div>
+        {/if}
+    </div>
+
+    {#if regional}
+        <div class="regional-pricing">
+            <FRegionalPricing user={regional.user} countries={regional.countries} prices={regional.prices} embedded />
         </div>
-    {/if}
-
-    {#if data.bundled}
-        <a href={data.urls.info} {@attach external}>{L(__pricing_bundled)}</a>
-        <div class="bundled">{L(__pricing_bundleCount, {"count": data.bundled})}</div>
     {/if}
 </div>
 
@@ -105,12 +122,24 @@
         background-repeat: no-repeat;
         background-position: 9px center;
         background-size: 24px;
+        display: flex;
+        align-items: stretch;
+        gap: 15px;
+        white-space: nowrap;
+        line-height: 1.5;
+    }
+    .prices {
         display: grid;
         grid-template-columns: min-content min-content auto;
         grid-column-gap: 10px;
-        white-space: nowrap;
-        line-height: 1.5;
         align-items: baseline;
+        flex-grow: 1;
+    }
+    .regional-pricing {
+        flex-shrink: 0;
+        padding-left: 15px;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        align-self: center;
     }
     .main {
         white-space: normal;
