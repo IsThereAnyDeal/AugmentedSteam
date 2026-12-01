@@ -6,23 +6,28 @@ import Feature from "@Content/Modules/Context/Feature";
 import RequestData from "@Content/Modules/Data/RequestData";
 import HTML from "@Core/Html/Html";
 
+/**
+ * Makes game in "currently in game" status clickable
+ */
 export default class FInGameStoreLink extends Feature<CProfileHome> {
 
-    private gameNameNode: HTMLElement|null = null;
-
-    override isEnabled(): boolean {
-        if (this.context.isPrivateProfile) {
-            return false;
-        }
-
-        this.gameNameNode = document.querySelector<HTMLElement>(".profile_in_game_name");
-
-        return this.gameNameNode !== null
-            // Non-Steam game or private
-            && this.gameNameNode.textContent!.trim() !== "";
+    override async isEnabled(): Promise<boolean> {
+        // FIXME settings
+        return true;
     }
 
-    override async apply(): Promise<void> {
+    override async apply(): Promise<string|null> {
+        if (this.context.isPrivateProfile) {
+            return "Private profile";
+        }
+
+        const gameNameNode = document.querySelector<HTMLElement>(".profile_in_game_name");
+        if (gameNameNode === null
+            // Non-Steam game or private
+            || gameNameNode.textContent!.trim() === ""
+        ) {
+            return null;
+        }
 
         let appid: number|null = null;
 
@@ -50,21 +55,22 @@ export default class FInGameStoreLink extends Feature<CProfileHome> {
             }
         }
 
-        if (!appid) { return; }
+        if (!appid) {
+            throw new Error("Failed to find appid");
+        }
 
         // Find the text node and replace it to avoid removing the `.private_app_indicator` image
-        for (const n of this.gameNameNode!.childNodes) {
+        for (const n of gameNameNode.childNodes) {
             if (n.nodeType === Node.TEXT_NODE && n.textContent!.trim() !== "") {
-
-                HTML.beforeEnd(this.gameNameNode!,
-                    `<a href="//store.steampowered.com/app/${appid}/" target="_blank">
+                HTML.beforeEnd(gameNameNode,
+                    `<a href="https://store.steampowered.com/app/${appid}/" target="_blank">
                         <span data-tooltip-text="${L(__viewInStore)}">${n.textContent}</span>
                     </a>`);
 
                 n.remove();
-
                 break;
             }
         }
+        return null;
     }
 }

@@ -11,6 +11,7 @@ import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import communityFeatures from "@Content/Features/Community/communityFeatures";
 import FProfileStoreLinks from "@Content/Features/Community/ProfileHome/FProfileStoreLinks";
 import FProfileDropdownOptions from "@Content/Features/Community/ProfileHome/FProfileDropdownOptions";
+import FInGameStoreLink from "@Content/Features/Community/ProfileHome/FInGameStoreLink";
 
 export default class CProfileHome extends Context {
 
@@ -110,7 +111,7 @@ export async function run(): Promise<void> {
             FCustomBackground,
             FProfileStoreLinks,
             FProfileDropdownOptions,
-//            FInGameStoreLink,
+            FInGameStoreLink,
 //            FCustomStyle,
 //            FTwitchShowcase,
 //            FChatDropdownOptions,
