@@ -707,13 +707,6 @@ video.highlight_movie:hover + .html5_video_overlay {
   line-height: 48px;
 }
 
-/***************************************
- * Friend activity page
- * FAchievementLink
- **************************************/
-.es-ach-link:hover {
-  text-decoration: none;
-}
 
 /***************************************
  * Friend activity page

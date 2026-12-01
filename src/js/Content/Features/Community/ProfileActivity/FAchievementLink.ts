@@ -1,17 +1,23 @@
 import AppId from "@Core/GameId/AppId";
-import type CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
+import CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
 import Feature from "@Content/Modules/Context/Feature";
 import HTML from "@Core/Html/Html";
 import type {ASEvent} from "@Content/Modules/Events/ASEventHandler";
+import "./FAchievementLink.css";
 
 export default class FAchievementLink extends Feature<CProfileActivity> {
 
-    override apply(): void {
-        this.callback();
-        this.context.onContent.subscribe((e: ASEvent<HTMLElement>) => this.callback(e.data))
+    override async isEnabled(): Promise<boolean> {
+        // FIXME setting
+        return true;
     }
 
-    callback(parent: Document|HTMLElement = document) {
+    override async apply(): Promise<string|null> {
+        this.context.onContent.subscribe((e: ASEvent<HTMLElement>) => this.#callback(e.data))
+        return null;
+    }
+
+    #callback(parent: Document|HTMLElement = document) {
 
         for (const node of parent.querySelectorAll(".blotter_daily_rollup_line")) {
 

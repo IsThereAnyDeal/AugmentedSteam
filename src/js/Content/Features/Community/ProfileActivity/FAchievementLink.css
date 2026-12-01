@@ -1,0 +1,24 @@
+
+.es-ach-link {
+    display: inline-block;
+
+    & img {
+        transition: transform 100ms ease;
+    }
+    &:hover {
+        text-decoration: none;
+
+        & img:has(+ img:hover) {
+            transform: translateY(-2px);
+        }
+
+        & img:hover {
+            transform: translateY(-4px);
+        }
+
+        & img:hover + img {
+            transform: translateY(-3px);
+        }
+    }
+}
+
