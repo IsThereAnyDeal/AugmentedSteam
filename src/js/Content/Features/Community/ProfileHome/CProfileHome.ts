@@ -9,6 +9,7 @@ import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import communityFeatures from "@Content/Features/Community/communityFeatures";
+import FProfileStoreLinks from "@Content/Features/Community/ProfileHome/FProfileStoreLinks";
 
 export default class CProfileHome extends Context {
 
@@ -106,7 +107,7 @@ export async function run(): Promise<void> {
             FWishlistProfileLink,
 //            FSupporterBadges,
             FCustomBackground,
-//            FProfileStoreLinks,
+            FProfileStoreLinks,
 //            FProfileDropdownOptions,
 //            FInGameStoreLink,
 //            FCustomStyle,
