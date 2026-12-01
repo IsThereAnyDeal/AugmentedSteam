@@ -2,7 +2,7 @@ import Environment from "@Core/Environment";
 
 export default class CookieReader {
 
-    private static cache: Map<string, string>|null;
+    private static cache: Map<string, string>|null = null;
 
     private static load(): void {
         this.cache = new Map<string, string>();

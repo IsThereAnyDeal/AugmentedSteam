@@ -709,15 +709,6 @@ video.highlight_movie:hover + .html5_video_overlay {
 
 
 /***************************************
- * Friend activity page
- * FToggleComments
- **************************************/
-.as_comments_toggle {
-  float: right;
-  margin-right: 6px;
-}
-
-/***************************************
  * Market home
  * FMarketLowestPrice
  **************************************/

@@ -9,6 +9,7 @@ import FHighlightFriendsActivity from "@Content/Features/Community/ProfileActivi
 import FEarlyAccessProfile from "@Content/Features/Community/ProfileActivity/FEarlyAccessProfile";
 import FAchievementLink from "@Content/Features/Community/ProfileActivity/FAchievementLink";
 import FReplaceCommunityHubLinks from "@Content/Features/Community/ProfileActivity/FReplaceCommunityHubLinks";
+import FToggleComments from "@Content/Features/Community/ProfileActivity/FToggleComments";
 
 export default class CProfileActivity extends Context {
 
@@ -54,7 +55,7 @@ export async function run(): Promise<void> {
         FEarlyAccessProfile,
         FAchievementLink,
         FReplaceCommunityHubLinks,
-//        FToggleComments,
+        FToggleComments,
 //        FPatchBlotterFunc,
     ]);
 }

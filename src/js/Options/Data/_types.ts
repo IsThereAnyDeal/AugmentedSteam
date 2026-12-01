@@ -132,7 +132,7 @@ export interface SettingsSchema {
         | "reviews",
     showallstats: boolean,
     replacecommunityhublinks: boolean,
-    hideannouncementcomments: boolean,
+    hideannouncementcomments: boolean|null,
     showachinstore: boolean,
     hideactivelistings: boolean,
     showlowestmarketprice: boolean,

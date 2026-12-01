@@ -120,7 +120,7 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     community_default_tab: "",
     showallstats: true,
     replacecommunityhublinks: false,
-    hideannouncementcomments: false,
+    hideannouncementcomments: null,
     showachinstore: true,
     hideactivelistings: false,
     showlowestmarketprice: true,
