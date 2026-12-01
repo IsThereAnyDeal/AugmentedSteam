@@ -1,37 +1,54 @@
 import AppId from "@Core/GameId/AppId";
-import type CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
+import CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
 import Feature from "@Content/Modules/Context/Feature";
 import type {ASEvent} from "@Content/Modules/Events/ASEventHandler";
-import HighlightsTagsUtils from "@Content/Modules/Highlights/HighlightsTagsUtils";
+import HighlightsTagsUtils2, {EHighlightStyle} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
 
 export default class FHighlightFriendsActivity extends Feature<CProfileActivity> {
 
-    override apply(): void {
-        this.callback();
-        this.context.onContent.subscribe((e: ASEvent<HTMLElement>) => this.callback(e.data))
+    #highlighter: HighlightsTagsUtils2;
+
+    constructor(context: CProfileActivity) {
+        super(context);
+
+        this.#highlighter = new HighlightsTagsUtils2();
     }
 
-    callback(parent: Document|HTMLElement = document) {
+    override async isEnabled(): Promise<boolean> {
+        return this.#highlighter.isEnabled();
+    }
 
-        const excluded = [
-            ".blotter_gamepurchase_logo", // Images of your friends' game purchases
-            "[id^='dynamiclink_']", // Dynamic links (the first 10 store links in posts are replaced with iframes and may cause errors due to race conditions)
-            "[href*='/announcements/detail/']", // Announcement header links
-        ].join(",");
+    override async apply(): Promise<string|null> {
+        this.#highlighter.insertStyles();
+        this.context.onContent.subscribe((e: ASEvent<HTMLElement>) => this.#callback(e.data))
+        return null;
+    }
 
-        // Exclude game logos from highlighting too
-        let nodes: HTMLAnchorElement[] = [];
+    async #callback(parent: Document|HTMLElement = document): Promise<void> {
 
-        for (let link of parent.querySelectorAll<HTMLAnchorElement>(`.blotter_block :not(.gameLogo) > a[href]:not(${excluded})`)) {
-            if ((AppId.fromElement(link) !== null && link.childElementCount <= 1)
-                // https://github.com/IsThereAnyDeal/AugmentedSteam/pull/470#pullrequestreview-284928257
-                && (link.childElementCount !== 1 || !link.closest(".vote_header"))
-                && (!link.closest(".blotter_viewallcomments_container")) // prevent highlighting "View all x comments"
-            ) {
-                nodes.push(link);
+        const appids: Set<number> = new Set<number>();
+        const linkNodes: Array<[AppId, HTMLAnchorElement]> = [];
+
+        for (const link of parent.querySelectorAll<HTMLAnchorElement>(".blotter_block :not(.gameLogo) > a[href*=\"/app/\"]:not(:has(img))")) {
+            const appid = AppId.fromUrl(link.href);
+            if (appid === null) {
+                continue;
             }
+
+            if (link.childElementCount > 0) {
+                continue;
+            }
+
+            const o = new AppId(appid);
+            appids.add(o.number);
+            linkNodes.push([o, link]);
         }
 
-        HighlightsTagsUtils.highlightAndTag(nodes);
+        const highlightMap = await this.#highlighter.query([...appids].map(value => new AppId(value)));
+        for (const [appid, node] of linkNodes) {
+            const setup = highlightMap.get(appid.string);
+            this.#highlighter.highlight(setup?.h, EHighlightStyle.Color, node);
+            this.#highlighter.tags(setup?.t, node);
+        }
     }
 }

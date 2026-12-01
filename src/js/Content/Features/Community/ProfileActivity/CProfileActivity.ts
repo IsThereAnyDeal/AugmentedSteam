@@ -1,30 +1,19 @@
-import FEarlyAccess from "../../Common/FEarlyAccess";
-import FHideSpamComments from "../FHideSpamComments";
-import FHighlightFriendsActivity from "./FHighlightFriendsActivity";
-import FAchievementLink from "./FAchievementLink";
-import FReplaceCommunityHubLinks from "./FReplaceCommunityHubLinks";
-import FToggleComments from "./FToggleComments";
-import FPatchBlotterFunc from "./FPatchBlotterFunc";
-import CCommunityBase from "@Content/Features/Community/CCommunityBase";
-import ContextType from "@Content/Modules/Context/ContextType";
 import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 import EarlyAccessUtils from "@Content/Modules/EarlyAccess/EarlyAccessUtils";
 import SpamComments from "@Content/Modules/Community/SpamComments";
-import type {ContextParams} from "@Content/Modules/Context/Context";
+import Context, {type ContextParams} from "@Content/Modules/Context/Context";
+import {bootstrapLegacy, features} from "@Content/bootstrap";
+import commonFeatures from "@Content/Features/Common/_commonFeatures";
+import communityFeatures from "@Content/Features/Community/communityFeatures";
+import FHighlightFriendsActivity from "@Content/Features/Community/ProfileActivity/FHighlightFriendsActivity";
+import FEarlyAccessProfile from "@Content/Features/Community/ProfileActivity/FEarlyAccessProfile";
 
-export default class CProfileActivity extends CCommunityBase {
+export default class CProfileActivity extends Context {
 
     public readonly onContent: ASEventHandler<HTMLElement> = new ASEventHandler<HTMLElement>();
 
     constructor(params: ContextParams) {
-
-        super(params, ContextType.PROFILE_ACTIVITY, [
-            FHighlightFriendsActivity,
-            FAchievementLink,
-            FReplaceCommunityHubLinks,
-            FToggleComments,
-            FPatchBlotterFunc,
-        ]);
+        super(params);
 
         // Process newly added activity entries
         new MutationObserver(mutations => {
@@ -34,12 +23,36 @@ export default class CProfileActivity extends CCommunityBase {
                     return;
                 }
                 this.onContent.dispatch(node);
-                EarlyAccessUtils.show(this.language, node.querySelectorAll(".blotter_gamepurchase_logo, .gameLogoHolder_default"));
-                SpamComments.handleAllCommentThreads(node);
+                // SpamComments.handleAllCommentThreads(node);
             }
         }).observe(
             document.querySelector("#blotter_content")!,
             {"childList": true}
         );
     }
+}
+
+
+/**
+ * @contentScript
+ * @match *://steamcommunity.com/(id|profiles)/*\/home
+ * @match *://steamcommunity.com/(id|profiles)/*\/myactivity
+ * @match *://steamcommunity.com/(id|profiles)/*\/friendactivitydetail/*
+ * @match *://steamcommunity.com/(id|profiles)/*\/status/*
+ */
+export async function run(): Promise<void> {
+    const params = await bootstrapLegacy();
+
+    const context = new CProfileActivity(params);
+
+    await features(context, [
+        ...commonFeatures(),
+        ...communityFeatures(),
+        FHighlightFriendsActivity,
+        FEarlyAccessProfile,
+//        FAchievementLink,
+//        FReplaceCommunityHubLinks,
+//        FToggleComments,
+//        FPatchBlotterFunc,
+    ]);
 }
