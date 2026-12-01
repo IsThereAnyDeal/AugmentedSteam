@@ -16,40 +16,22 @@ import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import ContextType from "@Content/Modules/Context/ContextType";
 import EarlyAccessUtils from "@Content/Modules/EarlyAccess/EarlyAccessUtils";
 import HTMLParser from "@Core/Html/HtmlParser";
-import type {ContextParams} from "@Content/Modules/Context/Context";
+import Context, {type ContextParams} from "@Content/Modules/Context/Context";
+import {bootstrapLegacy, features} from "@Content/bootstrap";
+import commonFeatures from "@Content/Features/Common/_commonFeatures";
+import communityFeatures from "@Content/Features/Community/communityFeatures";
 
-export default class CProfileHome extends CCommunityBase {
+export default class CProfileHome extends Context {
 
-    public readonly steamId: string|null = null;
-    public readonly isPrivateProfile: boolean = true;
-    public readonly data: Promise<TProfileData|null> = Promise.resolve(null);
+    readonly steamId: string|null = null;
+    readonly isPrivateProfile: boolean = true;
+    readonly data: Promise<TProfileData|null> = Promise.resolve(null);
 
     constructor(params: ContextParams) {
+        super(params);
 
-        // Don't apply features if there's an error message (e.g. non-existent profile)
-        const hasFeatures = document.getElementById("message") === null;
-
-        super(params, ContextType.PROFILE_HOME, hasFeatures ? [
-            FCommunityProfileLinks,
-            FWishlistProfileLink,
-            FSupporterBadges,
-            FCustomBackground,
-            FProfileStoreLinks,
-            FProfileDropdownOptions,
-            FInGameStoreLink,
-            FCustomStyle,
-            FTwitchShowcase,
-            FChatDropdownOptions,
-            FViewSteamId,
-            FPinnedBackground,
-        ] : []);
-
-        if (!hasFeatures) {
-            return;
-        }
-
-        this.steamId = this.getSteamId();
         this.isPrivateProfile = document.body.classList.contains("private_profile");
+        this.steamId = this.#getSteamId();
         if (this.steamId) {
             this.data = AugmentedSteamApiFacade.getProfileData(this.steamId)
                 .catch(e => {
@@ -58,6 +40,7 @@ export default class CProfileHome extends CCommunityBase {
                 });
         }
 
+        /* TODO
         EarlyAccessUtils.show(this.language, document.querySelectorAll(".game_info_cap, .showcase_slot:not(.showcase_achievement)"));
 
         // Need to wait on custom background and style (LNY2020 may set the background) to be fetched and set
@@ -69,10 +52,11 @@ export default class CProfileHome extends CCommunityBase {
         this.dependency(FCustomStyle,
             [FCustomBackground, true]
         )
+         */
     }
 
-    private getSteamId(): string|null {
-        let steamId: string|null = null;
+    #getSteamId(): string|null {
+        let steamId: string|null;
 
         // Try to get steamid from the deprecated "report abuse" form (only appears when logged in)
         const node = document.querySelector<HTMLInputElement>("input[name=abuseID]");
@@ -89,4 +73,58 @@ export default class CProfileHome extends CCommunityBase {
 
         return steamId;
     }
+}
+
+
+/**
+ * @contentScript
+ * @match *://steamcommunity.com/(id|profiles)/*
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/home
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/myactivity
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/friendactivitydetail/*
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/status/*
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/games
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/followedgames
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/edit/*
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/badges
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/gamecards/*
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/friendsthatplay/*
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/friends[/*]
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/groups[/*]
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/following[/*]
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/inventory
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/stats/*
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/myworkshopfiles[/]?*browsefilter=mysubscriptions*
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/recommended
+ * @exclude *://steamcommunity.com/(id|profiles)/*\/reviews
+ */
+export async function run(): Promise<void> {
+    const params = await bootstrapLegacy();
+
+    // This regex can't be translated to a match pattern / glob combination in the manifest
+    const context = /^\/(?:id|profiles)\/[^/]+\/?$/.test(window.location.pathname)
+        ? new CProfileHome(params)
+        : new CCommunityBase(params);
+
+    // Don't apply features if there's an error message (e.g. non-existent profile)
+    const hasFeatures = document.getElementById("message") === null;
+
+    await features(context, [
+        ...commonFeatures(),
+        ...communityFeatures(),
+        ...(hasFeatures ? [
+            FCommunityProfileLinks,
+            FWishlistProfileLink,
+//            FSupporterBadges,
+//            FCustomBackground,
+//            FProfileStoreLinks,
+//            FProfileDropdownOptions,
+//            FInGameStoreLink,
+//            FCustomStyle,
+//            FTwitchShowcase,
+//            FChatDropdownOptions,
+//            FViewSteamId,
+//            FPinnedBackground,
+        ] : [])
+    ]);
 }

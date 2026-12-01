@@ -5,15 +5,17 @@ import {util} from "protobufjs";
 
 export const enum EOrigin {
     Store = "https://store.steampowered.com",
-    Community = "https://store.steampowered.com"
+    Community = "https://steamcommunity.com"
 }
 
 function WishlistService(user: UserInterface, origin: EOrigin = EOrigin.Store): Wishlist {
     return new Wishlist(async (method, requestData, callback) => {
         const url = new URL(`https://api.steampowered.com/IWishlistService/${method.name}/v1`);
-        url.searchParams.set("access_token", await user.getWebApiToken());
         url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
-        url.searchParams.set("origin", origin);
+        if (method.name !== "GetWishlistItemCount") {
+            url.searchParams.set("access_token", await user.getWebApiToken());
+            url.searchParams.set("origin", origin);
+        }
 
         const response = await fetch(url, {
             method: {

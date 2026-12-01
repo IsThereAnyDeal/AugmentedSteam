@@ -1,40 +1,46 @@
 import self_ from "./FCommunityProfileLinks.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
-import HTML from "@Core/Html/Html";
-import { mount } from "svelte";
+import {mount} from "svelte";
+import Settings from "@Options/Data/Settings";
+import {MountTargetError} from "@Core/Errors/Errors";
 
 export default class FCommunityProfileLinks extends Feature<CProfileHome> {
 
-    override isEnabled(): boolean {
-        return this.context.steamId !== null;
+    override async isEnabled(): Promise<boolean> {
+        // TODO refactor entire custom profiles
+        return Settings.profile_steamdbcalc
+            || Settings.profile_steamgifts
+            || Settings.profile_steamtrades
+            || Settings.profile_backpacktf
+            || Settings.profile_custom_link.some(link => link.enabled)
+            || Settings.profile_steamrepcn && (["schinese", "tchinese"].includes(this.context.language?.name ?? ""));
     }
 
-    override apply(): void {
-
-        const linksNode = document.querySelector(".profile_item_links");
-        if (linksNode) {
-            (mount(self_, {
-                            target: linksNode,
-                            props: {
-                                steamId: this.context.steamId!,
-                                clear: true,
-                                language: this.context.language?.name
-                            }
-                        }));
-        } else {
-            const rightColNode = document.querySelector(".profile_rightcol");
-            HTML.beforeEnd(rightColNode, `<div class="profile_item_links"></div>`);
-            HTML.afterEnd(rightColNode, '<div style="clear: both;"></div>');
-
-            (mount(self_, {
-                            target: document.querySelector(".profile_item_links")!,
-                            props: {
-                                steamId: this.context.steamId!,
-                                clear: false,
-                                language: this.context.language?.name
-                            }
-                        }));
+    override async apply(): Promise<string|null> {
+        if (this.context.steamId === null) {
+            return "Unknown SteamID";
         }
+
+        let wrap: boolean = false;
+        let target = document.querySelector(".profile_item_links");
+        if (!target) {
+            wrap = true;
+            target = document.querySelector(".profile_rightcol");
+        }
+        if (!target) {
+            throw new MountTargetError();
+        }
+
+        mount(self_, {
+            target,
+            props: {
+                steamId: this.context.steamId,
+                clear: true,
+                language: this.context.language?.name,
+                wrap
+            }
+        });
+        return null;
     }
 }
