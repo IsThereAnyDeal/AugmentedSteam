@@ -4,7 +4,13 @@ import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 
 export default class FPatchBlotterFunc extends Feature<CProfileActivity> {
 
-    override apply(): void {
+    override async isEnabled(): Promise<boolean> {
+        // FIXME setting
+        return true;
+    }
+
+    override async apply(): Promise<string|null> {
         DOMHelper.insertScript("scriptlets/Community/ProfileActivity/patchBlotter.js");
+        return null;
     }
 }
