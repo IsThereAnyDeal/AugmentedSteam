@@ -4,47 +4,44 @@ import HTML from "@Core/Html/Html";
 
 export default class FCustomBackground extends Feature<CProfileHome> {
 
-    private _bg: string = "";
-
     override async isEnabled(): Promise<boolean> {
+        // FIXME setting
+        return true;
+    }
+
+    override async apply(): Promise<string|null> {
+        if (this.context.isPrivateProfile) {
+            return "Private profile";
+        }
 
         if (window.location.hash.startsWith("#previewBackground")) {
             let hash: RegExpMatchArray|null = window.location.hash.match(/#previewBackground\/(\d+)\/([a-z0-9.]+)/i);
             let preview: string|null = null;
             if (hash) {
-                preview = `https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/items/${hash[1]}/${hash[2]}`;
+                preview = `https://shared.fastly.steamstatic.com/community_assets/images/items/${hash[1]}/${hash[2]}`;
             } else {
                 hash = window.location.hash.match(/#previewBackground\/(economy\/image\/.+)/);
                 if (hash) {
-                    preview = `https://community.fastly.steamstatic.com/${hash[1]}`;
+                    preview = `https://shared.fastly.steamstatic.com/${hash[1]}`;
                 }
             }
 
             if (preview) {
-                this._setProfileBg(preview);
-                return false;
+                this.#setProfileBg(preview);
+                return null;
             }
         }
 
-        if (this.context.isPrivateProfile) {
-            return false;
-        }
-
         const result = await this.context.data;
-        if (!result || !result.bg || !result.bg.img) {
-            return false;
+        if (result && result.bg && result.bg.img) {
+            this.#setProfileBg(`https://steamcommunity.com/economy/image/${result.bg.img}`);
+            return "No custom background set";
         }
 
-        this._bg = `https://steamcommunity.com/economy/image/${result.bg.img}`;
-        return true;
+        return null;
     }
 
-    override apply(): void {
-        this._setProfileBg(this._bg);
-    }
-
-    _setProfileBg(src: string) {
-
+    #setProfileBg(src: string): void {
         const isVideo = /(webm|mp4)$/.test(src);
         const profilePage = document.querySelector<HTMLElement>(".no_header.profile_page");
         const animatedBgContainer = document.querySelector<HTMLElement>(".profile_animated_background");
@@ -70,6 +67,15 @@ export default class FCustomBackground extends Feature<CProfileHome> {
             }
 
             profilePage.style.backgroundImage = `url(${src})`;
+            profilePage.style.backgroundRepeat = "";
+
+            const img = new Image();
+            img.onload = function() {
+                if (this.width < 1024) {
+                    profilePage.style.backgroundRepeat = "repeat";
+                }
+            }
+            img.src = src;
         }
 
         if (!profilePage.classList.contains("has_profile_background")) {

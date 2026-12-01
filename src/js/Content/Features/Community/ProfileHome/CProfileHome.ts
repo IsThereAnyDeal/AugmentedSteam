@@ -1,20 +1,9 @@
 import CCommunityBase from "../CCommunityBase";
 import FCommunityProfileLinks from "./FCommunityProfileLinks";
 import FWishlistProfileLink from "./FWishlistProfileLink";
-import FSupporterBadges from "./FSupporterBadges";
 import FCustomBackground from "./FCustomBackground";
-import FProfileStoreLinks from "./FProfileStoreLinks";
-import FProfileDropdownOptions from "./FProfileDropdownOptions";
-import FInGameStoreLink from "./FInGameStoreLink";
-import FCustomStyle from "./FCustomStyle";
-import FTwitchShowcase from "./FTwitchShowcase";
-import FChatDropdownOptions from "./FChatDropdownOptions";
-import FViewSteamId from "./FViewSteamId";
-import FPinnedBackground from "./FPinnedBackground";
 import type {TProfileData} from "@Background/Modules/AugmentedSteam/_types";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
-import ContextType from "@Content/Modules/Context/ContextType";
-import EarlyAccessUtils from "@Content/Modules/EarlyAccess/EarlyAccessUtils";
 import HTMLParser from "@Core/Html/HtmlParser";
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
@@ -116,7 +105,7 @@ export async function run(): Promise<void> {
             FCommunityProfileLinks,
             FWishlistProfileLink,
 //            FSupporterBadges,
-//            FCustomBackground,
+            FCustomBackground,
 //            FProfileStoreLinks,
 //            FProfileDropdownOptions,
 //            FInGameStoreLink,
