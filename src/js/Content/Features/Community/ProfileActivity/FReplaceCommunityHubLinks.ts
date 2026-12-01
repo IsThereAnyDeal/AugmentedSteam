@@ -4,16 +4,17 @@ import Settings from "@Options/Data/Settings";
 
 export default class FReplaceCommunityHubLinks extends Feature<CProfileActivity> {
 
-    override isEnabled(): boolean {
+    override async isEnabled(): Promise<boolean> {
         return Settings.replacecommunityhublinks;
     }
 
-    override apply(): void{
-        this.callback();
-        this.context.onContent.subscribe(e => this.callback(e.data))
+    override async apply(): Promise<string|null>{
+        this.#callback();
+        this.context.onContent.subscribe(e => this.#callback(e.data))
+        return null;
     }
 
-    callback(parent: HTMLElement|Document = document) {
+    #callback(parent: HTMLElement|Document = document) {
 
         const excluded = [
             ".bb_link", // User-provided links, i.e. links in announcements/comments
