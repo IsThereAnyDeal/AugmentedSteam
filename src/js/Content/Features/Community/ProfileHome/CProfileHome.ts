@@ -16,14 +16,18 @@ import FTwitchShowcase from "@Content/Features/Community/ProfileHome/FTwitchShow
 
 export default class CProfileHome extends Context {
 
-    readonly steamId: string|null = null;
-    readonly isPrivateProfile: boolean = true;
+    readonly steamId: string|null;
+    readonly isPrivateProfile: boolean;
+    readonly isOwnProfile: boolean;
+
     readonly data: Promise<TProfileData|null> = Promise.resolve(null);
 
     constructor(params: ContextParams) {
         super(params);
 
         this.isPrivateProfile = document.body.classList.contains("private_profile");
+        this.isOwnProfile = this.user.isSignedIn && window.location.pathname === this.user.profilePath;
+
         this.steamId = this.#getSteamId();
         if (this.steamId) {
             this.data = AugmentedSteamApiFacade.getProfileData(this.steamId)

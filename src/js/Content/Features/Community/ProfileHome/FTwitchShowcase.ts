@@ -13,7 +13,7 @@ export default class FTwitchShowcase extends Feature<CProfileHome> {
     }
 
     override async apply(): Promise<string|null> {
-        if (this.context.user.isSignedIn && window.location.pathname === this.context.user.profilePath) {
+        if (this.context.isOwnProfile) {
             return null;
         }
 

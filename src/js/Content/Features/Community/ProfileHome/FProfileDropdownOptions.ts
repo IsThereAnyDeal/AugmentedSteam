@@ -14,6 +14,10 @@ export default class FProfileDropdownOptions extends Feature<CProfileHome> {
     }
 
     override async apply(): Promise<string|null> {
+        if (this.context.isOwnProfile) {
+            return null;
+        }
+        
         const node = document.querySelector("#profile_action_dropdown .popup_body .profile_actions_follow");
         if (!node) {
             throw new MountTargetError();
@@ -21,7 +25,6 @@ export default class FProfileDropdownOptions extends Feature<CProfileHome> {
 
         // add nickname option for non-friends
         if (this.context.user.isSignedIn) {
-
             // Selects the "Add Friend" button (ID selector for unblocked, class selector for blocked users)
             if (document.querySelector("#btn_add_friend, .profile_header_actions > .btn_profile_action_disabled")) {
                 HTML.afterEnd(node,
