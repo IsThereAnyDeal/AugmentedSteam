@@ -1,65 +1,61 @@
-import {__twitch_nowStreaming, __twitch_viewers} from "@Strings/_strings";
-import {L} from "@Core/Localization/Localization";
+import self_ from "./FTwitchShowcase.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
 import Settings from "@Options/Data/Settings";
-import HTML from "@Core/Html/Html";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
+import {MountTargetError} from "@Core/Errors/Errors";
+import {mount} from "svelte";
 
 export default class FTwitchShowcase extends Feature<CProfileHome> {
 
-    override isEnabled(): boolean {
-        if (!Settings.profile_showcase_twitch) {
-            return false;
-        }
-
-        // Don't show our Twitch.tv showcase on our own profile
-        return !this.context.user.isSignedIn
-            || Settings.profile_showcase_own_twitch
-            || window.location.pathname !== this.context.user.profilePath;
+    override async isEnabled(): Promise<boolean> {
+        return Settings.profile_showcase_twitch;
     }
 
-    override async apply(): Promise<void> {
+    override async apply(): Promise<string|null> {
+        if (this.context.user.isSignedIn && window.location.pathname === this.context.user.profilePath) {
+            return null;
+        }
 
         let selector = ".profile_summary a[href*='twitch.tv/']";
         if (!Settings.profile_showcase_twitch_profileonly) {
             selector += ", .customtext_showcase a[href*='twitch.tv/']";
         }
         const search = document.querySelector<HTMLAnchorElement>(selector);
-        if (!search) { return; }
+        if (!search) {
+            return "No twitch link found";
+        }
 
         const m = search.href.match(/twitch\.tv\/(.+)/);
-        if (!m) { return; }
+        if (!m) {
+            return "No twitch link found";
+        }
 
         const twitchId = m[1]!.replace(/\//g, "");
 
         const data = await AugmentedSteamApiFacade.fetchTwitchStream(twitchId);
-        if (Array.isArray(data)) { return; }
+        if (Array.isArray(data)) {
+            return "Failed to fetch stream";
+        }
 
-        const channelUsername = data.user_name;
-        const channelUrl = search.href;
-        const channelGame = data.game;
-        const channelViewers = data.view_count;
-        const previewUrl = data.thumbnail_url
-            .replace("{width}", "636")
-            .replace("{height}", "358") + "?" + Math.random();
+        const target = document.querySelector(".profile_leftcol");
+        if (!target) {
+            throw new MountTargetError();
+        }
 
-        HTML.afterBegin(".profile_leftcol",
-            `<div class="profile_customization" id="es_twitch">
-                <div class="profile_customization_header">
-                    ${L(__twitch_nowStreaming, {"username": channelUsername})}
-                </div>
-                <a class="esi-stream" href="${channelUrl}">
-                    <div class="esi-stream__preview">
-                        <img src="${previewUrl}">
-                        <img src="//store.cloudflare.steamstatic.com/public/shared/images/apphubs/play_icon80.png" class="esi-stream__play">
-                        <div class="esi-stream__live">Live on <span class="esi-stream__twitch">Twitch</span></div>
-                    </div>
-                    <div class="esi-stream__title">
-                        <span class="live_stream_app">${channelGame}</span>
-                        <span class="live_steam_viewers">${channelViewers} ${L(__twitch_viewers)}</span>
-                    </div>
-                </a>
-            </div>`);
+        mount(self_, {
+            target,
+            anchor: target.firstElementChild ?? undefined,
+            props: {
+                username: data.user_name,
+                channelUrl: search.href,
+                previewUrl: data.thumbnail_url
+                    .replace("{width}", "652")
+                    .replace("{height}", "392") + "?" + Math.random(),
+                game: data.game,
+                viewers: data.view_count
+            }
+        });
+        return null;
     }
 }
