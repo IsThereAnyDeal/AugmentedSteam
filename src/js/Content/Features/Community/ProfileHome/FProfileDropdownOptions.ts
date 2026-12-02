@@ -17,7 +17,7 @@ export default class FProfileDropdownOptions extends Feature<CProfileHome> {
         if (this.context.isOwnProfile) {
             return null;
         }
-        
+
         const node = document.querySelector("#profile_action_dropdown .popup_body .profile_actions_follow");
         if (!node) {
             throw new MountTargetError();

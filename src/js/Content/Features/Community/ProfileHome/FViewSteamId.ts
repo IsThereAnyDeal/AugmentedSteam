@@ -3,42 +3,56 @@ import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileH
 import Feature from "@Content/Modules/Context/Feature";
 import Settings from "@Options/Data/Settings";
 import { mount } from "svelte";
+import {MountTargetError} from "@Core/Errors/Errors";
 
 export default class FViewSteamId extends Feature<CProfileHome> {
 
-    override isEnabled(): boolean {
-        return Settings.profile_steamid && this.context.steamId !== null;
+    override async isEnabled(): Promise<boolean> {
+        return Settings.profile_steamid;
     }
 
-    override apply(): void {
+    override async apply(): Promise<string|null> {
+        if (this.context.steamId === null) {
+            throw new Error("Failed to get steam ID");
+        }
 
-        const steamId = new SteamIdDetail(this.context.steamId!);
+        const steamId = new SteamIdDetail(this.context.steamId);
         const ids = [
+            steamId.id64,
             steamId.id2,
             steamId.id3,
-            steamId.id64,
             steamId.id64hex,
             `https://steamcommunity.com/profiles/${steamId.id64}`
         ];
 
+        const personaName = document.querySelector(".actual_persona_name")?.textContent?.trim() ?? "";
+
         const dropdown = document.querySelector("#profile_action_dropdown .popup_body.popup_menu");
         if (dropdown) {
             mount(self_, {
-                            target: dropdown,
-                            props: {ids}
-                        });
-        } else {
-            const actions = document.querySelector(".profile_header_actions");
-            if (actions) {
-                mount(self_, {
-                                    target: actions,
-                                    props: {
-                                        ids,
-                                        ownProfile: true
-                                    }
-                                });
-            }
+                target: dropdown,
+                props: {
+                    ids,
+                    personaName
+                }
+            });
+            return null;
         }
+
+        const actions = document.querySelector(".profile_header_actions");
+        if (actions) {
+            mount(self_, {
+                target: actions,
+                props: {
+                    ids,
+                    personaName,
+                    ownProfile: true
+                }
+            });
+            return null;
+        }
+
+        throw new MountTargetError();
     }
 }
 

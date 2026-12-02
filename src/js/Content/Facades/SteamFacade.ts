@@ -19,10 +19,12 @@ export default class SteamFacade {
 
     // dialogs
 
+    /** @deprecated */
     static showDialog(strTitle: string, strDescription: string, rgModalParams?: any): void {
         Messenger.call(MessageHandler.SteamFacade, "showDialog", [strTitle, strDescription, rgModalParams]);
     }
 
+    /** @deprecated */
     static showConfirmDialog(
         title: string,
         description: string,
@@ -45,6 +47,7 @@ export default class SteamFacade {
         ]);
     }
 
+    /** @deprecated */
     static showAlertDialog(
         strTitle: string,
         strDescription: string,
@@ -55,12 +58,14 @@ export default class SteamFacade {
         ]);
     }
 
+    /** @deprecated */
     static showBlockingWaitDialog(strTitle: string, strDescription: string): Promise<void> {
         return Messenger.get(MessageHandler.SteamFacade, "showBlockingWaitDialog", [
             strTitle, strDescription
         ]);
     }
 
+    /** @deprecated */
     static dismissActiveModal(id?: string): void {
         Messenger.call(MessageHandler.SteamFacade, "dismissActiveModal", [id]);
     }
