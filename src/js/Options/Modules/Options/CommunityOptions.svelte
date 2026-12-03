@@ -134,10 +134,6 @@
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.profile_pinned_bg}>{L(__options_profilePinnedBg)}</Toggle>
-    </OptionGroup>
-
-    <OptionGroup>
         <Toggle bind:value={$settings.profile_showcase_twitch}>{L(__options_profileShowcaseTwitch)}</Toggle>
         {#if $settings.profile_showcase_twitch}
             <SubOptions>

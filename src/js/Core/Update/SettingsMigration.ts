@@ -114,5 +114,9 @@ export default class SettingsMigration {
             await storage.remove("tag_coupon");
             await storage.remove("tag_coupon_color");
         }
+
+        if (oldVersion.isSameOrBefore("6.0.0")) {
+            await storage.remove("profile_pinned_bg");
+        }
     }
 }

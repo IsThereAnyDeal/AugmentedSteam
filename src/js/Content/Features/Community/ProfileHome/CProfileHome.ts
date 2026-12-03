@@ -124,7 +124,6 @@ export async function run(): Promise<void> {
             FTwitchShowcase,
             FBrowserChatButton,
             FViewSteamId,
-//            FPinnedBackground,
         ] : [])
     ]);
 }

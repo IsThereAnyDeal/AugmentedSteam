@@ -847,21 +847,6 @@ video.highlight_movie:hover + .html5_video_overlay {
   background: none !important;
 }
 
-/***************************************
- * User profiles
- * FPinnedBackground
- **************************************/
-.as_profile_static_background {
-  position: fixed;
-  min-width: 100%;
-  min-height: 100%;
-  width: auto;
-  height: auto;
-  background-position: center top;
-  background-repeat: no-repeat;
-  background-size: auto;
-}
-
 
 /* || SEARCH PAGE FILTERS */
 
