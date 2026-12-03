@@ -1,14 +1,15 @@
+import "./FPinnedBackground.css";
 import Feature from "@Content/Modules/Context/Feature";
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
 import Settings from "@Options/Data/Settings";
 
 export default class FPinnedBackground extends Feature<CProfileHome> {
 
-    override isEnabled(): boolean {
+    override async isEnabled(): Promise<boolean> {
         return Settings.profile_pinned_bg;
     }
 
-    override apply(): void {
+    override async apply(): Promise<string|null> {
 
         const animatedBgNode = document.querySelector<HTMLElement>(".profile_animated_background");
         if (animatedBgNode) {
@@ -32,5 +33,7 @@ export default class FPinnedBackground extends Feature<CProfileHome> {
                 profilePage.style.backgroundImage = "none";
             }
         }
+
+        return null;
     }
 }

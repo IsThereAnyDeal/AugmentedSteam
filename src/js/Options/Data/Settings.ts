@@ -161,6 +161,8 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     profile_showcase_twitch: true,
     profile_showcase_own_twitch: false,
     profile_showcase_twitch_profileonly: false,
+    profile_bg: "",
+    profile_bg_fetched: false,
 
     itad_disconnect_popup: true,
     itad_sync_library: true,

@@ -63,6 +63,11 @@ const map = {
         search: {
             container: "div._2GVSg8ucdBQ-"
         }
+    },
+    profile: {
+        settings: {
+            body: ".c43-A-W1A-c-"
+        }
     }
 }
 

@@ -166,6 +166,8 @@ export interface SettingsSchema {
     profile_showcase_twitch: boolean,
     profile_showcase_own_twitch: boolean,
     profile_showcase_twitch_profileonly: boolean,
+    profile_bg: string,
+    profile_bg_fetched: boolean, // only for backwards compatibility, remove later
 
     itad_disconnect_popup: boolean,
     itad_sync_library: boolean,

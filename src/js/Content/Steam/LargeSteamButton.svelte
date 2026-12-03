@@ -2,15 +2,16 @@
     import type {Snippet} from "svelte";
 
     interface Props {
+        disabled?: boolean,
         onclick: () => void,
         children: Snippet
     }
 
-    let { onclick, children }: Props = $props();
+    let { disabled=false, onclick, children }: Props = $props();
 </script>
 
 
-<button {onclick}>
+<button class={{disabled}} {onclick}>
     {@render children()}
 </button>
 
@@ -30,12 +31,16 @@
         line-height: 30px;
         padding: 0 15px;
 
-        &:hover {
+        &:not(.disabled):hover {
             text-decoration: none !important;
             color: #fff !important;
             background: #417a9b;
             background: -webkit-linear-gradient( 150deg, #417a9b 5%,#67c1f5 95%);
             background: linear-gradient( -60deg, #417a9b 5%,#67c1f5 95%);
+        }
+
+        &.disabled {
+            opacity: 0.4;
         }
     }
 </style>

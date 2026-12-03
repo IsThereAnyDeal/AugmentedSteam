@@ -1,6 +1,9 @@
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
 import Feature from "@Content/Modules/Context/Feature";
 import HTML from "@Core/Html/Html";
+import CustomBackground from "@Content/Features/Community/CustomBackground.svelte";
+import ApplyPreviewBackground from "@Content/Features/Community/ProfileHome/Components/ApplyPreviewBackground.svelte";
+import {mount} from "svelte";
 
 export default class FCustomBackground extends Feature<CProfileHome> {
 
@@ -13,36 +16,40 @@ export default class FCustomBackground extends Feature<CProfileHome> {
         if (this.context.isPrivateProfile) {
             return "Private profile";
         }
+        if (!this.context.isOwnProfile) {
+            return "Only works on your own profile";
+        }
 
-        if (window.location.hash.startsWith("#previewBackground")) {
-            let hash: RegExpMatchArray|null = window.location.hash.match(/#previewBackground\/(\d+)\/([a-z0-9.]+)/i);
-            let preview: string|null = null;
-            if (hash) {
-                preview = `https://shared.fastly.steamstatic.com/community_assets/images/items/${hash[1]}/${hash[2]}`;
-            } else {
-                hash = window.location.hash.match(/#previewBackground\/(economy\/image\/.+)/);
-                if (hash) {
-                    preview = `https://shared.fastly.steamstatic.com/${hash[1]}`;
-                }
-            }
+        const bg = new CustomBackground();
+        await bg.tryMigrate(this.context.user.steamId);
+        bg.fromSettings();
 
-            if (preview) {
-                this.#setProfileBg(preview);
-                return null;
+        if (window.location.hash.startsWith("#previewBackground/")) {
+            bg.fromPath(window.location.hash.replace("#previewBackground/", ""));
+
+            if (bg.hasBg) {
+                mount(ApplyPreviewBackground, {
+                    target: document.body,
+                    props: {
+                        onsave: () => {
+                            bg.save();
+                            window.location.hash = "";
+                            window.location.reload();
+                        }
+                    }
+                });
             }
         }
 
-        const result = await this.context.data;
-        if (result && result.bg && result.bg.img) {
-            this.#setProfileBg(`https://steamcommunity.com/economy/image/${result.bg.img}`);
-            return "No custom background set";
+        if (bg.hasBg) {
+            this.#setProfileBg(bg);
+            return null;
         }
 
-        return null;
+        return "No custom background set";
     }
 
-    #setProfileBg(src: string): void {
-        const isVideo = /(webm|mp4)$/.test(src);
+    async #setProfileBg(bg: CustomBackground): Promise<void> {
         const profilePage = document.querySelector<HTMLElement>(".no_header.profile_page");
         const animatedBgContainer = document.querySelector<HTMLElement>(".profile_animated_background");
 
@@ -50,13 +57,13 @@ export default class FCustomBackground extends Feature<CProfileHome> {
             return;
         }
 
-        if (isVideo) {
+        if (bg.isVideo) {
             if (animatedBgContainer) {
-                animatedBgContainer.querySelector<HTMLVideoElement>("video")!.src = src;
+                animatedBgContainer.querySelector<HTMLVideoElement>("video")!.src = bg.url;
             } else {
                 HTML.afterBegin(profilePage,
                     `<div class="profile_animated_background">
-                        <video playsinline autoplay muted loop src="${src}"></video>
+                        <video playsinline autoplay muted loop src="${bg.url}"></video>
                     </div>`);
 
                 profilePage.style.backgroundImage = "none";
@@ -66,16 +73,8 @@ export default class FCustomBackground extends Feature<CProfileHome> {
                 animatedBgContainer.remove(); // Animated BGs will interfere with static BGs
             }
 
-            profilePage.style.backgroundImage = `url(${src})`;
-            profilePage.style.backgroundRepeat = "";
-
-            const img = new Image();
-            img.onload = function() {
-                if (this.width < 1024) {
-                    profilePage.style.backgroundRepeat = "repeat";
-                }
-            }
-            img.src = src;
+            profilePage.style.backgroundImage = `url(${bg.url})`;
+            profilePage.style.backgroundRepeat = (await bg.isTiled) ? "repeat" : "";
         }
 
         if (!profilePage.classList.contains("has_profile_background")) {

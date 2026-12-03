@@ -1,23 +1,29 @@
-import CCommunityBase from "../CCommunityBase";
 import FBackgroundSelection from "./FBackgroundSelection";
-import FStyleSelection from "./FStyleSelection";
-import ContextType from "@Content/Modules/Context/ContextType";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import type {TProfileData} from "@Background/Modules/AugmentedSteam/_types";
-import type {ContextParams} from "@Content/Modules/Context/Context";
+import Context, {type ContextParams} from "@Content/Modules/Context/Context";
+import {bootstrapLegacy, features} from "@Content/bootstrap";
+import commonFeatures from "@Content/Features/Common/_commonFeatures";
+import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
+import dynamicNode from "@Content/Modules/DOM/DynamicNode";
 
-export default class CProfileEdit extends CCommunityBase {
+export const enum CurrentPage {
+    Other,
+    Background,
+    Theme
+}
 
-    public readonly root: HTMLElement|null = null;
-    public readonly steamId: string;
-    public readonly data : Promise<TProfileData|null>;
+export default class CProfileEdit extends Context {
+
+    readonly root: HTMLElement|null = null;
+    readonly steamId: string;
+    readonly data : Promise<TProfileData|null>;
+
+    readonly navEvent: ASEventHandler<void>;
+    currentPage: CurrentPage = CurrentPage.Other;
 
     constructor(params: ContextParams) {
-
-        super(params, ContextType.PROFILE_EDIT, [
-            FBackgroundSelection,
-            FStyleSelection,
-        ]);
+        super(params);
 
         this.root = document.querySelector("#react_root");
         this.steamId = this.user.steamId;
@@ -26,30 +32,66 @@ export default class CProfileEdit extends CCommunityBase {
                 console.error(e);
                 return null;
             });
+
+        this.navEvent = new ASEventHandler<void>();
     }
 
-    override async applyFeatures(): Promise<void> {
+    #setCurrentPage(sideBarNode: HTMLElement): void {
+        const backgroundPage = sideBarNode.querySelector('[href$="/edit/background"].active');
+        if (backgroundPage && this.currentPage != CurrentPage.Background) {
+            this.currentPage = CurrentPage.Background;
+            this.navEvent.dispatch();
+            return;
+        }
+
+        const themePage = sideBarNode.querySelector('[href$="/edit/theme"].active');
+        if (themePage && this.currentPage != CurrentPage.Theme) {
+            this.currentPage = CurrentPage.Theme;
+            this.navEvent.dispatch();
+            return;
+        }
+    }
+
+    async observe(): Promise<void> {
         if (!this.root) {
             throw new Error("React root not found");
         }
 
-        let sideBarNode = document.querySelector('[href$="/edit/info"]');
-        if (!sideBarNode) {
-            await new Promise<void>(resolve => {
-                new MutationObserver((_, observer) => {
-                    sideBarNode = document.querySelector('[href$="/edit/info"]');
-                    if (sideBarNode) {
-                        observer.disconnect();
-                        resolve();
-                    }
-                }).observe(this.root!, {"childList": true, "subtree": true});
-            });
-        }
+        const root = this.root;
+        const sideBarNode = (await dynamicNode({
+            selector: () => root.querySelector<HTMLElement>('[href$="/edit/info"]'),
+            timeout: 0
+        })).parentElement!;
 
-        await super.applyFeatures();
+        this.#setCurrentPage(sideBarNode);
 
         new MutationObserver(() => {
-            document.dispatchEvent(new CustomEvent("as_profileNav"));
-        }).observe(sideBarNode!.parentElement!, {"subtree": true, "attributeFilter": ["class"]});
+            this.#setCurrentPage(sideBarNode);
+
+            if (this.currentPage != CurrentPage.Other) {
+                this.currentPage = CurrentPage.Other;
+                this.navEvent.dispatch();
+            }
+        }).observe(sideBarNode, {
+            subtree: true,
+            attributeFilter: ["class"]
+        });
     }
+}
+
+
+/**
+* @contentScript
+* @match *://steamcommunity.com/(id|profiles)/*\/edit/*
+*/
+export async function run(): Promise<void> {
+    const params = await bootstrapLegacy();
+    const context = new CProfileEdit(params);
+    context.observe();
+
+    await features(context, [
+        ...commonFeatures(),
+        FBackgroundSelection,
+//        FStyleSelection,
+    ]);
 }
