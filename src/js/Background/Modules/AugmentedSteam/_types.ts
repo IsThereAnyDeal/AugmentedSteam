@@ -84,17 +84,10 @@ interface TBundleGame {
     mature: boolean
 }
 
+// TODO deprecated, remove when we fully migrate server backgrounds in future versions
 export interface TProfileData {
-    badges: Array<{
-        title: string,
-        img: string,
-        link?: string
-    }>,
-    steamrep: Array<string>
-    style: string|null
     bg: {
-        img: string|null,
-        appid: number|null
+        img: string|null
     }
 }
 

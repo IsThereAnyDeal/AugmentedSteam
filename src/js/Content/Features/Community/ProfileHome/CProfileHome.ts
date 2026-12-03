@@ -2,8 +2,6 @@ import CCommunityBase from "../CCommunityBase";
 import FCommunityProfileLinks from "./FCommunityProfileLinks";
 import FWishlistProfileLink from "./FWishlistProfileLink";
 import FCustomBackground from "./FCustomBackground";
-import type {TProfileData} from "@Background/Modules/AugmentedSteam/_types";
-import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import HTMLParser from "@Core/Html/HtmlParser";
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
@@ -23,8 +21,6 @@ export default class CProfileHome extends Context {
     readonly isPrivateProfile: boolean;
     readonly isOwnProfile: boolean;
 
-    readonly data: Promise<TProfileData|null> = Promise.resolve(null);
-
     constructor(params: ContextParams) {
         super(params);
 
@@ -32,27 +28,6 @@ export default class CProfileHome extends Context {
         this.isOwnProfile = this.user.isSignedIn && window.location.pathname === this.user.profilePath;
 
         this.steamId = this.#getSteamId();
-        if (this.steamId) {
-            this.data = AugmentedSteamApiFacade.getProfileData(this.steamId)
-                .catch(e => {
-                    console.error(e);
-                    return null;
-                });
-        }
-
-        /* TODO
-        EarlyAccessUtils.show(this.language, document.querySelectorAll(".game_info_cap, .showcase_slot:not(.showcase_achievement)"));
-
-        // Need to wait on custom background and style (LNY2020 may set the background) to be fetched and set
-        this.dependency(FPinnedBackground,
-            [FCustomBackground, true], [FCustomStyle, true]
-        );
-
-        // Required for LNY2020 to check whether the profile has a (custom) background
-        this.dependency(FCustomStyle,
-            [FCustomBackground, true]
-        )
-         */
     }
 
     #getSteamId(): string|null {
@@ -115,7 +90,6 @@ export async function run(): Promise<void> {
         ...(hasFeatures ? [
             FCommunityProfileLinks,
             FWishlistProfileLink,
-//            FSupporterBadges,
             FCustomBackground,
             FProfileStoreLinks,
             FProfileDropdownOptions,

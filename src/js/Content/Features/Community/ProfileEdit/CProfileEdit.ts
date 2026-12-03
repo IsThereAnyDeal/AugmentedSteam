@@ -1,6 +1,4 @@
 import FBackgroundSelection from "./FBackgroundSelection";
-import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
-import type {TProfileData} from "@Background/Modules/AugmentedSteam/_types";
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
@@ -18,7 +16,6 @@ export default class CProfileEdit extends Context {
 
     readonly root: HTMLElement|null = null;
     readonly steamId: string;
-    readonly data : Promise<TProfileData|null>;
 
     readonly navEvent: ASEventHandler<void>;
     currentPage: CurrentPage = CurrentPage.Other;
@@ -28,11 +25,6 @@ export default class CProfileEdit extends Context {
 
         this.root = document.querySelector("#react_root");
         this.steamId = this.user.steamId;
-        this.data = AugmentedSteamApiFacade.getProfileData(this.steamId)
-            .catch(e => {
-                console.error(e);
-                return null;
-            });
 
         this.navEvent = new ASEventHandler<void>();
     }
