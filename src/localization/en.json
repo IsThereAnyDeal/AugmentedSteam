@@ -191,6 +191,13 @@
             "info": "You can override your profile background with any background available on Steam, even if you don't own it. Only you will see this background.",
             "howto": "Backgrounds in Points shop and Marketplace will show you Preview button. By clicking preview, you will see how would your profile look like with the background and from there you can also set it as your override.",
             "none": "No custom background"
+        },
+        "theme": {
+            "override": "Custom Theme Override",
+            "info": "You can override your selected theme with custom colors. Only you will see this theme",
+            "none": "No custom theme",
+            "edit_in_editor": "Edit in theme editor",
+            "editor": "Theme editor"
         }
     },
     "custom_background": "Custom Background",

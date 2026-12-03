@@ -6,6 +6,7 @@ import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 import dynamicNode from "@Content/Modules/DOM/DynamicNode";
+import FThemeSelection from "@Content/Features/Community/ProfileEdit/FThemeSelection";
 
 export const enum CurrentPage {
     Other,
@@ -50,6 +51,11 @@ export default class CProfileEdit extends Context {
             this.navEvent.dispatch();
             return;
         }
+
+        if (this.currentPage != CurrentPage.Other) {
+            this.currentPage = CurrentPage.Other;
+            this.navEvent.dispatch();
+        }
     }
 
     async observe(): Promise<void> {
@@ -67,11 +73,6 @@ export default class CProfileEdit extends Context {
 
         new MutationObserver(() => {
             this.#setCurrentPage(sideBarNode);
-
-            if (this.currentPage != CurrentPage.Other) {
-                this.currentPage = CurrentPage.Other;
-                this.navEvent.dispatch();
-            }
         }).observe(sideBarNode, {
             subtree: true,
             attributeFilter: ["class"]
@@ -92,6 +93,6 @@ export async function run(): Promise<void> {
     await features(context, [
         ...commonFeatures(),
         FBackgroundSelection,
-//        FStyleSelection,
+        FThemeSelection,
     ]);
 }

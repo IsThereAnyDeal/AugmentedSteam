@@ -168,6 +168,18 @@ export interface SettingsSchema {
     profile_showcase_twitch_profileonly: boolean,
     profile_bg: string,
     profile_bg_fetched: boolean, // only for backwards compatibility, remove later
+    profile_theme: {
+        gradRight?: string
+        gradLeft?: string,
+        gradBg?: string,
+        gradBgRight?: string,
+        gradBgLeft?: string,
+        colorShowcase?: string,
+        gradShowcaseLeft?: string,
+        btnBg?: string,
+        btnBgHover?: string,
+        btnOutline?: string
+    }|null,
 
     itad_disconnect_popup: boolean,
     itad_sync_library: boolean,

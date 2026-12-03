@@ -8,20 +8,27 @@
 </script>
 
 <script lang="ts">
-    import {onMount, tick} from "svelte";
+    import {onMount, type Snippet, tick} from "svelte";
     import {__close, __theworddefault} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
 
     const id = "coloris-"+(counter++);
 
     interface Props {
-        value: string;
-        defaultColor: string;
+        value: string,
+        defaultColor: string,
+        alpha?: boolean,
+        children?: Snippet<[void]>
     }
 
-    let { value = $bindable(), defaultColor }: Props = $props();
+    let {
+        value = $bindable(),
+        defaultColor,
+        alpha = false,
+        children
+    }: Props = $props();
 
-    let node: HTMLInputElement = $state();
+    let node = $state() as HTMLInputElement;
 
     onMount(() => {
         Coloris.coloris({
@@ -31,7 +38,7 @@
         Coloris.setInstance(`#${id}`, {
             theme: "large",
             themeMode: "dark",
-            alpha: false,
+            alpha,
             closeButton: true,
             closeLabel: L(__close),
             clearButton: true,
@@ -55,12 +62,20 @@
                 }
             }
         });
+
+        // to properly update preview
+        tick().then(() => {
+            node.dispatchEvent(new Event('input', { bubbles: true }));
+        })
     });
 </script>
 
 
 <div>
-    <input type="text" {id} bind:this={node} bind:value>
+    <label>
+        <input type="text" {id} bind:this={node} bind:value>
+        {@render children?.()}
+    </label>
 </div>
 
 
@@ -69,11 +84,22 @@
         display: inline-flex;
     }
 
+    label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+
+        &:hover {
+            color: var(--color-picket-text-hover, white);
+        }
+    }
+
     input {
-        width: 30px;
+        width: var(--color-picker-size, 30px);
+        height: var(--color-picker-size, 30px);
         padding: 0;
         border: 0;
-        height: 30px;
         cursor: pointer;
     }
 

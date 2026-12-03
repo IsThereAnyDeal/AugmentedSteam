@@ -37,8 +37,8 @@
                 {/if}
             </div>
 
-            <div class="as-actions">
-                <LargeSteamButton disabled={!bg.hasBg} onclick={onclear}>
+            <div>
+                <LargeSteamButton secondary disabled={!bg.hasBg} onclick={onclear}>
                     {L(__thewordclear)}
                 </LargeSteamButton>
             </div>
@@ -91,11 +91,5 @@
             align-items: center;
             justify-content: center;
         }
-    }
-
-    .as-actions {
-        margin-top: 12px;
-        display: flex;
-        justify-content: flex-end;
     }
 </style>

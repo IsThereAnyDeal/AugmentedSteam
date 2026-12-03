@@ -15,6 +15,7 @@ import FInGameStoreLink from "@Content/Features/Community/ProfileHome/FInGameSto
 import FTwitchShowcase from "@Content/Features/Community/ProfileHome/FTwitchShowcase";
 import FViewSteamId from "@Content/Features/Community/ProfileHome/FViewSteamId";
 import FBrowserChatButton from "@Content/Features/Community/ProfileHome/FBrowserChatButton";
+import FCustomTheme from "@Content/Features/Community/ProfileHome/FCustomTheme";
 
 export default class CProfileHome extends Context {
 
@@ -119,7 +120,7 @@ export async function run(): Promise<void> {
             FProfileStoreLinks,
             FProfileDropdownOptions,
             FInGameStoreLink,
-//            FCustomStyle,
+            FCustomTheme,
             FTwitchShowcase,
             FBrowserChatButton,
             FViewSteamId,
