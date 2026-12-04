@@ -8,9 +8,14 @@
         __workshop_collectionSortSubscription,
         __workshop_collectionSortTitle
     } from "@Strings/_strings";
-    import {type SortConfig, ESortCriteria, type SortDirection} from "@Content/Features/Community/Workshop/CollectionSort/_types";
+    import {
+        ESortCriteria,
+        type SortConfig,
+        type SortDirection
+    } from "@Content/Features/Community/Workshop/CollectionSort/_types";
     import SortButton from "@Content/Features/Community/Workshop/CollectionSort/SortButton.svelte";
     import ClearIcon from "@Content/Icons/ClearIcon.svelte";
+    import {SvelteMap} from "svelte/reactivity";
 
     interface Props {
         handler: (config: SortConfig) => void;
@@ -18,7 +23,7 @@
 
     let { handler }: Props = $props();
 
-    let config: SortConfig = $state(new Map<ESortCriteria, SortDirection>());
+    const config: SortConfig = new SvelteMap<ESortCriteria, SortDirection>();
 
     function toggle(by: ESortCriteria, defaultDir: SortDirection): void {
         const dir = config.get(by) ?? null;
@@ -29,15 +34,12 @@
         } else {
             config.delete(by);
         }
-        config = config;
 
         handler(config);
     }
 
     function reset() {
         config.clear();
-        config = config;
-
         handler(config);
     }
 </script>
@@ -94,8 +96,9 @@
         margin: 0;
         border: 0;
         outline: 0;
-    }
-    .reset:hover {
-        color: #fff;
+
+        &:hover {
+            color: #fff;
+        }
     }
 </style>

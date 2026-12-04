@@ -6,48 +6,41 @@ import { mount } from "svelte";
 
 export default class FCollectionSort extends Feature<Context> {
 
-    private originalOrder: HTMLElement[] = [];
-
-    override isEnabled(): boolean {
-        return document.querySelector('.collectionItem') !== null;
+    override async isEnabled(): Promise<boolean> {
+        // FIXME settings
+        return true;
     }
 
-    override apply(): void {
-        const collectionChildren = document.querySelector('.collectionChildren');
-        if (!collectionChildren?.parentElement) { return; }
+    override async apply(): Promise<string|null> {
 
-        if (collectionChildren) {
-            this.originalOrder = Array.from(
-                collectionChildren.querySelectorAll('.collectionItem')
-            ) as HTMLElement[];
+        const container = document.querySelector<HTMLElement>(".collectionChildren");
+        if (!container?.parentElement) {
+            return "No items to sort found";
+        }
+
+        const items: HTMLElement[] = Array.from(container.querySelectorAll<HTMLElement>(".collectionItem"));
+        if (items.length <= 1) {
+            return "No items to sort found";
         }
 
         mount(self_, {
-                    target: collectionChildren.parentElement,
-                    anchor: collectionChildren,
-                    props: {
-                        handler: (config: SortConfig) => this._sort(config)
-                    }
-                });
+            target: container.parentElement,
+            anchor: container,
+            props: {
+                handler: (config: SortConfig) => this.#sort(container, items, config)
+            }
+        });
+        return null;
     }
 
-    private _sort(config: SortConfig): void {
-        const collectionChildren = document.querySelector('.collectionChildren');
-        if (!collectionChildren) { return; }
+    #sort(container: HTMLElement, items: HTMLElement[], config: SortConfig): void {
+        const sortedItems = [...items];
 
-        let items: HTMLElement[];
-
-        if (config.size === 0) {
-            // restore original order
-            items = this.originalOrder;
-        } else {
-            items = Array.from(collectionChildren.querySelectorAll<HTMLElement>('.collectionItem'));
-            if (items.length === 0) { return; }
-
+        if (config.size !== 0) {
             const sortConfig = new Map(config.entries());
 
             // sort criteria in defined order
-            let criteria = [
+            const criteria = [
                 ESortCriteria.Subscription,
                 ESortCriteria.Rating,
                 ESortCriteria.Title,
@@ -60,20 +53,20 @@ export default class FCollectionSort extends Feature<Context> {
                 sortConfig.set(ESortCriteria.Title, 1);
             }
 
-            items.sort((a, b) => this._compareItems(a, b, criteria, sortConfig));
+            sortedItems.sort((a, b) => this.#compareItems(a, b, criteria, sortConfig));
         }
 
         // Reorder DOM elements
-        items.forEach(item => {
-            collectionChildren.appendChild(item);
+        sortedItems.forEach(item => {
+            container.appendChild(item);
             const scriptTag = item.nextElementSibling;
             if (scriptTag && scriptTag.tagName === 'SCRIPT') {
-                collectionChildren.appendChild(scriptTag);
+                container.appendChild(scriptTag);
             }
         });
     }
 
-    private _compareItems(a: HTMLElement, b: HTMLElement, criteria: ESortCriteria[], config: SortConfig): number {
+    #compareItems(a: HTMLElement, b: HTMLElement, criteria: ESortCriteria[], config: SortConfig): number {
         for (const by of criteria) {
             const dir = config.get(by) ?? null;
             if (!dir) {
@@ -82,10 +75,25 @@ export default class FCollectionSort extends Feature<Context> {
 
             let result = 0;
             switch (by) {
-                case ESortCriteria.Subscription: result = this._compareSubscription(a, b); break;
-                case ESortCriteria.Rating:       result = this._compareRating(a, b);       break;
-                case ESortCriteria.Title:        result = this._compareTitle(a, b);        break;
-                case ESortCriteria.Author:       result = this._compareAuthor(a, b);       break;
+                case ESortCriteria.Subscription:
+                    const isSubscribedA = a.querySelector(".subscriptionControls .subscribe.toggled") !== null;
+                    const isSubscribedB = b.querySelector(".subscriptionControls .subscribe.toggled") !== null;
+
+                    if (isSubscribedA === isSubscribedB) {
+                        result = 0;
+                    } else {
+                        result = isSubscribedA ? 1 : -1;
+                    }
+                    break;
+                case ESortCriteria.Rating:
+                    result = this.#getRating(a) - this.#getRating(b);
+                    break;
+                case ESortCriteria.Title:
+                    result = this.#getTitle(a).localeCompare(this.#getTitle(b));
+                    break;
+                case ESortCriteria.Author:
+                    result = this.#getAuthor(a).localeCompare(this.#getAuthor(b));
+                    break;
             }
 
             if (result !== 0) {
@@ -95,27 +103,7 @@ export default class FCollectionSort extends Feature<Context> {
         return 0;
     }
 
-    private _compareSubscription(a: HTMLElement, b: HTMLElement): number {
-        const isSubscribedA = a.querySelector('.subscriptionControls .subscribe.toggled') !== null;
-        const isSubscribedB = b.querySelector('.subscriptionControls .subscribe.toggled') !== null;
-
-        if (isSubscribedA === isSubscribedB) { return 0; }
-        return isSubscribedA ? 1 : -1;
-    }
-
-    private _compareRating(a: HTMLElement, b: HTMLElement): number {
-        return this._getRating(a) - this._getRating(b);
-    }
-
-    private _compareTitle(a: HTMLElement, b: HTMLElement): number {
-        return this._getTitle(a).localeCompare(this._getTitle(b));
-    }
-
-    private _compareAuthor(a: HTMLElement, b: HTMLElement): number {
-        return this._getAuthor(a).localeCompare(this._getAuthor(b));
-    }
-
-    private _getRating(item: HTMLElement): number {
+    #getRating(item: HTMLElement): number {
         const ratingImg = item.querySelector('.fileRating') as HTMLImageElement | null;
         if (!ratingImg) { return 0; }
 
@@ -126,11 +114,11 @@ export default class FCollectionSort extends Feature<Context> {
         return match && match[1] ? parseInt(match[1], 10) : 0;
     }
 
-    private _getTitle(item: HTMLElement): string {
+    #getTitle(item: HTMLElement): string {
         return item.querySelector('.workshopItemTitle')?.textContent?.trim().toLowerCase() || '';
     }
 
-    private _getAuthor(item: HTMLElement): string {
+    #getAuthor(item: HTMLElement): string {
         return item.querySelector('.workshopItemAuthorName a')?.textContent?.trim().toLowerCase() || 'zzzzzz';
     }
 }

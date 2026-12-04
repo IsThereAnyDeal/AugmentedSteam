@@ -2,6 +2,7 @@ import CApp from "../App/App/CApp";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import FMediaExpander from "@Content/Features/Community/SharedFiles/FMediaExpander";
+import FCollectionSort from "@Content/Features/Community/Workshop/FCollectionSort";
 
 export default class CSharedFiles extends CApp {}
 
@@ -24,7 +25,7 @@ export async function run(): Promise<void> {
             ? []
             : [
                 FMediaExpander,
-//                FCollectionSort
+                FCollectionSort
         ])
     ]);
 }
