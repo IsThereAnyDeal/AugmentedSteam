@@ -119,7 +119,7 @@
         margin-top: 4px;
 
         &.as-reviews {
-            padding: 20px 0 5px 0;
+            padding: 5px 0;
         }
         &.as-friends,
         &.as-groups {

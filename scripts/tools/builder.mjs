@@ -98,7 +98,7 @@ export default async function(options) {
             "community/profile_activity": "Community/ProfileActivity/CProfileActivity.ts",
             "community/profile_edit": "Community/ProfileEdit/CProfileEdit.ts",
             "community/profile_home": "Community/ProfileHome/CProfileHome.ts",
-//            {out: "community/recommended", in: `${srcDir}/js/Content/Pages/Community/Recommended/PRecommended.ts`},
+            "community/recommended": "Community/Recommended/CRecommended.ts",
 //            {out: "community/shared_files", in: `${srcDir}/js/Content/Pages/Community/SharedFiles/PSharedFiles.ts`},
 //            {out: "community/trade_offer", in: `${srcDir}/js/Content/Pages/Community/TradeOffer/PTradeOffer.ts`},
 //            {out: "community/workshop", in: `${srcDir}/js/Content/Pages/Community/Workshop/PWorkshop.ts`},

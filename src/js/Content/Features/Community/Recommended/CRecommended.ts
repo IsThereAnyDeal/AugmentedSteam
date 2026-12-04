@@ -1,14 +1,22 @@
-import ContextType from "@Content/Modules/Context/ContextType";
-import CCommunityBase from "../CCommunityBase";
 import FReviewSort from "./FReviewSort";
-import type {ContextParams} from "@Content/Modules/Context/Context";
+import {bootstrapLegacy, features} from "@Content/bootstrap";
+import commonFeatures from "@Content/Features/Common/_commonFeatures";
+import Context from "@Content/Modules/Context/Context";
 
-export default class CRecommended extends CCommunityBase {
+export default class CRecommended extends Context {}
 
-    constructor(params: ContextParams) {
 
-        super(params, ContextType.RECOMMENDED, [
-            FReviewSort,
-        ]);
-    }
+/**
+ * @contentScript
+ * @match *://steamcommunity.com/(id|profiles)/*\/recommended
+ * @match *://steamcommunity.com/(id|profiles)/*\/reviews
+ */
+export async function run(): Promise<void> {
+    const params = await bootstrapLegacy();
+    const context = new CRecommended(params);
+
+    await features(context, [
+        ...commonFeatures(),
+        FReviewSort
+    ]);
 }

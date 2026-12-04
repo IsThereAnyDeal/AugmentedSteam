@@ -15,83 +15,96 @@ import {L} from "@Core/Localization/Localization";
 import Feature from "@Content/Modules/Context/Feature";
 import type CRecommended from "@Content/Features/Community/Recommended/CRecommended";
 import SortBox from "@Content/Modules/Widgets/SortBox.svelte";
-import SyncedStorage from "@Core/Storage/SyncedStorage";
 import SteamCommunityApiFacade from "@Content/Facades/SteamCommunityApiFacade";
 import type {TReview} from "@Background/Modules/Community/_types";
 import HTML from "@Core/Html/Html";
 import BlockingWaitDialog from "@Core/Modals/BlockingWaitDialog";
-import { mount } from "svelte";
+import {mount} from "svelte";
+import {MountTargetError} from "@Core/Errors/Errors";
 
 export default class FReviewSort extends Feature<CRecommended> {
 
-    private _reviewCount: number = 0;
-    private _path: string = "";
-    private _curPage: number = 0;
-    private _pageCount: number = 10;
-    private _pages: number = 0;
-    private _reviews: TReview[]|undefined = undefined;
+    #reviewCount: number = 0;
+    #path: string = "";
+    #curPage: number = 0;
+    #pageCount: number = 10;
+    #pages: number = 0;
+    #reviews: TReview[]|undefined = undefined;
 
-    override isEnabled(): boolean {
-        // Total number of reviews. Passed to background script for fetching reviews.
-        this._reviewCount = Number(document.querySelector<HTMLElement>("#rightContents .review_stat .giantNumber")?.textContent?.trim());
-
-        return this._reviewCount > 1;
+    override async isEnabled(): Promise<boolean> {
+        // FIXME settings
+        return true;
     }
 
-    override async apply(): Promise<void> {
+    override async apply(): Promise<string|null> {
+        // Total number of reviews. Passed to background script for fetching reviews.
+        this.#reviewCount = Number(document.querySelector<HTMLElement>("#rightContents .review_stat .giantNumber")?.textContent?.trim());
+        if (this.#reviewCount <= 1) {
+            return null;
+        }
 
         // Current profile path. Passed to background script for fetching reviews.
-        this._path = window.location.pathname.match(/\/((?:id|profiles)\/.+?)\//)![1]!;
+        this.#path = window.location.pathname.match(/\/((?:id|profiles)\/.+?)\//)![1]!;
 
         // Current page. Used to calculate the portion of reviews to show after sorting.
-        this._curPage = Number(new URLSearchParams(window.location.search).get("p") ?? 1);
+        this.#curPage = Number(new URLSearchParams(window.location.search).get("p") ?? 1);
 
         // Max reviews displayed per page.
-        this._pageCount = 10;
+        this.#pageCount = 10;
 
         // Number of pages. Passed to background script for fetching reviews.
-        this._pages = Math.ceil(this._reviewCount / this._pageCount);
+        this.#pages = Math.ceil(this.#reviewCount / this.#pageCount);
 
         const anchor = document.querySelector<HTMLElement>("#leftContents > h1");
         if (!anchor) {
-            return;
+            throw new MountTargetError();
         }
 
-        (mount(SortBox, {
-                    target: anchor.parentElement!,
-                    anchor,
-                    props: {
-                        name: "reviews",
-                        options: [
-                            ["default", L(__date)],
-                            ["rating", L(__rating)],
-                            ["helpful", L(__helpful)],
-                            ["funny", L(__funny)],
-                            ["length", L(__length)],
-                            ["visibility", L(__visibility)],
-                            ["playtime", L(__playtime)],
-                            ["awards", L(__awards)],
-                        ],
-                        value: "default_ASC" // (await SyncedStorage.get("sortreviewsby")) ??
-                    }
-                })).$on("change", e => {
-            const {value, key, direction} = e.detail;
-            // SyncedStorage.set("sortreviewsby", value);
-            this._sortReviews(key, direction < 0);
+        mount(SortBox, {
+            target: anchor.parentElement!,
+            anchor,
+            props: {
+                name: "reviews",
+                options: [
+                    ["default", L(__date)],
+                    ["rating", L(__rating)],
+                    ["helpful", L(__helpful)],
+                    ["funny", L(__funny)],
+                    ["length", L(__length)],
+                    ["visibility", L(__visibility)],
+                    ["playtime", L(__playtime)],
+                    ["awards", L(__awards)],
+                ],
+                value: "default_ASC",
+                onchange: (_value: string, key: string, direction: number) => {
+                    this.#sortReviews(key, direction < 0);
+                }
+            }
         });
+
+        return null;
     }
 
-    async _sortReviews(sortBy: string, reversed: boolean): Promise<void> {
+    async #sortReviews(sortBy: string, reversed: boolean): Promise<void> {
 
-        if (this._reviews === undefined) {
-            await this._getReviews();
+        if (!this.#reviews) {
+            const waitDialog = new BlockingWaitDialog(L(__processing), () => L(__wait));
+            await waitDialog.update();
+
+            try {
+                this.#reviews = await SteamCommunityApiFacade.getReviews(this.#path, this.#pages);
+            } finally {
+                // Delay half a second to avoid dialog flicker when grabbing cache
+                await TimeUtils.timer(500);
+                waitDialog.dismiss();
+            }
         }
 
         for (const node of document.querySelectorAll(".review_box, .review_developer_response_container")) {
             node.remove();
         }
 
-        let displayedReviews = this._reviews!.slice().sort((a, b) => {
+        const sortedReviews: TReview[] = this.#reviews!.slice().sort((a: TReview, b: TReview): number => {
             switch (sortBy) {
                 case "rating":
                 case "helpful":
@@ -114,10 +127,10 @@ export default class FReviewSort extends Feature<CRecommended> {
         });
 
         if (reversed) {
-            displayedReviews.reverse();
+            sortedReviews.reverse();
         }
 
-        displayedReviews = displayedReviews.slice(this._pageCount * (this._curPage - 1), this._pageCount * this._curPage);
+        const displayedReviews: TReview[] = sortedReviews.slice(this.#pageCount * (this.#curPage - 1), this.#pageCount * this.#curPage);
 
         const footer = document.querySelector("#leftContents > .workshopBrowsePaging:last-child");
         for (const {node} of displayedReviews) {
@@ -126,7 +139,7 @@ export default class FReviewSort extends Feature<CRecommended> {
 
         // Add back sanitized event handlers
         const loggedIn = this.context.user.isSignedIn ? 1 : 0;
-        const loginURL = encodeURIComponent(`https://steamcommunity.com/login/home/?goto=${this._path}/recommended/?insideModal=0`);
+        const loginURL = encodeURIComponent(`https://steamcommunity.com/login/home/?goto=${this.#path}/recommended/?insideModal=0`);
         const ids = displayedReviews.map(review => review.id);
         document.querySelectorAll(".review_box").forEach((node, i) => {
             const id = ids[i];
@@ -180,19 +193,5 @@ export default class FReviewSort extends Feature<CRecommended> {
                 award!.setAttribute("onclick", `UserReview_Award(${loggedIn}, "${loginURL}", "${id}", OnUserReviewAward);`);
             }
         });
-    }
-
-    async _getReviews(): Promise<void> {
-        const waitDialog = new BlockingWaitDialog(L(__processing), () => L(__wait));
-        await waitDialog.update();
-
-        try {
-            this._reviews = await SteamCommunityApiFacade.getReviews(this._path, this._pages);
-        } finally {
-
-            // Delay half a second to avoid dialog flicker when grabbing cache
-            await TimeUtils.timer(500);
-            waitDialog.dismiss();
-        }
     }
 }
