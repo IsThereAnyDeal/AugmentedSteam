@@ -1,13 +1,22 @@
-import ContextType from "@Content/Modules/Context/ContextType";
 import CCommunityBase from "../CCommunityBase";
 import FBrowseWorkshops from "./FBrowseWorkshops";
-import type {ContextParams} from "@Content/Modules/Context/Context";
+import {bootstrapLegacy, features} from "@Content/bootstrap";
+import commonFeatures from "@Content/Features/Common/_commonFeatures";
 
-export default class CWorkshop extends CCommunityBase {
+export default class CWorkshop extends CCommunityBase {}
 
-    constructor(params: ContextParams) {
-        super(params, ContextType.WORKSHOP, [
-            FBrowseWorkshops,
-        ]);
-    }
+
+/**
+ * @contentScript
+ * @match *://steamcommunity.com/sharedfiles
+ * @match *://steamcommunity.com/workshop
+ */
+export async function run(): Promise<void> {
+    const params = await bootstrapLegacy();
+    const context = new CWorkshop(params);
+
+    await features(context, [
+        ...commonFeatures(),
+        FBrowseWorkshops
+    ]);
 }

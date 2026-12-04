@@ -2,70 +2,57 @@ import AppId from "@Core/GameId/AppId";
 import type CWorkshop from "@Content/Features/Community/Workshop/CWorkshop";
 import Feature from "@Content/Modules/Context/Feature";
 import HTML from "@Core/Html/Html";
-import LocalStorage from "@Core/Storage/LocalStorage";
 import RequestData from "@Content/Modules/Data/RequestData";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 
 export default class FBrowseWorkshops extends Feature<CWorkshop> {
 
-    override async apply(): Promise<void> {
-
-        for (const tab of document.querySelectorAll(".browseOption")) {
-            const a = tab.querySelector("a");
-            if (!a) {
-                continue;
-            }
-            const href = a.href;
-            a.removeAttribute("href");
-
-            /**
-             * The background image that indicates the currently selected tab is positioned before the tab div.
-             * If this image is not wrapped by a relatively positioned div, it will be absolutely positioned
-             * to the very left instead of being the background of the tab name.
-             */
-            if (tab.classList.contains("notSelected")) {
-                HTML.wrap('<div style="position: relative;"></div>', tab);
-            }
-
-            const newTab = HTML.replace(tab, tab.outerHTML)!; // Sanitize click listeners
-
-            newTab.addEventListener("click", () => {
-                const url = new URL(href, "https://steamcommunity.com/workshop/");
-                const query = url.searchParams.get("browsesort");
-                LocalStorage.set("workshop_state", url.search);
-                window.history.pushState(null, "", url.search);
-                if (query) {
-                    this._changeTab(query);
-                }
-            });
-        }
-
-        let url = new URL(window.location.href);
-
-        if (url.searchParams.has("browsesort")) {
-            LocalStorage.set("workshop_state", url.search);
-        } else {
-            const search = await LocalStorage.get("workshop_state") ?? "";
-            if (search) {
-                url = new URL(search, "https://steamcommunity.com/workshop/");
-                const query = url.searchParams.get("browsesort");
-                if (query) {
-                    this._changeTab(query);
-                }
-            }
-        }
+    override async isEnabled(): Promise<boolean> {
+        // FIXME setting
+        return true;
     }
 
-    private async _changeTab(query: string, start: number = 0, count: number = 8): Promise<void> {
-        const tab = document.querySelector(`.${query}`);
-        if (!tab || tab.hasAttribute("disabled")) { return; }
+    override async apply(): Promise<string|null> {
 
-        tab.setAttribute("disabled", "disabled");
+        for (const a of document.querySelectorAll<HTMLAnchorElement>(".browseOption a")) {
+            a.addEventListener("click", e => {
+                e.preventDefault();
+            });
 
-        tab.before(document.querySelector(".browseOptionImage")!);
+            const tab = a.closest<HTMLElement>(".browseOption")!;
+            tab.onclick = null;
 
-        document.querySelectorAll(".browseOption").forEach(tab => tab.classList.add("notSelected"));
+            tab.addEventListener("click", () => {
+                this.#changeTab(tab, a);
+            });
+        }
+        return null;
+    }
+
+    async #changeTab(tab: HTMLElement, a: HTMLAnchorElement, start: number = 0, count: number = 8): Promise<void> {
+        if (tab.classList.contains("selected")) {
+            return;
+        }
+
+        const selectedTab = document.querySelector(".browseOption.selected");
+        selectedTab?.classList.remove("selected");
+        selectedTab?.classList.add("notSelected");
+
         tab.classList.remove("notSelected");
+        tab.classList.add("selected");
+        if (!tab.querySelector(".rightbox_list_selection_background")) {
+            const selection = document.createElement("div");
+            selection.classList.add("rightbox_list_selection_background");
+            tab.insertAdjacentElement("afterbegin", selection);
+        }
+
+        const url = new URL(a.href, "https://steamcommunity.com/workshop/");
+        const query = url.searchParams.get("browsesort");
+        if (!query) {
+            throw new Error();
+        }
+
+        window.history.pushState(null, "", url.search);
 
         const container = document.querySelector("#workshop_appsRows")!;
         HTML.inner(container,
@@ -97,8 +84,6 @@ export default class FBrowseWorkshops extends Feature<CWorkshop> {
                 }
             });
         }
-
-        tab.removeAttribute("disabled");
 
         DOMHelper.insertScript("scriptlets/Community/Workshop/changeTab.js", {
             query,

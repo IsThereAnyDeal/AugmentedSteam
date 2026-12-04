@@ -101,7 +101,7 @@ export default async function(options) {
             "community/recommended": "Community/Recommended/CRecommended.ts",
             "community/shared_files": "Community/SharedFiles/CSharedFiles.ts",
 //            {out: "community/trade_offer", in: `${srcDir}/js/Content/Pages/Community/TradeOffer/PTradeOffer.ts`},
-//            {out: "community/workshop", in: `${srcDir}/js/Content/Pages/Community/Workshop/PWorkshop.ts`},
+            "community/workshop": "Community/Workshop/CWorkshop.ts",
 //            {out: "community/workshop_browse", in: `${srcDir}/js/Content/Pages/Community/WorkshopBrowse/PWorkshopBrowse.ts`},
           "store/account": "Store/Account/CAccount.ts",
           "store/agecheck": "Store/AgeCheck/CAgecheck.ts",
