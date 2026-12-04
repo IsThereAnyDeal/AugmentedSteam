@@ -1,3 +1,11 @@
+import Context from "@Content/Modules/Context/Context";
+import {bootstrapLegacy, features} from "@Content/bootstrap";
+import commonFeatures from "@Content/Features/Common/_commonFeatures";
+import communityFeatures from "@Content/Features/Community/communityFeatures";
+
+class CCommunityBase extends Context {}
+
+
 /**
  * @contentScript
  * @match *://steamcommunity.com/*
@@ -17,8 +25,13 @@
  * @exclude *://steamcommunity.com/(sharedfiles|workshop)/editguide[/]?*
  * @exclude *://steamcommunity.com/tradingcards/boostercreator
  */
+export async function run(): Promise<void> {
+    const params = await bootstrapLegacy();
+    const context = new CCommunityBase(params);
 
-import CommunityPage from "../CommunityPage";
-import CCommunityBase from "../../Features/Community/CCommunityBase";
-
-(new CommunityPage(CCommunityBase)).run();
+    await features(context, [
+            ...commonFeatures(),
+            ...communityFeatures()
+        ]
+    );
+}

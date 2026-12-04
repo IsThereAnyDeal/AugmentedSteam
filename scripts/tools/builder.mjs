@@ -82,7 +82,7 @@ export default async function(options) {
             "community/app": "Community/App/App/CApp.ts",
             "community/badges": "Community/Badges/CBadges.ts",
             "community/booster_creator": "Community/BoosterCreator/CBoosterCreator.ts",
-//            {out: "community/default", in: `${srcDir}/js/Content/Pages/Community/PDefaultCommunity.ts`},
+            "community/default": "Community/Common/CCommunityBase.ts",
             "community/edit_guide": "Community/EditGuide/CEditGuide.ts",
             "community/friends_and_groups": "Community/FriendsAndGroups/CFriendsAndGroups.ts",
             "community/friends_that_play": "Community/FriendsThatPlay/CFriendsThatPlay.ts",
