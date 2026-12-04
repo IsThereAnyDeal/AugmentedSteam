@@ -27,7 +27,6 @@
         __options_profileLinkImagesGray,
         __options_profileLinkImagesNone,
         __options_profileLinks,
-        __options_profilePinnedBg,
         __options_profileShowcaseOwnTwitch,
         __options_profileShowcaseTwitch,
         __options_profileShowcaseTwitchProfileonly,
