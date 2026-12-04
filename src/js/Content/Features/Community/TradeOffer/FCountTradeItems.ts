@@ -1,66 +1,65 @@
-import {__tradeoffer_numItem, __tradeoffer_numItems} from "@Strings/_strings";
-import {L} from "@Core/Localization/Localization";
-import type CTradeOffer from "@Content/Features/Community/TradeOffer/CTradeOffer";
+import CTradeOffer from "@Content/Features/Community/TradeOffer/CTradeOffer";
 import Feature from "@Content/Modules/Context/Feature";
-import HTML from "@Core/Html/Html";
-import "./FCountTradeItems.css";
+import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
+import {MountTargetError} from "@Core/Errors/Errors";
+import {mount} from "svelte";
+import ItemCount from "@Content/Features/Community/TradeOffer/Components/ItemCount.svelte";
 
 export default class FCountTradeItems extends Feature<CTradeOffer> {
 
-    override apply(): void {
+    readonly #updateListener: ASEventHandler<{your: number, their: number}>;
 
-        HTML.afterEnd(
-            document.querySelector("#your_slots")!.parentElement!,
-            '<div id="your_slots_count" class="trade_item_box"><span id="your_items_count"></span></div>'
-        );
-        HTML.afterEnd(
-            document.querySelector("#their_slots")!.parentElement!,
-            '<div id="their_slots_count" class="trade_item_box"><span id="their_items_count"></span></div>'
-        );
+    constructor(context: CTradeOffer) {
+        super(context);
+        this.#updateListener = new ASEventHandler({your: 0, their: 0});
+    }
+
+    override async isEnabled(): Promise<boolean> {
+        // FIXME settings
+        return true;
+    }
+
+    override async apply(): Promise<string|null> {
+        const yourSlotsNode = document.querySelector("#your_slots");
+        const theirSlotsNode = document.querySelector("#their_slots");
+
+        if (!yourSlotsNode || !theirSlotsNode) {
+            throw new MountTargetError();
+        }
+
+        mount(ItemCount, {
+            target: yourSlotsNode.parentElement!.parentElement!,
+            anchor: yourSlotsNode.parentElement!.nextElementSibling ?? undefined,
+            props: {
+                mine: true,
+                onupdate: this.#updateListener
+            }
+        });
+
+        mount(ItemCount, {
+            target: theirSlotsNode.parentElement!.parentElement!,
+            anchor: theirSlotsNode.parentElement!.nextElementSibling ?? undefined,
+            props: {
+                mine: false,
+                onupdate: this.#updateListener
+            }
+        });
 
         new MutationObserver(mutations => {
-
             for (const mutation of mutations) {
-
                 for (const node of mutation.addedNodes as NodeListOf<HTMLElement>) {
-
                     if (!node.classList || !node.classList.contains("item")) { continue; }
 
-                    const yourItemsCountNode = document.querySelector("#your_items_count")!;
-                    const theirItemsCountNode = document.querySelector("#their_items_count")!;
-
-                    const yourItems = document.querySelectorAll("#your_slots .has_item").length;
-                    if (yourItems > 0) {
-                        yourItemsCountNode.textContent = L(yourItems === 1 ? __tradeoffer_numItem : __tradeoffer_numItems, {
-                            "num": yourItems
-                        });
-                        document.querySelector<HTMLElement>("#your_slots_count")!.style.display = "block";
-                    } else {
-                        document.querySelector<HTMLElement>("#your_slots_count")!.style.display = "none";
-                    }
-
-                    const theirItems = document.querySelectorAll("#their_slots .has_item").length;
-                    if (theirItems > 0) {
-                        theirItemsCountNode.textContent = L(theirItems === 1 ? __tradeoffer_numItem : __tradeoffer_numItems, {
-                            "num": theirItems
-                        });
-                        document.querySelector<HTMLElement>("#their_slots_count")!.style.display = "block";
-                    } else {
-                        document.querySelector<HTMLElement>("#their_slots_count")!.style.display = "none";
-                    }
-
-                    if (yourItems === theirItems) {
-                        yourItemsCountNode.className = "es_same";
-                        theirItemsCountNode.className = "es_same";
-                    } else if (yourItems > theirItems) {
-                        yourItemsCountNode.className = "es_higher";
-                        theirItemsCountNode.className = "es_lower";
-                    } else {
-                        yourItemsCountNode.className = "es_lower";
-                        theirItemsCountNode.className = "es_higher";
-                    }
+                    const your: number = document.querySelectorAll("#your_slots .has_item").length;
+                    const their: number = document.querySelectorAll("#their_slots .has_item").length;
+                    this.#updateListener.dispatch({your, their});
                 }
             }
-        }).observe(document, {"subtree": true, "childList": true});
+        }).observe(document, {
+            subtree: true,
+            childList: true
+        });
+
+        return null;
     }
 }

@@ -1,16 +1,23 @@
-import {__tradeoffer_back} from "@Strings/_strings";
-import {L} from "@Core/Localization/Localization";
-import type CTradeOffer from "@Content/Features/Community/TradeOffer/CTradeOffer";
+import self_ from "./FMyTradeOffersLink.svelte";
+import CTradeOffer from "@Content/Features/Community/TradeOffer/CTradeOffer";
 import Feature from "@Content/Modules/Context/Feature";
-import HTML from "@Core/Html/Html";
+import {MountTargetError} from "@Core/Errors/Errors";
+import {mount} from "svelte";
 
 export default class FMyTradeOffersLink extends Feature<CTradeOffer> {
 
-    override apply(): void {
+    override async isEnabled(): Promise<boolean> {
+        // FIXME settings
+        return true;
+    }
 
-        HTML.beforeEnd(
-            document.querySelector(".error_page_links")!,
-            `<div class="black_square_btn" id="back_to_tradeoffers_btn"> <a href="https://steamcommunity.com/my/tradeoffers"><div class="cap left"></div><div class="cap right"></div>${L(__tradeoffer_back)}</a></div>`
-        );
+    override async apply(): Promise<string|null> {
+        const target = document.querySelector(".error_page_links");
+        if (!target) {
+            throw new MountTargetError();
+        }
+
+        mount(self_, { target });
+        return null;
     }
 }

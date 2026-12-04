@@ -42,6 +42,7 @@ window.addEventListener("unhandledrejection", (e: PromiseRejectionEvent)=>  {
 
 export const enum EBootstrapMode {
     Legacy,
+    LegacyHeadless,
     React
 }
 
@@ -99,7 +100,7 @@ export async function bootstrap(config: {
         if (document.getElementById("global_header") === null) {
             throw new Error();
         }
-    } else {
+    } else if (config.mode === EBootstrapMode.React) {
         if (!ReactDOM.globalHeader()) {
             throw new Error();
         }
@@ -120,7 +121,7 @@ export async function bootstrap(config: {
         const languageFactory = new LanguageFactory();
         const userFactory = new UserFactory();
 
-        if (config.mode === EBootstrapMode.Legacy) {
+        if (config.mode === EBootstrapMode.Legacy || config.mode === EBootstrapMode.LegacyHeadless) {
             const appConfig = appFactory.createFromLegacy();
             language = languageFactory.createFromLegacy(appConfig.language);
             user = await userFactory.createFromLegacy();
@@ -149,19 +150,21 @@ export async function bootstrap(config: {
         "",
     );
 
-    await (new AugmentedSteam(language, user, config.mode === EBootstrapMode.React)).build();
-    await ChangelogHandler.checkVersion();
-    await ITAD.init(user);
+    if (config.mode !== EBootstrapMode.LegacyHeadless) {
+        await (new AugmentedSteam(language, user, config.mode === EBootstrapMode.React)).build();
+        await ChangelogHandler.checkVersion();
+        await ITAD.init(user);
 
-    const menu = document.querySelector(".as-menu");
-    if (menu) {
-        mount(FeatureStatus, {
-            target: menu.parentElement!,
-            anchor: menu,
-            props: {
-                report
-            }
-        });
+        const menu = document.querySelector(".as-menu");
+        if (menu) {
+            mount(FeatureStatus, {
+                target: menu.parentElement!,
+                anchor: menu,
+                props: {
+                    report
+                }
+            });
+        }
     }
 
     return new ContextParams(config.mode, language, user);
