@@ -99,7 +99,7 @@ export default async function(options) {
             "community/profile_edit": "Community/ProfileEdit/CProfileEdit.ts",
             "community/profile_home": "Community/ProfileHome/CProfileHome.ts",
             "community/recommended": "Community/Recommended/CRecommended.ts",
-//            {out: "community/shared_files", in: `${srcDir}/js/Content/Pages/Community/SharedFiles/PSharedFiles.ts`},
+            "community/shared_files": "Community/SharedFiles/CSharedFiles.ts",
 //            {out: "community/trade_offer", in: `${srcDir}/js/Content/Pages/Community/TradeOffer/PTradeOffer.ts`},
 //            {out: "community/workshop", in: `${srcDir}/js/Content/Pages/Community/Workshop/PWorkshop.ts`},
 //            {out: "community/workshop_browse", in: `${srcDir}/js/Content/Pages/Community/WorkshopBrowse/PWorkshopBrowse.ts`},
