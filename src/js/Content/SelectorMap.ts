@@ -63,7 +63,11 @@ const map = {
         search: {
             container: "div._2GVSg8ucdBQ-"
         },
-        header: "._6ogph74EeuE-.mMHE23-XFxU-.FNhAUA3fabk-"
+        header: "._6ogph74EeuE-.mMHE23-XFxU-.FNhAUA3fabk-",
+        sell: {
+            listingTable: ".TTvtyy-O6d4-",
+            listingLink: "a.Brqmv0pTeNM-"
+        }
     },
     profile: {
         settings: {

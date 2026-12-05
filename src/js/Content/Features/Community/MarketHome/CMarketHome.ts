@@ -5,25 +5,22 @@ import {bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import communityFeatures from "@Content/Features/Community/communityFeatures";
 import FMarketStats from "@Content/Features/Community/MarketHome/FMarketStats";
+import FMarketLowestPrice from "@Content/Features/Community/MarketHome/FMarketLowestPrice";
 
 export default class CMarketHome extends CCommunityBase {
 
-    public onMarketListings: ASEventHandler<void> = new ASEventHandler<void>();
+    onPageUpdate: ASEventHandler<void> = new ASEventHandler<void>();
 
     constructor(params: ContextParams) {
         super(params);
 
-//        // If there are page controls, observe the listings because Steam refreshes them after selecting a page size option
-//        if (document.getElementById("tabContentsMyActiveMarketListings_ctn") !== null) {
-//            new MutationObserver(() => {
-//                this.onMarketListings.dispatch();
-//            }).observe(
-//                document.getElementById("tabContentsMyListings")!,
-//                {"childList": true}
-//            );
-//        }
-//
-//        this.onMarketListings.dispatch();
+        const observer = new MutationObserver(() => {
+            this.onPageUpdate.dispatch();
+        });
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
     }
 }
 
@@ -43,7 +40,6 @@ export async function run(): Promise<void> {
 //            FHideActiveListings,
 //            FMarketSort,
 //            FPopularRefreshToggle,
-//            FMarketLowestPrice,
-        ]
-    );
+        FMarketLowestPrice,
+    ]);
 }

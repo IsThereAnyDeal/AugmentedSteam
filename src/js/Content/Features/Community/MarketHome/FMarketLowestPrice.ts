@@ -1,164 +1,128 @@
-import HTML from "@Core/Html/Html";
-import {L} from "@Core/Localization/Localization";
-import TimeUtils from "@Core/Utils/TimeUtils";
 import Settings from "@Options/Data/Settings";
-import {__loading, __lowest, __noData, __theworderror, __toomanyrequests} from "@Strings/_strings";
 import type CMarketHome from "@Content/Features/Community/MarketHome/CMarketHome";
 import Feature from "@Content/Modules/Context/Feature";
 import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
 import RequestData from "@Content/Modules/Data/RequestData";
 import Errors from "@Core/Errors/Errors";
-import Price from "@Content/Modules/Currency/Price";
+import {mount} from "svelte";
+import SelectorMap from "@Content/SelectorMap";
+import MarketLowestPriceTooltip
+    from "@Content/Features/Community/MarketHome/Components/MarketLowestPriceTooltip.svelte";
 
 export default class FMarketLowestPrice extends Feature<CMarketHome> {
 
-    private _loadedMarketPrices: Record<string, string> = {};
-    private _delayMs = 2000; // Delay to put between requests in attempt to avoid 429s
-    private _delay = false; // Whether to put a delay between requests
-    private _timeout = false; // Whether the user has been timed-out
+    readonly #loadedMarketPrices: Map<string, string> = new Map();
+    #timeout: boolean = false; // Whether the user has been timed-out
 
-    override isEnabled(): boolean {
+    #hoverNode: HTMLAnchorElement|null = null;
+    #tooltip: MarketLowestPriceTooltip|null = null;
+
+    override async isEnabled(): Promise<boolean> {
         return Settings.showlowestmarketprice
-            && !Settings.hideactivelistings
-            // Check if the user is signed in, and has active listings
-            && document.getElementById("tabContentsMyActiveMarketListingsRows") !== null;
     }
 
-    override apply(): void | Promise<void> {
-        this.context.onMarketListings.subscribe(() => this.callback());
+    override async apply(): Promise<string|null> {
+        this.#callback();
+        this.context.onPageUpdate.subscribe(() => {
+            this.#callback();
+        });
+        return null;
     }
 
-    private callback(): void {
-
-        new MutationObserver(() => this._updateTableRows())
-            .observe(
-                document.getElementById("tabContentsMyActiveMarketListingsRows")!,
-                {"childList": true}
-            );
-
-        // Update table headers
-        for (const node of document.querySelectorAll("#my_market_listingsonhold_number, #my_market_selllistings_number")) {
-
-            const listingNode = node.closest<HTMLElement>(".my_listing_section");
-            if (!listingNode || listingNode.classList.contains("es_with_lowest_prices")) { continue; }
-            listingNode.classList.add("es_with_lowest_prices");
-
-            const editNode = listingNode.querySelector(".market_listing_edit_buttons");
-            if (!editNode) { continue; }
-
-            HTML.afterEnd(editNode, `<span class="market_listing_right_cell es_market_listing_lowest">${L(__lowest)}</span>`);
+    #getTooltip(): MarketLowestPriceTooltip {
+        if (!this.#tooltip || !this.#tooltip.isMounted()) {
+            this.#tooltip = mount(MarketLowestPriceTooltip, {
+                target: document.body
+            });
         }
-
-        this._updateTableRows();
+        return this.#tooltip;
     }
 
-    _insertPrice(node: HTMLElement, data: string): void {
+    #callback(): void {
+        const firstListingNodes = document.querySelectorAll<HTMLAnchorElement>(
+            `${SelectorMap.market.sell.listingTable}:not([data-as-events]):has(${SelectorMap.market.sell.listingLink})`
+        );
+        for (const node of firstListingNodes) {
+            this.#registerEvents(node);
+        }
+    }
 
-        const lowestNode = node.querySelector(".es_market_listing_lowest")!;
+    #registerEvents(listingsNode: HTMLElement): void {
+        this.#getTooltip().hide();
 
-        switch (data) {
-            case "error":
-                lowestNode.textContent = L(__theworderror);
+        listingsNode.dataset.asEvents = "1";
+        listingsNode.addEventListener("mouseover", (e: MouseEvent) => {
+            if (!e.target) {
                 return;
-            case "nodata":
-                lowestNode.textContent = L(__noData);
-                return;
-            case "timeout":
-                lowestNode.textContent = L(__toomanyrequests);
-                return;
-            default:
-                lowestNode.textContent = data;
-        }
-
-        const myPrice = Price.parseFromString(node.querySelector(".market_listing_price span span")!.textContent!);
-        const lowPrice = Price.parseFromString(data);
-
-        if (myPrice && lowPrice) {
-            if (myPrice.value <= lowPrice.value) {
-                lowestNode.classList.add("es_priced_lower"); // Our price matches the lowest price
-            } else {
-                lowestNode.classList.add("es_priced_higher"); // Our price is higher than the lowest price
-            }
-        }
-    }
-
-    async _updateTableRows() {
-
-        const rows: HTMLElement[] = [];
-
-        for (const node of document.querySelectorAll<HTMLElement>(".es_with_lowest_prices .market_listing_row")) {
-            if (node.querySelector(".es_market_listing_lowest") !== null) { continue; }
-
-            HTML.afterEnd(
-                node.querySelector(".market_listing_edit_buttons.placeholder"),
-                `<div class="market_listing_right_cell es_market_listing_lowest">${L(__loading)}</div>`
-            );
-
-            rows.push(node);
-        }
-
-        for (const node of rows) {
-            const [, appid, marketHashName] = node.querySelector<HTMLAnchorElement>(".market_listing_item_name_link")?.pathname
-                .match(/^\/market\/listings\/(\d+)\/([^/]+)/) ?? [];
-
-            if (!appid || !marketHashName) {
-                console.error("Couldn't find appid or market hash name for item id '%s'", node.id);
-                this._insertPrice(node, "error");
-                continue;
             }
 
-            let data = this._loadedMarketPrices[marketHashName];
-            if (typeof data === "undefined") {
-                if (this._timeout) {
-                    this._insertPrice(node, "timeout");
-                    continue;
-                }
-
-                data = await this._getPriceOverview(Number(appid), marketHashName);
-                this._delay = true;
+            const target = e.target as HTMLElement;
+            const anchor = target.closest<HTMLAnchorElement>(SelectorMap.market.sell.listingLink);
+            if (!anchor) {
+                this.#hoverNode = null;
+                this.#getTooltip().hide();
+                return;
             }
 
-            this._insertPrice(node, data);
-        }
+            if (anchor === this.#hoverNode) {
+                return;
+            }
+
+            const m = anchor.href.match(/market\/listings\/(\d+)\/([^\/]+)/);
+            if (m) {
+                const appid = m[1]!;
+                const marketHashName = m[2]!
+                this.#hoverNode = anchor;
+                this.#getTooltip().show(target, this.#getLowestPrice(appid, marketHashName));
+            }
+        });
+        listingsNode.addEventListener("mouseleave", () => {
+            this.#hoverNode = null;
+            this.#getTooltip().hide();
+        });
     }
 
-    async _getPriceOverview(appid: number, marketHashName: string) {
+    async #getLowestPrice(appid: string, marketHashName: string): Promise<string> {
+        if (this.#loadedMarketPrices.has(marketHashName)) {
+            return this.#loadedMarketPrices.get(marketHashName)!;
+        }
 
-        const country = this.context.user.storeCountry;
-        const currencyNumber = CurrencyManager.getCurrencyInfo(CurrencyManager.storeCurrency).id;
-
-        let data;
-
-        if (this._delay) {
-            await TimeUtils.timer(this._delayMs);
+        if (this.#timeout) {
+            return "timeout";
         }
 
         try {
-            const result = await RequestData.getJson<{ // TODO check response
+            const url = new URL("https://steamcommunity.com/market/priceoverview/");
+            url.searchParams.set("country", this.context.user.storeCountry);
+            url.searchParams.set("currency", String(CurrencyManager.getCurrencyInfo(CurrencyManager.storeCurrency).id));
+            url.searchParams.set("appid", appid);
+            url.searchParams.set("market_hash_name", marketHashName);
+
+            const result = await RequestData.getJson<{
                 success?: boolean,
                 lowest_price?: string
-            }>(
-                `https://steamcommunity.com/market/priceoverview/?country=${country}&currency=${currencyNumber}&appid=${appid}&market_hash_name=${marketHashName}`
-            );
+            }>(url);
 
             if (!result || !result.success) {
-                throw new Error();
+                return "error";
             }
 
-            data = result.lowest_price ?? "nodata";
-            this._loadedMarketPrices[marketHashName] = data;
+            const data = result.lowest_price ?? "nodata";
+            this.#loadedMarketPrices.set(marketHashName, data);
+            return data;
         } catch (e) {
-
-            // Too Many Requests
             if (e instanceof Errors.HTTPError && e.code === 429) {
-                this._timeout = true;
-                data = "timeout";
+                if (!this.#timeout) {
+                    setTimeout(() => {
+                        this.#timeout = false;
+                    }, 30000)
+                    this.#timeout = true;
+                }
+                return "timeout";
             } else {
                 console.error("Failed to retrieve price overview for item '%s'", decodeURIComponent(marketHashName));
-                data = "error";
+                return "error";
             }
         }
-
-        return data;
     }
 }
