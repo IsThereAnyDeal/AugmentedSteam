@@ -91,7 +91,7 @@ export default async function(options) {
             "community/group_home": "Community/GroupHome/CGroupHome.ts",
             "community/guides": "Community/App/Guides/CGuides.ts",
             "community/inventory": "Community/Inventory/CInventory.ts",
-//            {out: "community/market_home", in: `${srcDir}/js/Content/Pages/Community/MarketHome/PMarketHome.ts`},
+            "community/market_home": "Community/MarketHome/CMarketHome.ts",
             "community/market_listing": "Community/MarketListing/CMarketListing.ts",
             "community/market_search": "Community/MarketSearch/CMarketSearch.ts",
             "community/myworkshop": "Community/MyWorkshop/CMyWorkshop.ts",

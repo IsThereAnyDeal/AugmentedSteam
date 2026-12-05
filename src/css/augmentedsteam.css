@@ -1,3 +1,9 @@
+:root {
+  --as-success: #02ba55;
+  --as-mid: #f8b100;
+  --as-error: #d72e2e;
+}
+
 /**
  * https://github.com/jshackles/Enhanced_Steam/issues/1173
  * Better display for locked achievements on global achievement stats page

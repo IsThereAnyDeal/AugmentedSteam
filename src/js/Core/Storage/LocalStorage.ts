@@ -32,10 +32,11 @@ export interface LocalStorageSchema extends StorageSchema {
     hide_login_warn_store: boolean,
     hide_login_warn_community: boolean,
     guide_tags: string[],
-    market_stats2: {
-        eventId: string,
-        events: number,
+    market_stats3: {
+        lastid: string,
+        buyEvents: number,
         buyTotal: number,
+        sellEvents: number,
         sellTotal: number,
     },
     popular_refresh: boolean,

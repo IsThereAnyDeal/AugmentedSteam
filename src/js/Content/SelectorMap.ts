@@ -62,7 +62,8 @@ const map = {
         },
         search: {
             container: "div._2GVSg8ucdBQ-"
-        }
+        },
+        header: "._6ogph74EeuE-.mMHE23-XFxU-.FNhAUA3fabk-"
     },
     profile: {
         settings: {

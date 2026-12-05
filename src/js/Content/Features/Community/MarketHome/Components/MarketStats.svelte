@@ -1,16 +1,11 @@
 <script lang="ts">
-
     import {L} from "@Core/Localization/Localization";
     import {
         __error,
         __loading,
-        __loadMarketStats,
-        __marketTransactions,
-        __netGain,
-        __netSpent,
-        __purchaseTotal,
+        __market_earned, __market_inEvents, __market_loadMarketStats, __market_marketTransactions,
+        __market_netGain, __market_netSpent, __market_spent,
         __retry,
-        __salesTotal,
         __toomanyrequests
     } from "@Strings/_strings";
     import LocalStorage from "@Core/Storage/LocalStorage";
@@ -18,6 +13,8 @@
     import RequestData from "@Content/Modules/Data/RequestData";
     import Errors from "@Core/Errors/Errors";
     import {onMount} from "svelte";
+    import LargeSteamButton from "@Content/Steam/LargeSteamButton.svelte";
+    import SmallSteamButton from "@Content/Steam/SmallSteamButton.svelte";
 
     const enum EventType {
         Sell = 3,
@@ -25,24 +22,29 @@
     }
 
     interface TEvent {
-        listingid: string,
-        purchaseid: string,
+        listing: {
+            listingid: string,
+        },
+        purchase: {
+            // buy
+            paid_amount?: string,
+            paid_fee?: string,
+            currencyid?: string,
+            added_tag?: string
+            // sell
+            received_amount?: string,
+            received_currencyid?: string
+        },
         event_type: EventType
+        time_event: number
     }
 
-    interface TMarketPage {
-        success: boolean,
-        pagesize: number,
-        total_count: number,
-        start: number,
-        events: Array<TEvent>
-        purchases: Record<string, {
-            paid_amount: number,
-            paid_fee: number,
-            currencyid: string,
-            received_amount: number,
-            received_currencyid: string
-        }>
+    interface TMarketHistory {
+        data: {
+            eResult: number,
+            bMore: boolean
+            rgEvents: Array<TEvent>
+        }
     }
 
     interface Props {
@@ -52,112 +54,103 @@
     let { loadOnMount = false }: Props = $props();
 
     let promise: Promise<void>|null = $state(null);
-    let totalEvents: number = $state(0);
 
-    let latestId: string|null = null;
-    let events: number = $state(0);
+    let buyEvents: number = $state(0);
     let buyTotal: number = $state(0);
+    let sellEvents: number = $state(0);
     let sellTotal: number = $state(0);
 
-    async function fetchPage(start: number, pagesize: number): Promise<TMarketPage> {
-        const url = "https://steamcommunity.com/market/myhistory/render/?"+(new URLSearchParams({
-            count: String(pagesize),
-            start: String(start),
-            norender: "1"
-        }));
+    let latestId: string|null = null;
+    let p: number = 0;
 
-        const data = await RequestData.getJson<TMarketPage>(url.toString());
-        if (!data.success) {
+    async function fetchPage(page: number): Promise<TMarketHistory['data']> {
+        let offset: number;
+        let count: number;
+        if (page === 0) {
+            offset = 0;
+            count = 50;
+        } else {
+            offset = 50 + (page-1)*25;
+            count = 25;
+        }
+
+        const data = await RequestData.getJson<TMarketHistory>(`https://steamcommunity.com/market/actions?q=QueryMyHistory&qp=[${offset},${count}]`);
+        if (data.data.eResult !== 1) {
             throw new Error();
         }
-        return data;
+        return data.data;
     }
 
-    function getEventId(event: TEvent): string {
-        return `${event.listingid}_${event.purchaseid}`;
-    }
+    function parsePage(history: TMarketHistory['data'], parseUntilEvent: string|null): boolean {
+        for (const event of history.rgEvents) {
+            const id = event.listing.listingid;
 
-    function parsePage(page: TMarketPage, untilEvent: string|null): void {
-        for (const event of page.events) {
-            const id = getEventId(event);
-            if (id === untilEvent) {
-                break;
+            if (id === parseUntilEvent) {
+                return false;
             }
 
             const type = event.event_type;
-            const purchase = page.purchases[id]!;
+            const purchase = event.purchase;
+
+            // TODO handle currency
 
             if (type === EventType.Buy) {
-                buyTotal += purchase.paid_amount + purchase.paid_fee;
-                events += 1;
+                buyTotal += Number(purchase.paid_amount!) + Number(purchase.paid_fee!);
+                buyEvents += 1;
             } else if (type === EventType.Sell) {
-                sellTotal += purchase.received_amount;
-                events += 1;
+                sellTotal += Number(purchase.received_amount!);
+                sellEvents += 1;
             } else {
                 // what is this?
             }
         }
 
-        if (page.events.length > 0) {
-            latestId = getEventId(page.events[0]!);
-        }
+        return true;
     }
 
-    /**
-     * I will make assumptions here
-     */
     async function load(): Promise<void> {
         // @ts-expect-error
-        LocalStorage.remove("market_stats"); // old entry, remove after some time
+        LocalStorage.remove("market_stats2"); // old entry, remove after some time
 
-        const cached = await LocalStorage.get("market_stats2");
-        let cachedEventId = null;
-        let cachedEvents = 0;
+        const cached = await LocalStorage.get("market_stats3");
+        let lastListingid = null;
         if (cached) {
-            cachedEventId = cached.eventId;
-            cachedEvents = cached.events;
-            events = cachedEvents;
+            lastListingid = cached.lastid;
+            buyEvents = cached.buyEvents;
             buyTotal = cached.buyTotal;
+            sellEvents = cached.sellEvents;
             sellTotal = cached.sellTotal;
         }
 
-        const pageSize = 500;
-        const firstPage = await fetchPage(0, pageSize);
-        totalEvents = firstPage.total_count;
-
-        let error: any|null = null;
+        let hasMore: boolean = true;
         try {
-            if (!cachedEventId || !(cachedEventId in firstPage.purchases)) {
-                const total = firstPage.total_count;
-                if (total >= pageSize) {
-                    const pages = Math.ceil((total - cachedEvents) / pageSize);
-                    for (let p = pages-1; p >= 1; p--) {
-                        const page = await fetchPage(p * pageSize, pageSize);
-                        parsePage(page, cachedEventId)
-                    }
+            while (hasMore) {
+                const history = await fetchPage(p);
+
+                if (p === 0 && history.rgEvents.length > 0) {
+                    latestId = history.rgEvents[0]!.listing.listingid;
                 }
+
+                const fullPageParsed = parsePage(history, lastListingid)
+                hasMore = history.bMore && fullPageParsed;
+                p++;
             }
 
-            if (!error) {
-                parsePage(firstPage, cachedEventId);
+            if (latestId !== null) {
+                await LocalStorage.set("market_stats3", {lastid: latestId, buyEvents, buyTotal, sellEvents, sellTotal});
             }
         } catch (e) {
             console.error(e);
-            // stop on error, cache what we have, allow restart
-            error = e;
-        }
-
-        if (latestId !== null) {
-            await LocalStorage.set("market_stats2", {eventId: latestId, events, buyTotal, sellTotal});
-        }
-
-        if (error) {
-            throw error;
+            throw e;
         }
     }
 
     function getPrice(amount: number): Price {
         return new Price(amount/100);
+    }
+
+    function onload(): void {
+        promise = load();
     }
 
     onMount(() => {
@@ -168,83 +161,122 @@
 </script>
 
 
-<div id="es_summary">
-    <div class="market_search_sidebar_contents">
-        <h2 class="market_section_title">{L(__marketTransactions)}</h2>
-        {#if !promise}
-            <div id="es_market_summary_status">
-                <button type="button" class="btnv6_grey_black ico_hover btn_small_thin" id="es_market_summary_button"
-                        onclick={() => promise = load()}>
-                    <span>{L(__loadMarketStats)}</span>
-                </button>
-            </div>
-        {:else}
+<section>
+    <header>
+        {L(__market_marketTransactions)}
+
+        {#if promise}
             {#await promise}
-                <div id="es_market_summary_status">
-                    <img id="es_market_summary_throbber" src="//community.cloudflare.steamstatic.com/public/images/login/throbber.gif" alt="Loading">
-                    <span>
-                        <span id="esi_market_stats_progress_description">{L(__loading)} </span>
-                    </span>
+                <div>
+                    {L(__loading)}
+                    <img src="https://community.cloudflare.steamstatic.com/public/images/login/throbber.gif" alt="Loading">
                 </div>
             {:then _}
-                <!-- empty -->
+                <!-- none -->
             {:catch e}
                 <div class="error">
                     {L(e instanceof Errors.HTTPError && e.code === 429 ? __toomanyrequests : __error)}
 
-                    <button type="button" class="btnv6_grey_black ico_hover btn_small_thin" id="es_market_summary_button"
-                            onclick={() => promise = load()}>
-                        <span>{L(__retry)}</span>
-                    </button>
+                    <SmallSteamButton onclick={onload}>
+                        {L(__retry)}
+                    </SmallSteamButton>
                 </div>
             {/await}
-
-            <div class="market_search_game_button_group" id="es_market_summary">
-                <div>
-                    {L(__purchaseTotal)}
-                    <span class="es_market_summary_item">{getPrice(buyTotal)}</span>
-                </div>
-                <div>
-                    {L(__salesTotal)}
-                    <span class="es_market_summary_item">{getPrice(sellTotal)}</span>
-                </div>
-                <div>
-                    {L(buyTotal < sellTotal ? __netGain : __netSpent)}
-                    <span class="es_market_summary_item" style:color={buyTotal <= sellTotal ? "green" : "red"}>
-                        {getPrice(sellTotal - buyTotal)}
-                    </span>
-                </div>
-            </div>
-            {#if events !== totalEvents}
-                <div class="load-progress">{events} / {totalEvents}</div>
-            {/if}
         {/if}
-    </div>
-</div>
+    </header>
+
+    {#if !promise}
+        <div>
+            <LargeSteamButton onclick={onload}>{L(__market_loadMarketStats)}</LargeSteamButton>
+        </div>
+    {:else}
+        <ul>
+            <li>
+                {getPrice(buyTotal)}
+                <div>
+                    {L(__market_earned)}
+                    {#if buyEvents > 0}
+                        <span>({L(__market_inEvents, {count: buyEvents})})</span>
+                    {/if}
+                </div>
+            </li>
+
+            <li>
+                {getPrice(sellTotal)}
+
+                <div>
+                    {L(__market_spent)}
+                    {#if sellEvents > 0}
+                        <span>({L(__market_inEvents, {count: sellEvents})})</span>
+                    {/if}
+                </div>
+            </li>
+
+            <li class={{
+                    profit: buyTotal <= sellTotal,
+                    deficit: buyTotal > sellTotal
+                }}>
+                {#if buyTotal <= sellTotal}+{:else}-{/if}<!--
+                -->{getPrice(sellTotal - buyTotal)}
+                <div>{L(buyTotal < sellTotal ? __market_netGain : __market_netSpent)}</div>
+            </li>
+        </ul>
+    {/if}
+</section>
 
 
 <style>
-    #es_market_summary_status {
-        display: flex;
-        align-items: center;
-    }
-    #es_market_summary_status img {
-        margin-right: 10px;
-    }
-    .es_market_summary_item {
-        float: right;
-        vertical-align: top;
-        line-height: inherit;
-        margin-left: 5px;
+    section {
+        width: var(--store-page-width);
+        box-sizing: border-box;
+        background: rgb(from var(--color-dull-1) r g b / 20%);
+        padding: var(--spacing-5);
+        margin: var(--spacing-3) auto;
     }
 
-    .load-progress {
-        font-size: 0.75em;
-        text-align: right;
-    }
-
-    .error {
+    header {
         display: flex;
         justify-content: space-between;
+        box-sizing: border-box;
+        color: var(--color-text-body-title);
+        font-size: var(--text-size-4);
+        line-height: var(--line-height-4);
+        letter-spacing: var(--letter-spacing-4);
+        margin-bottom: var(--spacing-1);
+
+        & div {
+            color: var(--color-text-body-body);
+        }
+
+        & img {
+            height: 1em;
+        }
+    }
+
+    ul {
+        display: flex;
+        justify-content: flex-start;
+        gap: var(--spacing-8);
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+
+        & li {
+            padding: 0;
+            margin: 0;
+            font-size: var(--text-size-8);
+            line-height: 1.15;
+
+            &.profit {
+                color: var(--as-success);
+            }
+            &.deficit {
+                color: var(--as-error);
+            }
+        }
+
+        & div {
+            font-size: var(--text-size-4);
+        }
     }
 </style>
