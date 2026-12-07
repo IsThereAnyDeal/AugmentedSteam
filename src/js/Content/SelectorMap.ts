@@ -61,7 +61,7 @@ const map = {
             addToWatchlistBox: ".KHOD4K-lWWs-.rFurYHdyDxI-"
         },
         search: {
-            container: "div._2GVSg8ucdBQ-"
+            container: "div._2GVSg8ucdBQ-:has(a.SxMdVrGe9aY-.mMHE23-XFxU-)"
         },
         header: "._6ogph74EeuE-.mMHE23-XFxU-.FNhAUA3fabk-",
         sell: {

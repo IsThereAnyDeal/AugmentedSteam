@@ -7,9 +7,15 @@
     }
 
     let { volume }: Props = $props();
+
+    let node = $state() as HTMLElement;
+
+    export function isConnected(): boolean {
+        return node.isConnected;
+    }
 </script>
 
-<div>
+<div bind:this={node}>
     {L(__soldLast_24, { "sold": volume ?? 0 })}
 </div>
 

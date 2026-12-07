@@ -1,5 +1,5 @@
 import CCommunityBase from "../CCommunityBase";
-import FSoldAmountLastDay from "./FSoldAmountLastDay";
+import FSoldAmountLastDay from "../MarketHome/FSoldAmountLastDay";
 import FBackgroundPreviewLink from "./FBackgroundPreviewLink";
 import FBadgePageLink from "./FBadgePageLink";
 import type {ContextParams} from "@Content/Modules/Context/Context";
@@ -78,7 +78,6 @@ export async function run(): Promise<void> {
 
     await features(context, [
         ...commonFeatures(),
-        FSoldAmountLastDay,
         FBackgroundPreviewLink,
         FBadgePageLink,
     ]);
