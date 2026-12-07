@@ -35,7 +35,7 @@
             received_amount?: string,
             received_currencyid?: string
         },
-        event_type: EventType
+        event_type: EventType,
         time_event: number
     }
 
@@ -62,6 +62,8 @@
 
     let latestId: string|null = null;
     let p: number = 0;
+
+    let node = $state() as HTMLElement;
 
     async function fetchPage(page: number): Promise<TMarketHistory['data']> {
         let offset: number;
@@ -158,10 +160,14 @@
             promise = load();
         }
     });
+
+    export function isMounted(): boolean {
+        return node.isConnected;
+    }
 </script>
 
 
-<section>
+<section bind:this={node}>
     <header>
         {L(__market_marketTransactions)}
 

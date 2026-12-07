@@ -3,7 +3,6 @@ import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 import type {ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
-import communityFeatures from "@Content/Features/Community/communityFeatures";
 import FMarketStats from "@Content/Features/Community/MarketHome/FMarketStats";
 import FMarketLowestPrice from "@Content/Features/Community/MarketHome/FMarketLowestPrice";
 
@@ -35,11 +34,7 @@ export async function run(): Promise<void> {
 
     await features(context, [
         ...commonFeatures(),
-        ...communityFeatures(),
         FMarketStats,
-//            FHideActiveListings,
-//            FMarketSort,
-//            FPopularRefreshToggle,
         FMarketLowestPrice,
     ]);
 }

@@ -4,7 +4,7 @@ import Feature from "@Content/Modules/Context/Feature";
 import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
 import RequestData from "@Content/Modules/Data/RequestData";
 import Errors from "@Core/Errors/Errors";
-import {mount} from "svelte";
+import {mount, unmount} from "svelte";
 import SelectorMap from "@Content/SelectorMap";
 import MarketLowestPriceTooltip
     from "@Content/Features/Community/MarketHome/Components/MarketLowestPriceTooltip.svelte";
@@ -31,6 +31,9 @@ export default class FMarketLowestPrice extends Feature<CMarketHome> {
 
     #getTooltip(): MarketLowestPriceTooltip {
         if (!this.#tooltip || !this.#tooltip.isMounted()) {
+            if (this.#tooltip) {
+                unmount(this.#tooltip);
+            }
             this.#tooltip = mount(MarketLowestPriceTooltip, {
                 target: document.body
             });
