@@ -134,7 +134,6 @@ export interface SettingsSchema {
     replacecommunityhublinks: boolean,
     hideannouncementcomments: boolean|null,
     showachinstore: boolean,
-    hideactivelistings: boolean,
     showlowestmarketprice: boolean,
     hidespamcomments: boolean,
     spamcommentregex: string,

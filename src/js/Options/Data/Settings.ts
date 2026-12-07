@@ -122,7 +122,6 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     replacecommunityhublinks: false,
     hideannouncementcomments: null,
     showachinstore: true,
-    hideactivelistings: false,
     showlowestmarketprice: true,
     hidespamcomments: false,
     spamcommentregex: "[\\u2500-\\u25FF]",

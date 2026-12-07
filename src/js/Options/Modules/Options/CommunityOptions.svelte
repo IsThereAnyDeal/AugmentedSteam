@@ -15,7 +15,6 @@
         __options_general,
         __options_group,
         __options_groupLinks,
-        __options_hideactivelistings,
         __options_hideannouncementcomments,
         __options_inventory,
         __options_inventoryNavText,
@@ -106,7 +105,6 @@
 <Section title={L(__options_market)}>
     <Toggle bind:value={$settings.showmarkettotal}>{L(__options_marketTotal)}</Toggle>
     <Toggle bind:value={$settings.showlowestmarketprice}>{L(__options_showlowestmarketprice)}</Toggle>
-    <Toggle bind:value={$settings.hideactivelistings}>{L(__options_hideactivelistings)}</Toggle>
 </Section>
 
 <Section title={L(__options_inventory)}>
