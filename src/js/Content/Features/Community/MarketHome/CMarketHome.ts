@@ -5,6 +5,7 @@ import {bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import FMarketStats from "@Content/Features/Community/MarketHome/FMarketStats";
 import FMarketLowestPrice from "@Content/Features/Community/MarketHome/FMarketLowestPrice";
+import FHighlightMarketItems from "@Content/Features/Community/MarketHome/FHighlightMarketItems";
 
 export default class CMarketHome extends CCommunityBase {
 
@@ -36,5 +37,6 @@ export async function run(): Promise<void> {
         ...commonFeatures(),
         FMarketStats,
         FMarketLowestPrice,
+        FHighlightMarketItems
     ]);
 }

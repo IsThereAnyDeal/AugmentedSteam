@@ -1,16 +1,16 @@
 import Feature from "@Content/Modules/Context/Feature";
 import Settings from "@Options/Data/Settings";
-import type CMarketSearch from "@Content/Features/Community/MarketSearch/CMarketSearch";
 import InventoryApiFacade from "@Content/Facades/InventoryApiFacade";
 import SelectorMap from "@Content/SelectorMap";
-import {MountTargetError} from "@Core/Errors/Errors";
 import HighlightsTagsUtils2, {EHighlightStyle} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
+import type CMarketHome from "@Content/Features/Community/MarketHome/CMarketHome";
 
-export default class FHighlightMarketItems extends Feature<CMarketSearch> {
+export default class FHighlightMarketItems extends Feature<CMarketHome> {
 
     #highlighter: HighlightsTagsUtils2;
+    #observer: MutationObserver|null = null;
 
-    constructor(context: CMarketSearch) {
+    constructor(context: CMarketHome) {
         super(context);
         this.#highlighter = new HighlightsTagsUtils2();
     }
@@ -20,28 +20,45 @@ export default class FHighlightMarketItems extends Feature<CMarketSearch> {
     }
 
     override async apply(): Promise<string|null> {
-        const results = document.querySelector(SelectorMap.market.search.container);
-        if (!results) {
-            throw new MountTargetError();
-        }
-
         this.#highlighter.insertStyles();
 
-        new MutationObserver(() => {
-            this.callback();
-        }).observe(
-            results,
-            {
-                childList: true,
-                subtree: true
-            }
-        );
-
-        this.callback();
+        this.context.onPageUpdate.subscribe(() => this.#observe(), true);
         return null;
     }
 
-    private async callback(): Promise<void> {
+    #disconnect(): void {
+        if (this.#observer) {
+            this.#observer.disconnect();
+            this.#observer = null;
+        }
+    }
+
+    #observe(): void {
+        const results = document.querySelector<HTMLElement>(SelectorMap.market.search.container);
+        if (!results) {
+            this.#disconnect();
+            return;
+        }
+
+        if (results.dataset.asObserved) {
+            return;
+        }
+        results.dataset.asObserved = "1";
+        this.#disconnect();
+
+        this.#observer = new MutationObserver(() => {
+            this.#callback();
+        });
+        this.#observer.observe(results, {
+            childList: true,
+            subtree: true
+        });
+
+        this.#callback();
+    }
+
+
+    async #callback(): Promise<void> {
         const hashNamesMap: Map<string, HTMLElement> = new Map();
 
         for (const node of document.querySelectorAll<HTMLAnchorElement>("a")) {
