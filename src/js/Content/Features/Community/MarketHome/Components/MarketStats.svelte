@@ -43,7 +43,7 @@
         data: {
             eResult: number,
             bMore: boolean
-            rgEvents: Array<TEvent>
+            rgItems: Array<TEvent>
         }
     }
 
@@ -84,7 +84,7 @@
     }
 
     function parsePage(history: TMarketHistory['data'], parseUntilEvent: string|null): boolean {
-        for (const event of history.rgEvents) {
+        for (const event of history.rgItems) {
             const id = event.listing.listingid;
 
             if (id === parseUntilEvent) {
@@ -129,8 +129,8 @@
             while (hasMore) {
                 const history = await fetchPage(p);
 
-                if (p === 0 && history.rgEvents.length > 0) {
-                    latestId = history.rgEvents[0]!.listing.listingid;
+                if (p === 0 && history.rgItems.length > 0) {
+                    latestId = history.rgItems[0]!.listing.listingid;
                 }
 
                 const fullPageParsed = parsePage(history, lastListingid)
