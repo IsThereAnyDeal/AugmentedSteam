@@ -57,7 +57,7 @@ function StoreBrowseService(user: UserInterface, origin: EOrigin = EOrigin.Store
 function PlayerService(user: UserInterface, origin: EOrigin = EOrigin.Store): Player {
     return new Player(async (method, requestData, callback) => {
         const url = getServiceUrl("Player", method.name, origin);
-        url.searchParams.set("input_protobuf_encoded", data);
+        url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
 
         if (origin === EOrigin.Community) {
             url.searchParams.set("access_token", await user.getWebApiToken());
@@ -65,9 +65,7 @@ function PlayerService(user: UserInterface, origin: EOrigin = EOrigin.Store): Pl
         }
 
         const response = await fetch(url, {
-            method: /^set|^GetAchievementsProgress/i.test(method.name) ? "POST" : "GET",
-            body,
-            headers
+            method: /^set|^GetAchievementsProgress/i.test(method.name) ? "POST" : "GET"
         });
         const buffer = new Uint8Array(await response.arrayBuffer());
 
