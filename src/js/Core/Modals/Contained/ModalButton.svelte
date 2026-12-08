@@ -22,8 +22,6 @@
 
 <style>
     button {
-        margin-left: 12px;
-        margin-top: 12px;
         border-radius: 2px;
         border: none;
         padding: 1px;

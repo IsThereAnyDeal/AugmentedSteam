@@ -1,31 +1,21 @@
 <script lang="ts">
-    import { preventDefault } from 'svelte/legacy';
-
     import {L} from "@Core/Localization/Localization";
     import ExtensionResources from "@Core/ExtensionResources";
     import {
         __bugFeature,
-        __cancel,
         __clearCache,
         __contribute,
-        __launchRandom, __launchRandomGameError,
-        __ok,
-        __playGame,
+        __launchRandom,
         __thewordoptions,
-        __visitStore,
         __website
     } from "@Strings/_strings";
     import Config from "config";
-    import SteamStoreApiFacade from "@Content/Facades/SteamStoreApiFacade";
-    import DynamicStore from "@Content/Modules/Data/DynamicStore";
     import external from "@Content/externalLink";
     import type UserInterface from "@Core/User/UserInterface";
     import CacheApiFacade from "@Content/Facades/CacheApiFacade";
-    import {onMount} from "svelte";
+    import {mount, onMount, unmount} from "svelte";
     import {fade} from "svelte/transition";
-    import ConfirmDialog from "@Core/Modals/ConfirmDialog";
-    import {EModalAction} from "@Core/Modals/Contained/EModalAction";
-    import AlertDialog from "@Core/Modals/AlertDialog";
+    import LaunchRandomGameModal from "@Content/Modules/Widgets/AugmentedSteam/Components/LaunchRandomGameModal.svelte";
 
     interface Props {
         user: UserInterface;
@@ -34,7 +24,7 @@
     let { user }: Props = $props();
 
     let isOpen: boolean = $state(false);
-    let parentNode: HTMLElement = $state();
+    let parentNode = $state() as HTMLElement;
 
     function outsideClickHandler(e: MouseEvent) {
         const target = e.target as HTMLElement;
@@ -62,46 +52,21 @@
         document.removeEventListener("click", outsideClickHandler);
     }
 
-    async function clearCache(): Promise<void> {
+    async function clearCache(e: Event): Promise<void> {
+        e.preventDefault();
         await CacheApiFacade.clearCache();
         window.location.reload();
     }
 
     async function launchRandom(): Promise<void> {
-        /**
-         * Sometimes we get appid for a game that doesn't have a game page, e.g. dlcs, beta packages etc.
-         * If that happens, try few more times to get a playable game
-         */
-        for (let i=0; i < 10; i++) {
-            const appid = await DynamicStore.getRandomApp();
-            if (!appid) { break; }
-
-            const appdetails = await SteamStoreApiFacade.fetchAppDetails(appid);
-            if (appdetails) {
-                const gameid = appdetails.fullgame?.appid ?? appid;
-                const gamename = appdetails.fullgame?.name ?? appdetails.name;
-
-// FIXME
-//                const confirm = await (new ConfirmDialog(
-//                    L(__playGame, {gamename}),
-//                    `<img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${gameid}/header.jpg">`,
-//                    {
-//                        primary: L(__ok),
-//                        secondary: L(__visitStore),
-//                        cancel: L(__cancel)
-//                    }
-//                )).show();
-//
-//                if (confirm === EModalAction.OK) {
-//                    window.location.assign(`steam://run/${gameid}`)
-//                } else if (confirm === EModalAction.Secondary) {
-//                    window.location.assign(`//store.steampowered.com/app/${gameid}`)
-//                }
-                return;
+        const modal = mount(LaunchRandomGameModal, {
+            target: document.body,
+            props: {
+                oncancel: () => {
+                    unmount(modal)
+                }
             }
-        }
-
-        await (new AlertDialog(L(__launchRandomGameError))).show();
+        });
     }
 
     onMount(() => {
@@ -117,7 +82,7 @@
         <div class="body" onclick={closeMenu} transition:fade={{duration: 100}}>
             <div class="group">
                 <a target="_blank" href={ExtensionResources.getURL("html/options.html")}>{L(__thewordoptions)}</a>
-                <a href="#clear_cache" onclick={preventDefault(clearCache)}>{L(__clearCache)}</a>
+                <a href="#clear_cache" onclick={clearCache}>{L(__clearCache)}</a>
             </div>
             <div class="group">
                 <a {@attach external} href="https://github.com/IsThereAnyDeal/AugmentedSteam">{L(__contribute)}</a>
@@ -131,7 +96,8 @@
 
             {#if user.isSignedIn}
                 <div class="group">
-                    <a id="es_random_game" class="popup_menu_item" onclick={launchRandom}>{L(__launchRandom)}</a>
+                    <!--svelte-ignore a11y_invalid_attribute -->
+                    <a href="#" class="popup_menu_item" onclick={launchRandom}>{L(__launchRandom)}</a>
                 </div>
             {/if}
         </div>
@@ -196,9 +162,10 @@
         box-sizing: border-box;
         text-align: start;
         width: 100%;
-    }
-    a:hover {
-        background: #dcdedf;
-        color: #171a21;
+
+        &:hover {
+            background: #dcdedf;
+            color: #171a21;
+        }
     }
 </style>

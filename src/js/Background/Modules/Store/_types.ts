@@ -44,7 +44,8 @@ export type TAppDetail = {
     support_info: {
         email: string,
         url: string
-    }
+    },
+    header_image: string
 };
 
 export interface TWishlistGame {

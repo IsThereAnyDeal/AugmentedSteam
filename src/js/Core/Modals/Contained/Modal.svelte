@@ -168,7 +168,10 @@
     }
 
     .buttons {
-        text-align: right;
+        margin-top: 12px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
     }
 
     .bg {
