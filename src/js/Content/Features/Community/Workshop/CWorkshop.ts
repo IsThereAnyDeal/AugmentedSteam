@@ -1,9 +1,9 @@
-import CCommunityBase from "../CCommunityBase";
 import FBrowseWorkshops from "./FBrowseWorkshops";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
+import Context from "@Content/Modules/Context/Context";
 
-export default class CWorkshop extends CCommunityBase {}
+export default class CWorkshop extends Context {}
 
 
 /**

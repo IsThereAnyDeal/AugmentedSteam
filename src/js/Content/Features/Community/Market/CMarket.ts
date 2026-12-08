@@ -1,6 +1,5 @@
-import CCommunityBase from "../CCommunityBase";
 import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
-import type {ContextParams} from "@Content/Modules/Context/Context";
+import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import FMarketStats from "@Content/Features/Community/Market/FMarketStats";
@@ -35,7 +34,7 @@ export interface TCEconItem_Description {
     }>
 }
 
-export default class CMarket extends CCommunityBase {
+export default class CMarket extends Context {
 
     onPageNav: ASEventHandler<void> = new ASEventHandler<void>();
     onPageUpdate: ASEventHandler<void> = new ASEventHandler<void>();

@@ -1,4 +1,3 @@
-import CCommunityBase from "../CCommunityBase";
 import FCommunityProfileLinks from "./FCommunityProfileLinks";
 import FWishlistProfileLink from "./FWishlistProfileLink";
 import FCustomBackground from "./FCustomBackground";
@@ -14,6 +13,7 @@ import FTwitchShowcase from "@Content/Features/Community/ProfileHome/FTwitchShow
 import FViewSteamId from "@Content/Features/Community/ProfileHome/FViewSteamId";
 import FBrowserChatButton from "@Content/Features/Community/ProfileHome/FBrowserChatButton";
 import FCustomTheme from "@Content/Features/Community/ProfileHome/FCustomTheme";
+import {CCommunityBase} from "@Content/Features/Community/Common/CCommunityBase";
 
 export default class CProfileHome extends Context {
 

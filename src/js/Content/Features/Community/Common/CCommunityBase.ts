@@ -3,7 +3,7 @@ import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import communityFeatures from "@Content/Features/Community/communityFeatures";
 
-class CCommunityBase extends Context {}
+export class CCommunityBase extends Context {}
 
 
 /**

@@ -1,9 +1,8 @@
 import HTML from "@Core/Html/Html";
-import CCommunityBase from "../CCommunityBase";
 import CommunityUtils from "@Content/Modules/Community/CommunityUtils";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import RequestData from "@Content/Modules/Data/RequestData";
-import type {ContextParams} from "@Content/Modules/Context/Context";
+import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
@@ -14,7 +13,7 @@ import {L} from "@Core/Localization/Localization";
 import {__loading} from "@Strings/_strings";
 import FBadgeCalculations from "@Content/Features/Community/Badges/FBadgeCalculations";
 
-export default class CBadges extends CCommunityBase {
+export default class CBadges extends Context {
 
     readonly myProfile: boolean;
 

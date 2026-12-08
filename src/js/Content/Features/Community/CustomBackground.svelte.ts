@@ -65,6 +65,7 @@ export default class CustomBackground {
         return new Promise<boolean>(resolve => {
             const img = new Image();
             img.onload = function() {
+                // @ts-expect-error
                 resolve(this.width < 1024)
             }
             img.src = url;
