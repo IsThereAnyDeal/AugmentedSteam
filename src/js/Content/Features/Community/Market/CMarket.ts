@@ -118,7 +118,7 @@ export async function run(): Promise<void> {
     await features(context, [
         ...commonFeatures(),
         FMarketStats,
-        FMarketLowestPrice,
+        // FMarketLowestPrice,
         FHighlightMarketItems,
         FSoldAmountLastDay,
         FBadgePageLink,
