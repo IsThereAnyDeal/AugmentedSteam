@@ -4,9 +4,9 @@ import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
 import RequestData from "@Content/Modules/Data/RequestData";
 import SelectorMap from "@Content/SelectorMap";
 import {mount, unmount} from "svelte";
-import CMarketHome, {MarketPage} from "@Content/Features/Community/MarketHome/CMarketHome";
+import CMarket, {MarketPage} from "@Content/Features/Community/Market/CMarket";
 
-export default class FSoldAmountLastDay extends Feature<CMarketHome> {
+export default class FSoldAmountLastDay extends Feature<CMarket> {
 
     #mounted: self_|null = null;
 

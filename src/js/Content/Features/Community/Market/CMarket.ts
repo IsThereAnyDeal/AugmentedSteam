@@ -3,13 +3,13 @@ import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 import type {ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
-import FMarketStats from "@Content/Features/Community/MarketHome/FMarketStats";
-import FMarketLowestPrice from "@Content/Features/Community/MarketHome/FMarketLowestPrice";
-import FHighlightMarketItems from "@Content/Features/Community/MarketHome/FHighlightMarketItems";
-import FSoldAmountLastDay from "@Content/Features/Community/MarketHome/FSoldAmountLastDay";
+import FMarketStats from "@Content/Features/Community/Market/FMarketStats";
+import FMarketLowestPrice from "@Content/Features/Community/Market/FMarketLowestPrice";
+import FHighlightMarketItems from "@Content/Features/Community/Market/FHighlightMarketItems";
+import FSoldAmountLastDay from "@Content/Features/Community/Market/FSoldAmountLastDay";
 import RequestData from "@Content/Modules/Data/RequestData";
-import FBadgePageLink from "@Content/Features/Community/MarketHome/FBadgePageLink";
-import FBackgroundPreviewLink from "@Content/Features/Community/MarketHome/FBackgroundPreviewLink";
+import FBadgePageLink from "@Content/Features/Community/Market/FBadgePageLink";
+import FBackgroundPreviewLink from "@Content/Features/Community/Market/FBackgroundPreviewLink";
 
 export const enum MarketPage {
     Listing,
@@ -35,7 +35,7 @@ export interface TCEconItem_Description {
     }>
 }
 
-export default class CMarketHome extends CCommunityBase {
+export default class CMarket extends CCommunityBase {
 
     onPageNav: ASEventHandler<void> = new ASEventHandler<void>();
     onPageUpdate: ASEventHandler<void> = new ASEventHandler<void>();
@@ -114,7 +114,7 @@ export default class CMarketHome extends CCommunityBase {
  */
 export async function run(): Promise<void> {
     const params = await bootstrapReact();
-    const context = new CMarketHome(params);
+    const context = new CMarket(params);
 
     await features(context, [
         ...commonFeatures(),

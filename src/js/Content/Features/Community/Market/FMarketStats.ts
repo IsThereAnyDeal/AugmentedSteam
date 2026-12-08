@@ -1,12 +1,12 @@
 import Feature from "@Content/Modules/Context/Feature";
-import type CMarketHome from "@Content/Features/Community/MarketHome/CMarketHome";
-import MarketStats from "@Content/Features/Community/MarketHome/Components/MarketStats.svelte";
+import type CMarket from "@Content/Features/Community/Market/CMarket";
+import MarketStats from "@Content/Features/Community/Market/Components/MarketStats.svelte";
 import Settings from "@Options/Data/Settings";
 import {mount, unmount} from "svelte";
 import SelectorMap from "@Content/SelectorMap";
 import {MountTargetError} from "@Core/Errors/Errors";
 
-export default class FMarketStats extends Feature<CMarketHome> {
+export default class FMarketStats extends Feature<CMarket> {
 
     #stats: MarketStats|null = null;
 

@@ -3,14 +3,14 @@ import Settings from "@Options/Data/Settings";
 import InventoryApiFacade from "@Content/Facades/InventoryApiFacade";
 import SelectorMap from "@Content/SelectorMap";
 import HighlightsTagsUtils2, {EHighlightStyle} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
-import type CMarketHome from "@Content/Features/Community/MarketHome/CMarketHome";
+import type CMarket from "@Content/Features/Community/Market/CMarket";
 
-export default class FHighlightMarketItems extends Feature<CMarketHome> {
+export default class FHighlightMarketItems extends Feature<CMarket> {
 
     #highlighter: HighlightsTagsUtils2;
     #observer: MutationObserver|null = null;
 
-    constructor(context: CMarketHome) {
+    constructor(context: CMarket) {
         super(context);
         this.#highlighter = new HighlightsTagsUtils2();
     }

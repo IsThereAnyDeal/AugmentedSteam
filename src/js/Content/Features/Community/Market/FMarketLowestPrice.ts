@@ -1,5 +1,5 @@
 import Settings from "@Options/Data/Settings";
-import type CMarketHome from "@Content/Features/Community/MarketHome/CMarketHome";
+import type CMarket from "@Content/Features/Community/Market/CMarket";
 import Feature from "@Content/Modules/Context/Feature";
 import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
 import RequestData from "@Content/Modules/Data/RequestData";
@@ -7,9 +7,9 @@ import Errors from "@Core/Errors/Errors";
 import {mount, unmount} from "svelte";
 import SelectorMap from "@Content/SelectorMap";
 import MarketLowestPriceTooltip
-    from "@Content/Features/Community/MarketHome/Components/MarketLowestPriceTooltip.svelte";
+    from "@Content/Features/Community/Market/Components/MarketLowestPriceTooltip.svelte";
 
-export default class FMarketLowestPrice extends Feature<CMarketHome> {
+export default class FMarketLowestPrice extends Feature<CMarket> {
 
     readonly #loadedMarketPrices: Map<string, string> = new Map();
     #timeout: boolean = false; // Whether the user has been timed-out

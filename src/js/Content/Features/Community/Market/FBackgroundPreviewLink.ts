@@ -1,11 +1,11 @@
-import self_ from "./FBadgePageLink.svelte";
+import self_ from "./FBackgroundPreviewLink.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import {mount, unmount} from "svelte";
 import dynamicNode from "@Content/Modules/DOM/DynamicNode";
 import SelectorMap from "@Content/SelectorMap";
-import CMarketHome, {EItemClass, MarketPage} from "@Content/Features/Community/MarketHome/CMarketHome";
+import CMarket, {EItemClass, MarketPage} from "@Content/Features/Community/Market/CMarket";
 
-export default class FBadgePageLink extends Feature<CMarketHome> {
+export default class FBackgroundPreviewLink extends Feature<CMarket> {
 
     #mounted: self_|null = null;
 
@@ -25,7 +25,7 @@ export default class FBadgePageLink extends Feature<CMarketHome> {
 
     #unmount(): void {
         if (this.#mounted) {
-            console.log("FBadgePageLink unmounting");
+            console.log("FBackgroundPreviewLink unmounting");
             unmount(this.#mounted);
             this.#mounted = null;
         }
@@ -39,29 +39,19 @@ export default class FBadgePageLink extends Feature<CMarketHome> {
 
         if (this.context.appid !== 753) {
             // return "Wrong app type";
-            console.log("Wrong app type");
             return;
         }
 
         if (this.context.itemClass === null
-            || ![String(EItemClass.Card), String(EItemClass.BoosterPack)].includes(this.context.itemClass)) {
+          || this.context.itemClass !== String(EItemClass.Background)) {
             // return `Wrong or unknown item class (${this.context.itemClass})`;
-            console.log(`Wrong or unknown item class (${this.context.itemClass})`);
             return;
         }
 
-        const gameAppId = parseInt(this.context.marketHash);
-        if (!gameAppId) {
-            // return "Didn't find game appid";
+        const url = this.context.item?.icon_url;
+        if (!url) {
+            // return "Image not found";
             return;
-        }
-
-        let isFoil: boolean = false;
-        for (const tag of this.context.item?.tags ?? []) {
-            if (tag.category === "cardborder") {
-                isFoil = tag.internal_name === "cardborder_1";
-                break;
-            }
         }
 
         const target = await dynamicNode<HTMLElement>({
@@ -69,14 +59,15 @@ export default class FBadgePageLink extends Feature<CMarketHome> {
             selector: () => document.querySelector(SelectorMap.market.listing.addToWatchlistBox)
         });
 
+
         this.#unmount();
         this.#mounted = mount(self_, {
             target,
             props: {
-                gameAppId,
-                isFoil
+                profileUrl: this.context.user.profileUrl,
+                background: "/economy/image/"+url
             }
         });
-        console.log("FBadgePageLink mounted");
+        console.log("FBackgroundPreviewLink mounted");
     }
 }
