@@ -5,7 +5,6 @@ import Settings from "@Options/Data/Settings";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 import ServiceFactory, {EOrigin} from "@Protobufs/ServiceFactory";
-import Long from "long";
 
 export default class FWishlistProfileLink extends Feature<CProfileHome> {
 

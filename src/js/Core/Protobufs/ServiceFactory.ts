@@ -8,11 +8,20 @@ export const enum EOrigin {
     Community = "https://steamcommunity.com"
 }
 
+function getServiceUrl(service: string, method: string, origin: EOrigin): URL {
+    return new URL(
+        origin === EOrigin.Store
+            ? `https://store.steampowered.com/um/${service}/${method}`
+            : `https://api.steampowered.com/I${service}Service/${method}/v1`
+    );
+}
+
 function WishlistService(user: UserInterface, origin: EOrigin = EOrigin.Store): Wishlist {
     return new Wishlist(async (method, requestData, callback) => {
-        const url = new URL(`https://api.steampowered.com/IWishlistService/${method.name}/v1`);
+        const url = getServiceUrl("Wishlist", method.name, origin);
+
         url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
-        if (method.name !== "GetWishlistItemCount") {
+        if (origin === EOrigin.Community && method.name !== "GetWishlistItemCount") {
             url.searchParams.set("access_token", await user.getWebApiToken());
             url.searchParams.set("origin", origin);
         }
@@ -30,10 +39,13 @@ function WishlistService(user: UserInterface, origin: EOrigin = EOrigin.Store): 
 
 function StoreBrowseService(user: UserInterface, origin: EOrigin = EOrigin.Store): StoreBrowse {
     return new StoreBrowse(async (method, requestData, callback) => {
-        const url = new URL(`https://api.steampowered.com/IStoreBrowseService/${method.name}/v1`);
-        url.searchParams.set("access_token", await user.getWebApiToken());
+        const url = getServiceUrl("StoreBrowse", method.name, origin);
         url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
-        url.searchParams.set("origin", origin);
+
+        if (origin === EOrigin.Community) {
+            url.searchParams.set("access_token", await user.getWebApiToken());
+            url.searchParams.set("origin", origin);
+        }
 
         const response = await fetch(url);
         const buffer = new Uint8Array(await response.arrayBuffer());
@@ -44,13 +56,18 @@ function StoreBrowseService(user: UserInterface, origin: EOrigin = EOrigin.Store
 
 function PlayerService(user: UserInterface, origin: EOrigin = EOrigin.Store): Player {
     return new Player(async (method, requestData, callback) => {
-        const url = new URL(`https://api.steampowered.com/IPlayerService/${method.name}/v1`);
-        url.searchParams.set("access_token", await user.getWebApiToken());
-        url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
-        url.searchParams.set("origin", origin);
+        const url = getServiceUrl("Player", method.name, origin);
+        url.searchParams.set("input_protobuf_encoded", data);
+
+        if (origin === EOrigin.Community) {
+            url.searchParams.set("access_token", await user.getWebApiToken());
+            url.searchParams.set("origin", origin);
+        }
 
         const response = await fetch(url, {
-            method: /^set|^GetAchievementsProgress/i.test(method.name) ? "POST" : "GET"
+            method: /^set|^GetAchievementsProgress/i.test(method.name) ? "POST" : "GET",
+            body,
+            headers
         });
         const buffer = new Uint8Array(await response.arrayBuffer());
 
@@ -60,10 +77,13 @@ function PlayerService(user: UserInterface, origin: EOrigin = EOrigin.Store): Pl
 
 function QuestService(user: UserInterface, origin: EOrigin = EOrigin.Store): Quest {
     return new Quest(async (method, requestData, callback) => {
-        const url = new URL(`https://api.steampowered.com/IQuestService/${method.name}/v1`);
-        url.searchParams.set("access_token", await user.getWebApiToken());
+        const url = getServiceUrl("Quest", method.name, origin);
         url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
-        url.searchParams.set("origin", origin);
+
+        if (origin === EOrigin.Community) {
+            url.searchParams.set("access_token", await user.getWebApiToken());
+            url.searchParams.set("origin", origin);
+        }
 
         const response = await fetch(url, {
             method: /^set/i.test(method.name) ? "POST" : "GET"
