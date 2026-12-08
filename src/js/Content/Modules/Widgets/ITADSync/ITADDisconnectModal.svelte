@@ -22,7 +22,7 @@
 </script>
 
 
-<Modal title={L(__itad_expired)} showClose on:button={oncancel}>
+<Modal title={L(__itad_expired)} showClose {oncancel}>
     <button type="button" onclick={reauthorize}>
         {L(__itad_reauthorize)}
     </button>
