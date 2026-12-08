@@ -1,3 +1,10 @@
+<script lang="ts" module>
+    const enum EventType {
+        Sell = 3,
+        Buy = 4
+    }
+</script>
+
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
     import {
@@ -15,11 +22,6 @@
     import {onMount} from "svelte";
     import LargeSteamButton from "@Content/Steam/LargeSteamButton.svelte";
     import SmallSteamButton from "@Content/Steam/SmallSteamButton.svelte";
-
-    const enum EventType {
-        Sell = 3,
-        Buy = 4
-    }
 
     interface TEvent {
         listing: {
