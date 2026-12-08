@@ -13,11 +13,11 @@
 
     let { user, marketInfo }: Props = $props();
 
-    let assetId: string = $state();
-    let appid: number = $state();
-    let itemType: string = $state();
-    let saving: boolean = $state();
-    let equipped: boolean = $state();
+    let assetId = $state() as string;
+    let appid = $state() as number;
+    let itemType = $state() as string;
+    let saving = $state() as boolean;
+    let equipped = $state() as boolean;
 
     async function onclick(e: Event): Promise<void> {
         e.preventDefault();
