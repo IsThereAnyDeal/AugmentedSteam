@@ -16,7 +16,7 @@ export default class FSoldAmountLastDay extends Feature<CMarketHome> {
     }
 
     override async apply(): Promise<string|null> {
-        this.context.onPageNav.subscribe(() => this.#onPageNav(), true)
+        this.context.onPageNav.subscribe(() => this.#onPageNav())
         return null;
     }
 
@@ -39,7 +39,6 @@ export default class FSoldAmountLastDay extends Feature<CMarketHome> {
             console.log("FSoldAmountLastDay already mounted");
             return;
         }
-        this.#unmount();
         const country = this.context.user.storeCountry;
         const currencyNumber = CurrencyManager.getCurrencyInfo(CurrencyManager.storeCurrency).id;
 
@@ -52,12 +51,13 @@ export default class FSoldAmountLastDay extends Feature<CMarketHome> {
             throw new Error("Failed to load data");
         }
 
-        console.log("FSoldAmountLastDay mounting");
+        this.#unmount();
         this.#mounted = mount(self_, {
             target,
             props: {
                 volume: data.volume ?? 0
             }
         });
+        console.log("FSoldAmountLastDay mounted");
     }
 }

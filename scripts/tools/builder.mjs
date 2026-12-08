@@ -92,7 +92,6 @@ export default async function(options) {
             "community/guides": "Community/App/Guides/CGuides.ts",
             "community/inventory": "Community/Inventory/CInventory.ts",
             "community/market_home": "Community/MarketHome/CMarketHome.ts",
-//            "community/market_listing": "Community/MarketListing/CMarketListing.ts",
             "community/myworkshop": "Community/MyWorkshop/CMyWorkshop.ts",
             "community/profile_activity": "Community/ProfileActivity/CProfileActivity.ts",
             "community/profile_edit": "Community/ProfileEdit/CProfileEdit.ts",

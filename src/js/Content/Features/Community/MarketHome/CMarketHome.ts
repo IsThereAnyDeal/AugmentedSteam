@@ -7,10 +7,32 @@ import FMarketStats from "@Content/Features/Community/MarketHome/FMarketStats";
 import FMarketLowestPrice from "@Content/Features/Community/MarketHome/FMarketLowestPrice";
 import FHighlightMarketItems from "@Content/Features/Community/MarketHome/FHighlightMarketItems";
 import FSoldAmountLastDay from "@Content/Features/Community/MarketHome/FSoldAmountLastDay";
+import RequestData from "@Content/Modules/Data/RequestData";
+import FBadgePageLink from "@Content/Features/Community/MarketHome/FBadgePageLink";
+import FBackgroundPreviewLink from "@Content/Features/Community/MarketHome/FBackgroundPreviewLink";
 
 export const enum MarketPage {
     Listing,
     Other
+}
+
+export const enum EItemClass {
+    Card = "item_class_2",
+    Background = "item_class_3",
+    BoosterPack = "item_class_5"
+}
+
+// partial, derived from CEconItem_Description
+export interface TCEconItem_Description {
+    appid: number,
+    icon_url: string,
+    icon_url_large: string,
+    market_fee_app: number,
+    market_hash_name: string,
+    tags: Array<{
+        category: string,
+        internal_name: string
+    }>
 }
 
 export default class CMarketHome extends CCommunityBase {
@@ -23,6 +45,8 @@ export default class CMarketHome extends CCommunityBase {
 
     appid: number = 0;
     marketHash: string = "";
+    item: TCEconItem_Description|null = null;
+    itemClass: string|null = null;
 
     constructor(params: ContextParams) {
         super(params);
@@ -39,10 +63,23 @@ export default class CMarketHome extends CCommunityBase {
         });
     }
 
-    #handlePageNav(): void {
+    async #fetchItemDescription(appid: number, marketHash: string): Promise<TCEconItem_Description|null> {
+        const response = await RequestData.getJson<{data: TCEconItem_Description}>(
+            `https://steamcommunity.com/market/actions?q=QueryDescription&qp=[${appid},"${marketHash}"]`
+        );
+        return response?.data ?? null;
+    }
+
+    async #handlePageNav(): Promise<void> {
         if (this.#currentUrl === window.location.href) {
             return;
         }
+
+        this.currentPage = MarketPage.Other;
+        this.appid = 0;
+        this.marketHash = "";
+        this.item = null;
+        this.itemClass = null;
 
         this.#currentUrl = window.location.href;
         let m;
@@ -50,10 +87,19 @@ export default class CMarketHome extends CCommunityBase {
             this.currentPage = MarketPage.Listing;
             this.appid = Number(m[1]);
             this.marketHash = m[2]!;
-        } else {
-            this.currentPage = MarketPage.Other;
-            this.appid = 0;
-            this.marketHash = "";
+            try {
+                this.item = await this.#fetchItemDescription(this.appid, this.marketHash);
+                for (const tag of this.item?.tags ?? []) {
+                    if (tag.category === "item_class") {
+                        this.itemClass = tag.internal_name ?? null;
+                        break;
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+                this.item = null;
+                this.itemClass = null;
+            }
         }
         this.onPageNav.dispatch();
 
@@ -76,6 +122,7 @@ export async function run(): Promise<void> {
         FMarketLowestPrice,
         FHighlightMarketItems,
         FSoldAmountLastDay,
-
+        FBadgePageLink,
+        FBackgroundPreviewLink
     ]);
 }
