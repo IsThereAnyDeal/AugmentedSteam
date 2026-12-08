@@ -40,7 +40,7 @@
                  */
                 const data = {"communityitemid": Number(assetId)};
 
-                const player = ServiceFactory.PlayerService(user);
+                const player = ServiceFactory.PlayerService(user, EOrigin.Community);
                 switch (itemType) {
                     case "profilebackground":     await player.setProfileBackground(data);     break;
                     case "miniprofilebackground": await player.setMiniProfileBackground(data); break;
