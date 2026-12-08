@@ -12,7 +12,7 @@ function getServiceUrl(service: string, method: string, origin: EOrigin): URL {
     return new URL(
         origin === EOrigin.Store
             ? `https://store.steampowered.com/um/${service}/${method}`
-            : `https://api.steampowered.com/I${service}Service/${method}/v1`
+            : `https://steamcommunity.com/um/${service}/${method}`
     );
 }
 
@@ -57,15 +57,27 @@ function StoreBrowseService(user: UserInterface, origin: EOrigin = EOrigin.Store
 function PlayerService(user: UserInterface, origin: EOrigin = EOrigin.Store): Player {
     return new Player(async (method, requestData, callback) => {
         const url = getServiceUrl("Player", method.name, origin);
-        url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
 
         if (origin === EOrigin.Community) {
             url.searchParams.set("access_token", await user.getWebApiToken());
             url.searchParams.set("origin", origin);
         }
 
+        const queryMethod: string = /^set|^GetAchievementsProgress/i.test(method.name) ? "POST" : "GET";
+
+        let body: BodyInit|undefined = undefined;
+        let headers: HeadersInit = {};
+        if (queryMethod === "POST") {
+            headers['Content-Type'] = "application/octet-stream";
+            body = requestData as BodyInit;
+        } else {
+            url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
+        }
+
         const response = await fetch(url, {
-            method: /^set|^GetAchievementsProgress/i.test(method.name) ? "POST" : "GET"
+            method: queryMethod,
+            body,
+            headers
         });
         const buffer = new Uint8Array(await response.arrayBuffer());
 
