@@ -35,8 +35,8 @@
     let selling: boolean = $state(false);
     let status: string|null = $state(null);
 
-    let qs_node: HTMLElement = $state();
-    let is_node: HTMLElement = $state();
+    let qs_node = $state() as HTMLElement;
+    let is_node = $state() as HTMLElement;
 
     async function clickHandler(e: MouseEvent, price: number): Promise<void> {
         e.preventDefault();
@@ -98,16 +98,15 @@
         return prices;
     }
 
-    run(() => {
+    $effect(() => {
         if (qs_node) {
             SteamFacade.vTooltip(`#as_qsell`);
         }
-    });
-    run(() => {
+
         if (is_node) {
             SteamFacade.vTooltip(`#as_isell`);
         }
-    });
+    })
 </script>
 
 

@@ -16,6 +16,19 @@ function getServiceUrl(service: string, method: string, origin: EOrigin): URL {
     );
 }
 
+function getRequestParams(method: string, url: URL,  requestData: Uint8Array): {body?: BodyInit, headers: HeadersInit } {
+    let body: BodyInit|undefined = undefined;
+    let headers: HeadersInit = {};
+    if (method === "POST") {
+        headers['Content-Type'] = "application/octet-stream";
+        body = requestData as BodyInit;
+    } else {
+        url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
+    }
+
+    return { body, headers }
+}
+
 function WishlistService(user: UserInterface, origin: EOrigin = EOrigin.Store): Wishlist {
     return new Wishlist(async (method, requestData, callback) => {
         const url = getServiceUrl("Wishlist", method.name, origin);
@@ -64,15 +77,7 @@ function PlayerService(user: UserInterface, origin: EOrigin = EOrigin.Store): Pl
         }
 
         const queryMethod: string = /^set|^GetAchievementsProgress/i.test(method.name) ? "POST" : "GET";
-
-        let body: BodyInit|undefined = undefined;
-        let headers: HeadersInit = {};
-        if (queryMethod === "POST") {
-            headers['Content-Type'] = "application/octet-stream";
-            body = requestData as BodyInit;
-        } else {
-            url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
-        }
+        const {body, headers} = getRequestParams(queryMethod, url, requestData);
 
         const response = await fetch(url, {
             method: queryMethod,
@@ -88,15 +93,19 @@ function PlayerService(user: UserInterface, origin: EOrigin = EOrigin.Store): Pl
 function QuestService(user: UserInterface, origin: EOrigin = EOrigin.Store): Quest {
     return new Quest(async (method, requestData, callback) => {
         const url = getServiceUrl("Quest", method.name, origin);
-        url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
 
         if (origin === EOrigin.Community) {
             url.searchParams.set("access_token", await user.getWebApiToken());
             url.searchParams.set("origin", origin);
         }
 
+        const queryMethod = /^set/i.test(method.name) ? "POST" : "GET";
+        const {body, headers} = getRequestParams(queryMethod, url, requestData);
+
         const response = await fetch(url, {
-            method: /^set/i.test(method.name) ? "POST" : "GET"
+            method: queryMethod,
+            body,
+            headers
         });
         const buffer = new Uint8Array(await response.arrayBuffer());
 

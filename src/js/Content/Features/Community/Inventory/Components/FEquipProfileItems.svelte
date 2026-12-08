@@ -1,6 +1,4 @@
 <script lang="ts">
-    import { run } from 'svelte/legacy';
-
     import {__equipOnProfile, __saved, __saving} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import ServiceFactory from "@Protobufs/ServiceFactory";
@@ -64,7 +62,7 @@
     // const player = ServiceFactory.PlayerService(user);
     // const equipped = await player.getProfileItemsEquipped({steamid: Long.fromString(user.steamId), language: "en"});
 
-    run(() => {
+    $effect(() => {
         marketInfo;
         assetId = marketInfo.assetId;
         appid = marketInfo.appid;
