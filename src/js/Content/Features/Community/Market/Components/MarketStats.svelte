@@ -44,7 +44,7 @@
     interface TMarketHistory {
         data: {
             eResult: number,
-            bMore: boolean
+            cTotal: number
             rgItems: Array<TEvent>
         }
     }
@@ -64,6 +64,7 @@
 
     let latestId: string|null = null;
     let p: number = 0;
+    let loaded: number = 0;
 
     let node = $state() as HTMLElement;
 
@@ -136,7 +137,8 @@
                 }
 
                 const fullPageParsed = parsePage(history, lastListingid)
-                hasMore = history.bMore && fullPageParsed;
+                loaded += history.rgItems.length;
+                hasMore = loaded < history.cTotal && fullPageParsed;
                 p++;
             }
 
