@@ -15,7 +15,7 @@ export default class FExportWishlist extends Feature<CWishlist> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         mount(WishlistButton, {
             target: await getMenuNode().getTarget(2),
             props: {
@@ -23,7 +23,6 @@ export default class FExportWishlist extends Feature<CWishlist> {
                 onclick: () => this.#openForm()
             }
         });
-        return null;
     }
 
     #openForm(): void {

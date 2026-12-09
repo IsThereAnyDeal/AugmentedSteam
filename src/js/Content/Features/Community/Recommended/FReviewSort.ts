@@ -36,11 +36,11 @@ export default class FReviewSort extends Feature<CRecommended> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         // Total number of reviews. Passed to background script for fetching reviews.
         this.#reviewCount = Number(document.querySelector<HTMLElement>("#rightContents .review_stat .giantNumber")?.textContent?.trim());
         if (this.#reviewCount <= 1) {
-            return null;
+            return;
         }
 
         // Current profile path. Passed to background script for fetching reviews.
@@ -81,8 +81,6 @@ export default class FReviewSort extends Feature<CRecommended> {
                 }
             }
         });
-
-        return null;
     }
 
     async #sortReviews(sortBy: string, reversed: boolean): Promise<void> {

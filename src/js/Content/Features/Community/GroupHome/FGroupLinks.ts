@@ -11,9 +11,9 @@ export default class FGroupLinks extends Feature<CGroupHome> {
         return Settings.group_steamgifts;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.groupId === null) {
-            return null;
+            return;
         }
 
         const anchor = document.querySelector(".responsive_hidden > .rightbox")
@@ -31,6 +31,5 @@ export default class FGroupLinks extends Feature<CGroupHome> {
                 groupId: this.context.groupId!
             }
         });
-        return null;
     }
 }

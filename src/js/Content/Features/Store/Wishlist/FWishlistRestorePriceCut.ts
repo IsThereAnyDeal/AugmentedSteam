@@ -10,12 +10,10 @@ export default class FWishlistRestorePriceCut extends Feature<CWishlist> {
         return Settings.restore_price_cut;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.context.dom.onUpdate.subscribe(() => {
             this.#checkPrices();
         }, true);
-
-        return null;
     }
 
     #replace(cutIconNode: HTMLElement, cut: number): void {

@@ -12,19 +12,22 @@ export default class FCommunityAppPageWishlist extends Feature<CApp> {
         return Settings.wlbuttoncommunityapp;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.user.isSignedIn) {
-            return "Must be logged in";
+            this.message("Must be logged in");
+            return;
         }
 
         const appid = this.context.appid;
         if (!appid) {
-            return "No appid found";
+            this.message("No appid found");
+            return;
         }
 
         const {owned, wishlisted} = await DynamicStore.getAppStatus(`app/${appid}`);
         if (owned) {
-            return "Already owned";
+            this.message("Already owned");
+            return;
         }
 
         const target = document.querySelector(".apphub_OtherSiteInfo");
@@ -36,6 +39,5 @@ export default class FCommunityAppPageWishlist extends Feature<CApp> {
             target,
             props: {appid, wishlisted}
         });
-        return null;
     }
 }

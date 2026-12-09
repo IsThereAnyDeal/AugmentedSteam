@@ -9,7 +9,7 @@ export default class FFriendsCount extends Feature<CFriendsThatPlay> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         for (const header of document.querySelectorAll(".friendListSectionHeader")) {
             const profileList = header.nextElementSibling;
             if (!profileList) { continue; }
@@ -23,6 +23,5 @@ export default class FFriendsCount extends Feature<CFriendsThatPlay> {
                 HTML.beforeEnd(header, html);
             }
         }
-        return null;
     }
 }

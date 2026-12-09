@@ -14,10 +14,11 @@ export default class FReviewScores extends Feature<CApp> {
         return Settings.showmcus || Settings.showoc;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#reviews = (await this.context.data)?.reviews ?? null;
         if (!this.#reviews) {
-            return "No data";
+            this.message("No data");
+            return;
         }
 
         const metascoreNode = document.querySelector("#game_area_metascore");
@@ -29,7 +30,6 @@ export default class FReviewScores extends Feature<CApp> {
         if (Settings.showmcus) {
             this.#mountMetacritic(metascoreNode);
         }
-        return null;
     }
 
     #mountOpencritic(metascoreNode: Element|null) {

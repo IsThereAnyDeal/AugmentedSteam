@@ -9,14 +9,14 @@ export default class FRemoveBroadcasts extends Feature<Context> {
         return Settings.removebroadcasts;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const observer = new MutationObserver(() => {
             const broadcastNode = document.querySelector("[data-featuretarget=broadcast-embed],.SaleBroadcastSection_trgt");
             if (!broadcastNode) {
                 return;
             }
 
-            console.log("Removing broadcast");
+            this.message("Removing broadcast");
             broadcastNode.remove();
             DOMHelper.insertScript("scriptlets/Store/App/stopBroadcast.js");
             
@@ -26,6 +26,5 @@ export default class FRemoveBroadcasts extends Feature<Context> {
             subtree: true,
             childList: true,
         });
-        return null;
     }
 }

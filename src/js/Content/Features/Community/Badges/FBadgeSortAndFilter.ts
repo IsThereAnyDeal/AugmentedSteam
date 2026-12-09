@@ -22,11 +22,10 @@ export default class FBadgeSortAndFilter extends Feature<CBadges> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#addSort();
         this.#addFilter();
         this.#addViewOptions();
-        return null;
     }
 
     #addSort(): void {

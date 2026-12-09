@@ -21,7 +21,7 @@ export default class FWishlistITADPrices extends Feature<CWishlist> {
         return Settings.showlowestprice_onwishlist;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.loader = new Prices(this.context.user);
 
         const ChunkSize = 40;
@@ -54,8 +54,6 @@ export default class FWishlistITADPrices extends Feature<CWishlist> {
             this.currentHoverAppid = appid;
             this.attachPrice(node, appid);
         });
-
-        return null;
     }
 
     private async attachPrice(node: HTMLElement, appid: number): Promise<void> {

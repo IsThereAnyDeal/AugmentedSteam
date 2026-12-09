@@ -13,10 +13,11 @@ export default class FPlayers extends Feature<CApp> {
             && !this.context.isVideoOrHardware;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const players = (await this.context.data)?.players;
         if (!players) {
-            return "No players data";
+            this.message("No players data");
+            return;
         }
 
         const target = document.querySelector(".rightcol.game_meta_data");
@@ -33,6 +34,5 @@ export default class FPlayers extends Feature<CApp> {
                 peakAll: players.peak_all
             }
         });
-        return null;
     }
 }

@@ -13,7 +13,7 @@ export default class FCartHistoryLink extends Feature<Context> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const anchor = await dynamicNode({
             selector: () => document.querySelector<HTMLElement>(SelectorMap.store.cart.yourShoppingCartBreadcrumb)
         });
@@ -23,7 +23,5 @@ export default class FCartHistoryLink extends Feature<Context> {
                 ${L(__shoppingCartHistory)}
             </a>`
         );
-
-        return null;
     }
 }

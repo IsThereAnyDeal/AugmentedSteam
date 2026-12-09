@@ -14,14 +14,12 @@ export default class FWishlistUserNotes extends Feature<CWishlist> {
         return this.context.isMyWishlist && Settings.user_notes_wishlist;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#notes ??= new UserNotes();
 
         this.context.dom.onUpdate.subscribe(() => {
             this.#addNotes();
         }, true);
-
-        return null;
     }
 
     async #addNotes(): Promise<void> {

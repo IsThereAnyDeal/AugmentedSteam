@@ -12,10 +12,11 @@ export default class FBundleSubTitle extends Feature<Context> {
         return Settings.tabtitle_appname_first;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const pageHeader = document.querySelector("h2.pageheader");
         if (!pageHeader) {
-            return "Didn't find title";
+            this.message("Didn't find title");
+            return;
         }
 
         const title = pageHeader.textContent.trim();
@@ -23,6 +24,5 @@ export default class FBundleSubTitle extends Feature<Context> {
         if (!document.title.startsWith(title)) {
             document.title = title + " - " + document.title;
         }
-        return null;
     }
 }

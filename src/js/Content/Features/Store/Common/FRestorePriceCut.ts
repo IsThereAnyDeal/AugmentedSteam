@@ -8,7 +8,7 @@ export default class FRestorePriceCut extends Feature<CApp> { // StoreBase
         return Settings.restore_price_cut;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const discountNodes = document.querySelectorAll<HTMLDivElement>(".game_purchase_discount:has(.discount_icon)");
 
         for (const node of discountNodes) {
@@ -44,6 +44,5 @@ export default class FRestorePriceCut extends Feature<CApp> { // StoreBase
 
             finalPriceNode.closest(".generic_discount")?.classList.remove("generic_discount");
         }
-        return null;
     }
 }

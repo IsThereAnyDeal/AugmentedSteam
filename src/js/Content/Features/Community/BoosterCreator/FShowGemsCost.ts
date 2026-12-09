@@ -20,7 +20,7 @@ export default class FShowGemsCost extends Feature<CBoosterCreator> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         const boosterData = (await SteamFacade.global<{sm_rgBoosterData: BoosterData}>("CBoosterCreatorPage"))?.sm_rgBoosterData;
         if (!boosterData) {
@@ -40,6 +40,5 @@ export default class FShowGemsCost extends Feature<CBoosterCreator> {
                 option.append(` - ${data.price} ${gemWord}`);
             }
         }
-        return null;
     }
 }

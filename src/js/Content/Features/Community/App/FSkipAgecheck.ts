@@ -11,8 +11,7 @@ export default class FSkipAgecheck extends Feature<Context> {
         return Settings.send_age_info;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         document.querySelector<HTMLButtonElement>(".contentcheck_desc_ctn button[onclick^=Proceed]")?.click();
-        return null;
     }
 }

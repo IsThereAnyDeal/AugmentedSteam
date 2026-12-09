@@ -10,7 +10,7 @@ export default class FLicensesSummary extends Feature<CLicenses> {
         return true; // FIXME add setting
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         let target = document.querySelector(".youraccount_page");
         if (!target) {
             throw new MountTargetError()
@@ -20,6 +20,5 @@ export default class FLicensesSummary extends Feature<CLicenses> {
             target,
             anchor: target.firstElementChild ?? undefined,
         });
-        return null;
     }
 }

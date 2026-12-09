@@ -14,7 +14,7 @@ export default class FReleaseCountdown extends Feature<CApp> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const comingSoon: HTMLElement|null = document.querySelector<HTMLDivElement>(".game_area_comingsoon");
         if (!comingSoon) {
             throw new MountTargetError();
@@ -33,22 +33,22 @@ export default class FReleaseCountdown extends Feature<CApp> {
         });
 
         if (response.storeItems.length === 0) {
-            return null;
+            return;
         }
 
         const release = response.storeItems[0]!.release;
         if (!release) {
-            return null;
+            return;
         }
 
         const {steamReleaseDate, comingSoonDisplay, isComingSoon} = release;
         if (!isComingSoon) {
-            return null;
+            return;
         }
 
         // TODO what other values would be valid here?
         if (comingSoonDisplay !== "date_full") {
-            return null;
+            return;
         }
 
         if (steamReleaseDate && Number.isInteger(steamReleaseDate)) {
@@ -63,6 +63,5 @@ export default class FReleaseCountdown extends Feature<CApp> {
             const target = comingSoon.querySelector(".content p");
             target?.append(str);
         }
-        return null;
     }
 }

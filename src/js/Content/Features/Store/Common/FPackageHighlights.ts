@@ -4,7 +4,6 @@ import AppId from "@Core/GameId/AppId";
 import GameId from "@Core/GameId/GameId";
 import SubId from "@Core/GameId/SubId";
 import {MountTargetError} from "@Core/Errors/Errors";
-import {tick} from "svelte";
 import type CBundle from "@Content/Features/Store/Bundle/CBundle";
 import type CSub from "@Content/Features/Store/Sub/CSub";
 
@@ -21,7 +20,7 @@ export default class FPackageHighlights extends Feature<CBundle|CSub> {
         return this.highlighter.isEnabled();
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const nodes = document.querySelectorAll<HTMLDivElement>(".tab_item[data-ds-appid],.tab_item[data-ds-packageid]");
         if (nodes.length === 0) {
             throw new MountTargetError();
@@ -67,6 +66,5 @@ export default class FPackageHighlights extends Feature<CBundle|CSub> {
         }
 
         this.highlighter.clearDisconnectedTags();
-        return null;
     }
 }

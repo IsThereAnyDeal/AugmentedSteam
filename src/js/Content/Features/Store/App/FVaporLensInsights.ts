@@ -14,7 +14,7 @@ export default class FVaporLensInsights extends Feature<CApp> {
         return Settings.ai_enabled && Settings.show_vaporlens_summary;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         let data: TVaporLensResponse|null;
         try {
             data = await VaporLensApiFacade.fetchInsights(this.context.appid);
@@ -23,7 +23,8 @@ export default class FVaporLensInsights extends Feature<CApp> {
         }
 
         if (data === null) {
-            return "No Vaporlens data";
+            this.message("No Vaporlens data");
+            return;
         }
 
         const summaries = await dynamicNode({
@@ -39,6 +40,5 @@ export default class FVaporLensInsights extends Feature<CApp> {
                 data
             },
         });
-        return null;
     }
 }

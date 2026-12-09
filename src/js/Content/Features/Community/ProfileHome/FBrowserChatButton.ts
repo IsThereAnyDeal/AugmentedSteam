@@ -11,13 +11,13 @@ export default class FBrowserChatButton extends Feature<CProfileHome> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.user.isSignedIn) {
-            return "Not logged in";
+            this.message("Not logged in");
         }
 
         if (this.context.isOwnProfile) {
-            return null;
+            return;
         }
 
         const anchor = document.querySelector<HTMLAnchorElement>("div.profile_header_actions > a[href*=OpenFriendChat]");
@@ -39,7 +39,5 @@ export default class FBrowserChatButton extends Feature<CProfileHome> {
                 accountid: Number(m[2]),
             }
         });
-
-        return null;
     }
 }

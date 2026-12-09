@@ -12,8 +12,7 @@ export default class FPreventVideoPause extends Feature<CApp> {
         return Settings.prevent_video_pause;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         DOMHelper.insertScript("scriptlets/Store/App/preventVideoPauseScriptlet.js");
-        return null;
     }
 }

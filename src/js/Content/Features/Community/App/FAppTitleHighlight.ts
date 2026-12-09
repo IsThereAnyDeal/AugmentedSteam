@@ -20,9 +20,10 @@ export default class FAppTitleHighlight extends Feature<CApp> {
         return this.#highlighter.isEnabled();
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.appid) {
-            return "Appid not found";
+            this.message("Appid not found");
+            return;
         }
 
         const target = document.querySelector<HTMLElement>(".apphub_AppName");
@@ -36,6 +37,5 @@ export default class FAppTitleHighlight extends Feature<CApp> {
         this.#highlighter.insertStyles();
         this.#highlighter.highlight(setup?.h, EHighlightStyle.Color, target);
         this.#highlighter.tags(setup?.t, target)
-        return null;
     }
 }

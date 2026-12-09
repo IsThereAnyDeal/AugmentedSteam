@@ -11,7 +11,7 @@ export default class FViewSteamId extends Feature<CProfileHome> {
         return Settings.profile_steamid;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.steamId === null) {
             throw new Error("Failed to get steam ID");
         }
@@ -36,7 +36,7 @@ export default class FViewSteamId extends Feature<CProfileHome> {
                     personaName
                 }
             });
-            return null;
+            return;
         }
 
         const actions = document.querySelector(".profile_header_actions");
@@ -49,7 +49,7 @@ export default class FViewSteamId extends Feature<CProfileHome> {
                     ownProfile: true
                 }
             });
-            return null;
+            return;
         }
 
         throw new MountTargetError();

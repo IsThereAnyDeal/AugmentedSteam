@@ -15,7 +15,7 @@ export default class FFriendsPlaytimeSort extends Feature<CFriendsThatPlay> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const target = document.querySelector(".friendListSectionHeader");
         if (!target) {
             throw new MountTargetError();
@@ -35,8 +35,6 @@ export default class FFriendsPlaytimeSort extends Feature<CFriendsThatPlay> {
                 }
             }
         });
-
-        return null;
     }
 
     #sort(key: string, reversed: boolean) {

@@ -8,10 +8,9 @@ export default class FReplaceCommunityHubLinks extends Feature<CProfileActivity>
         return Settings.replacecommunityhublinks;
     }
 
-    override async apply(): Promise<string|null>{
+    override async apply(): Promise<void>{
         this.#callback();
-        this.context.onContent.subscribe(e => this.#callback(e.data))
-        return null;
+        this.context.onContent.subscribe(e => this.#callback(e.data));
     }
 
     #callback(parent: HTMLElement|Document = document) {

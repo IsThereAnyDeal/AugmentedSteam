@@ -8,13 +8,12 @@ export default class FIFeelLucky extends Feature<CSearch> {
         return Settings.context_steam_lucky;
     }
 
-    override async apply(): Promise<null> {
+    override async apply(): Promise<void> {
         if ((new URLSearchParams(window.location.search ?? "")).has("ifeellucky")) {
             const firstResult = document.querySelector<HTMLAnchorElement>("a.search_result_row");
             if (firstResult && firstResult.href) {
                 window.location.href = firstResult.href;
             }
         }
-        return null;
     }
 }

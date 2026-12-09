@@ -48,7 +48,7 @@ export default class FITADPrices extends Feature<Context> {
         }
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const prices = new Prices(this.context.user);
 
         let subs: number[] = StorePageUtils.getAllSubids().map(Number);
@@ -58,7 +58,7 @@ export default class FITADPrices extends Feature<Context> {
         }
 
         if (subs.length === 0 && bundles.length === 0) {
-            return null;
+            return;
         }
 
         prices
@@ -75,7 +75,5 @@ export default class FITADPrices extends Feature<Context> {
                 }
                 this.#insertBundles(bundles);
             });
-
-        return null;
     }
 }

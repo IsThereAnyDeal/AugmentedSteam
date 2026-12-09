@@ -49,7 +49,7 @@ export default class FDRMWarnings extends Feature<CApp|CBundle|CSub> {
         return value;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const isAppPage = this.context.appid !== null;
 
         let text = "";
@@ -154,8 +154,7 @@ export default class FDRMWarnings extends Feature<CApp|CBundle|CSub> {
                 props: { drm }
             });
         } else {
-            return "No DRM info found";
+            this.message("No DRM info found");
         }
-        return null;
     }
 }

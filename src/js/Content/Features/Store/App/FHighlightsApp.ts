@@ -22,7 +22,7 @@ export default class FHighlightsApp extends Feature<CApp> {
         return this.#highlighter.isEnabled();
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const ids: GameId[] = [];
 
         const appid = new AppId(this.context.appid);
@@ -41,7 +41,7 @@ export default class FHighlightsApp extends Feature<CApp> {
         }
 
         if (ids.length === 0) {
-            return null;
+            return;
         }
 
         await DynamicStore.onReady();
@@ -52,7 +52,6 @@ export default class FHighlightsApp extends Feature<CApp> {
         this.#highlightDlcs(setup, dlcNodeMap);
 
         this.#highlighter.clearDisconnectedTags();
-        return null;
     }
 
     #highlightTitle(setup: HighlightMap, appid: AppId) {

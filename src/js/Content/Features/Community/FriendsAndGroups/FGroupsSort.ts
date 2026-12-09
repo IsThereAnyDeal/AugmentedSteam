@@ -13,9 +13,8 @@ export default class FGroupsSort extends Feature<CFriendsAndGroups> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.context.onSubpageNav.subscribe(() => this.callback(), true);
-        return null;
     }
 
     private async callback() {

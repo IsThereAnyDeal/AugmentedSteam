@@ -12,7 +12,7 @@ export default class FDeckCompatibilityFix extends Feature<CSearch> {
         return true;
     }
 
-    override async apply(): Promise<null> {
+    override async apply(): Promise<void> {
         const deckCompatibility = document.querySelector("#deck_compatibility_search_filter");
         if (deckCompatibility && !deckCompatibility.classList.contains("search_collapse_block")) {
             deckCompatibility.classList.add("search_collapse_block");
@@ -21,6 +21,5 @@ export default class FDeckCompatibilityFix extends Feature<CSearch> {
                 shouldCollapse: true
             });
         }
-        return null;
     }
 }

@@ -27,7 +27,7 @@ export default class FExtraLinksApp extends Feature<CApp> {
     }
 
     // Even if the user disabled extra links, the position of the share/embed links is changed
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const target = document.querySelector("div.rightcol.game_meta_data");
         if (!target) {
             throw new MountTargetError();
@@ -43,6 +43,5 @@ export default class FExtraLinksApp extends Feature<CApp> {
                 appPage: true
             }
         });
-        return null;
     }
 }

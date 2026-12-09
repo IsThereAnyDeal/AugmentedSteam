@@ -1,7 +1,7 @@
 <script lang="ts">
     import FeatureStatusModal from "@Content/Modules/Widgets/AugmentedSteam/Components/FeatureStatusModal.svelte";
     import {mount, unmount} from "svelte";
-    import type FeatureReport from "@Content/FeatureReport.svelte.js";
+    import type FeatureReport from "@Content/Modules/Context/FeatureReport.svelte.js";
 
     interface Props {
         report: FeatureReport

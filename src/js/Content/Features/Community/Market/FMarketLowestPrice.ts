@@ -21,12 +21,11 @@ export default class FMarketLowestPrice extends Feature<CMarket> {
         return Settings.showlowestmarketprice
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#callback();
         this.context.onPageUpdate.subscribe(() => {
             this.#callback();
         });
-        return null;
     }
 
     #getTooltip(): MarketLowestPriceTooltip {

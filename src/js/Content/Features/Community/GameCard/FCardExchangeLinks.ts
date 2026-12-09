@@ -11,7 +11,7 @@ export default class FCardExchangeLinks extends Feature<CGameCard> {
         return Settings.steamcardexchange;
     }
 
-    override async apply():Promise<string|null> {
+    override async apply():Promise<void> {
         const target = document.querySelector<HTMLElement>(".badge_title_row");
         if (!target) {
             throw new MountTargetError();
@@ -24,6 +24,5 @@ export default class FCardExchangeLinks extends Feature<CGameCard> {
                 appid: this.context.appid
             }
         });
-        return null;
     }
 }

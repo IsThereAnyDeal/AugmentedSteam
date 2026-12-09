@@ -15,10 +15,10 @@ export default class FMediaExpander extends Feature<CApp|CSharedFiles> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const details = document.querySelector<HTMLElement>("#game_highlights .rightcol, .workshop_item_header .col_right");
         if (details === null) {
-            return null;
+            return;
         }
 
         const target = document.querySelector<HTMLElement>("#highlight_player_area");
@@ -41,7 +41,6 @@ export default class FMediaExpander extends Feature<CApp|CSharedFiles> {
         if (expand) {
             this.#toggleView(details, true);
         }
-        return null;
     }
 
     #toggleView(details: HTMLElement, expand: boolean): void {

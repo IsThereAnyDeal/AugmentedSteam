@@ -11,9 +11,10 @@ export default class FGamesStats extends Feature<CGames> {
         return Settings.showallstats;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.games.length === 0) {
-            return "No games found";
+            this.message("No games found");
+            return;
         }
 
         const countTotal = this.context.games.length;
@@ -46,7 +47,5 @@ export default class FGamesStats extends Feature<CGames> {
                 totalTime: String((time / 60).toFixed(1))
             }
         });
-
-        return null;
     }
 }

@@ -12,7 +12,7 @@ export default class FInstallSteamButton extends Feature<Context> {
         return Settings.installsteam !== "show";
     }
 
-    public override async apply(): Promise<string|null> {
+    public override async apply(): Promise<void> {
         const react = this.context.isReact;
 
         const btn = document.querySelector<HTMLAnchorElement>(react
@@ -36,6 +36,5 @@ export default class FInstallSteamButton extends Feature<Context> {
             btn.href = `steam://openurl/${window.location.href}`;
             btn.classList.add("as_steamclient_btn");
         }
-        return null;
     }
 }

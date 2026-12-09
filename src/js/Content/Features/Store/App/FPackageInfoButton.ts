@@ -11,7 +11,7 @@ export default class FPackageInfoButton extends Feature<CApp> {
         return Settings.show_package_info;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const excluded = [
             ".bundle_hidden_by_preferences", // Bundles that are filtered due to preferences (e.g. no nudity)
             ".game_purchase_sub_dropdown", // Subscriptions (no subid)
@@ -40,6 +40,5 @@ export default class FPackageInfoButton extends Feature<CApp> {
                     </div>
                 </div>`);
         }
-        return null;
     }
 }

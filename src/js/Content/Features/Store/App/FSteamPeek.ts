@@ -11,7 +11,7 @@ export default class FSteamPeek extends Feature<CApp> {
         return Settings.show_steampeek;
     }
 
-    async apply(): Promise<string|null> {
+    async apply(): Promise<void> {
         const moreLikeThis = document.querySelector(".related_items_ctn .page_content");
         if (!moreLikeThis) {
             throw new MountTargetError();
@@ -26,6 +26,5 @@ export default class FSteamPeek extends Feature<CApp> {
                 appid: this.context.appid
             }
         });
-        return null;
     }
 }

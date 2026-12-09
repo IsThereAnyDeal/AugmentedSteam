@@ -1,12 +1,17 @@
 import type Context from "@Content/Modules/Context/Context";
+import {FeatureState} from "@Content/Modules/Context/FeatureState.svelte";
 
 export default abstract class Feature<C extends Context> {
 
-    public constructor(
-        protected context: C
-    ) {}
+    readonly status: FeatureState;
 
-    public abstract isEnabled(): Promise<boolean>;
+    constructor(
+        protected context: C
+    ) {
+        this.status = new FeatureState(this);
+    }
+
+    abstract isEnabled(): Promise<boolean>;
 
     /**
      * Feature should throw if it can't be applied due to error.
@@ -17,12 +22,16 @@ export default abstract class Feature<C extends Context> {
      * and that node is missing, there's no way to know if it's missing because the HTML structure has failed
      * or because it's just not there. Returning status message may help with determining what's going on.
      */
-    public abstract apply(): Promise<string|null>;
+    abstract apply(): Promise<void>;
 
-    public get name(): string {
+    get name(): string {
         return this.constructor.name
             .replaceAll(/^F|\d+/g, "")
             .replaceAll(/([a-z]|[A-Z]{2,})([A-Z])/g, "$1 $2");
+    }
+
+    message(message: string): void {
+        this.status.message(message);
     }
 
     protected logError(err: unknown, msg: unknown, ...args: unknown[]): void {
@@ -32,3 +41,4 @@ export default abstract class Feature<C extends Context> {
         console.groupEnd();
     }
 }
+

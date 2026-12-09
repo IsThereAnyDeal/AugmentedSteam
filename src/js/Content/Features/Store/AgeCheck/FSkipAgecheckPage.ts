@@ -9,7 +9,7 @@ export default class FSkipAgecheckPage extends Feature<CApp|CAgeCheck> {
         return Settings.send_age_info;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         let expiry = new Date();
         expiry.setFullYear(expiry.getFullYear() + 1);
         const expiryUTC = expiry.toUTCString();
@@ -20,9 +20,9 @@ export default class FSkipAgecheckPage extends Feature<CApp|CAgeCheck> {
             document.cookie = `lastagecheckage=1-January-1970; expires=${expiryUTC}; path=/;`;
 
             window.location.href = window.location.href.replace("/agecheck", "");
-            return null;
+            return;
         }
 
-        return "Birthtime cookie already present";
+        this.message("Birthtime cookie already present");
     }
 }

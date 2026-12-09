@@ -10,7 +10,7 @@ export default class FAlternativeLinuxIcon extends Feature<Context> {
         return Settings.show_alternative_linux_icon;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const url = ExtensionResources.getURL("img/alternative_linux_icon.png");
 
         let cssText = "";
@@ -35,6 +35,5 @@ export default class FAlternativeLinuxIcon extends Feature<Context> {
         `;
 
         DOMHelper.insertCSS(cssText);
-        return null;
     }
 }

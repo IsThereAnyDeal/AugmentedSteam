@@ -9,7 +9,7 @@ export default class FRemoveGuidesLangFilter extends Feature<CGuides> {
         return Settings.removeguideslanguagefilter;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         for (const node of document.querySelectorAll(".rightDetailsBlock .browseOption")) {
             const linkNode = node.querySelector("a");
@@ -56,7 +56,5 @@ export default class FRemoveGuidesLangFilter extends Feature<CGuides> {
 
             node.href = newLink.href;
         }
-
-        return null;
     }
 }

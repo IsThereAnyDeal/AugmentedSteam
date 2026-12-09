@@ -12,12 +12,14 @@ export default class FCustomBackground extends Feature<CProfileHome> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.isPrivateProfile) {
-            return "Private profile";
+            this.message("Private profile");
+            return;
         }
         if (!this.context.isOwnProfile) {
-            return "Only works on your own profile";
+            this.message("Only works on your own profile");
+            return;
         }
 
         const bg = new CustomBackground();
@@ -43,10 +45,10 @@ export default class FCustomBackground extends Feature<CProfileHome> {
 
         if (bg.hasBg) {
             this.#setProfileBg(bg);
-            return null;
+            return;
         }
 
-        return "No custom background set";
+        this.message("No custom background set");
     }
 
     async #setProfileBg(bg: CustomBackground): Promise<void> {

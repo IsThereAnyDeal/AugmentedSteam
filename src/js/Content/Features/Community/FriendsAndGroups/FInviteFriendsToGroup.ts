@@ -12,13 +12,13 @@ export default class FInviteButton extends Feature<CFriendsAndGroups> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.myProfile) {
-            return "Not your profile";
+            this.message("Not your profile");
+            return;
         }
 
         this.context.onSubpageNav.subscribe(() => this.#callback(), true);
-        return null;
     }
 
     async #callback(): Promise<void> {

@@ -11,12 +11,12 @@ export default class FFriendsInviteButton extends Feature<CGroupHome> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.user.isSignedIn
             || this.context.groupId=== null
             || document.querySelector(".grouppage_join_area") !== null
         ) {
-            return null;
+            return;
         }
 
         const node = document.querySelector("#join_group_form");
@@ -30,6 +30,5 @@ export default class FFriendsInviteButton extends Feature<CGroupHome> {
                 groupId: this.context.groupId
             }
         });
-        return null;
     }
 }

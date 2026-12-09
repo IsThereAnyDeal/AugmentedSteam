@@ -20,7 +20,8 @@ import TimeUtils from "@Core/Utils/TimeUtils";
 import SteamFacade from "@Content/Facades/SteamFacade";
 import {mount} from "svelte";
 import FeatureStatus from "@Content/Modules/Widgets/AugmentedSteam/Components/FeatureStatus.svelte";
-import FeatureReport, {FeatureDesc} from "@Content/FeatureReport.svelte.js";
+import FeatureReport from "@Content/Modules/Context/FeatureReport.svelte.js";
+import {FeatureState} from "@Content/Modules/Context/FeatureState.svelte.js";
 
 Environment.CurrentContext = ContextType.ContentScript;
 
@@ -178,20 +179,20 @@ export async function features<C extends Context>(context: C, features: (typeof 
     await Promise.allSettled(features.map(async (f: typeof Feature<Context>): Promise<void> => {
         // @ts-expect-error
         const feature = new f(context);
-        const desc = new FeatureDesc(feature);
+        const status = feature.status;
 
         const enabled: boolean = await feature.isEnabled();
+        status.enabled = enabled;
 
-        desc.enabled = enabled;
-        report.features.push(desc);
+        report.features.push(feature.status);
 
         if (enabled) {
             ++report.enabled;
             ++report.loading;
-            desc.loading = true;
+            status.loading = true;
 
             try {
-                desc.message = await feature.apply();
+                await feature.apply();
                 ++report.loaded;
             } catch(e) {
                 console.group(feature.name);
@@ -199,16 +200,16 @@ export async function features<C extends Context>(context: C, features: (typeof 
                 console.groupEnd();
                 ++report.failed;
 
-                desc.failed = true;
+                status.failed = true;
                 if (typeof e === "string") {
-                    desc.message = e;
+                    status.message(e);
                 } else if (e instanceof Error) {
-                    desc.message = e.message;
+                    status.message(e.message);
                 } else {
-                    desc.message = "Error occured";
+                    status.message("Error occured");
                 }
             } finally {
-                desc.loading = false;
+                status.loading = false;
                 --report.loading;
             }
         }

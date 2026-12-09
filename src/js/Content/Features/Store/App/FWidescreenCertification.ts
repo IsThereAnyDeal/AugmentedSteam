@@ -11,10 +11,11 @@ export default class FWidescreenCertification extends Feature<CApp> {
         return Settings.showwsgf && !this.context.isDlcLike && !this.context.isVideoOrHardware;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const wsgf = (await this.context.data)?.wsgf;
         if (!wsgf) {
-            return "No data";
+            this.message("No data");
+            return;
         }
 
         const detailsNode = document.querySelector("div.game_details");
@@ -33,6 +34,5 @@ export default class FWidescreenCertification extends Feature<CApp> {
                 uws: wsgf.ultrawide
             }
         });
-        return null;
     }
 }

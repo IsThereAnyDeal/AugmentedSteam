@@ -15,7 +15,7 @@ export default class FBadgeProgress extends Feature<CApp> {
             && !this.context.isDlcLike;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const response: TFetchBadgeInfoResponse = await SteamCommunityApiFacade.fetchBadgeInfo(
             this.context.user.steamId,
             this.context.communityAppid
@@ -25,7 +25,8 @@ export default class FBadgeProgress extends Feature<CApp> {
 
         // No badge data if game doesn't have cards or not logged in
         if (!data) {
-            return "No badge data found";
+            this.message("No badge data found");
+            return;
         }
 
         const categoryBlock = document.querySelector<HTMLElement>("#category_block");
@@ -38,6 +39,5 @@ export default class FBadgeProgress extends Feature<CApp> {
             anchor: categoryBlock.nextElementSibling ?? undefined,
             props: {data}
         });
-        return null;
     }
 }

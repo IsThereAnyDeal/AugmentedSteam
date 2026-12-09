@@ -13,10 +13,9 @@ export default class FThemeSelection extends Feature<CProfileEdit> {
         return Settings.show_custom_themes;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#callback();
         this.context.navEvent.subscribe(() => this.#callback());
-        return null;
     }
 
     async #callback(): Promise<void> {

@@ -11,13 +11,12 @@ export default class FMyTradeOffersLink extends Feature<CTradeOffer> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const target = document.querySelector(".error_page_links");
         if (!target) {
             throw new MountTargetError();
         }
 
         mount(self_, { target });
-        return null;
     }
 }

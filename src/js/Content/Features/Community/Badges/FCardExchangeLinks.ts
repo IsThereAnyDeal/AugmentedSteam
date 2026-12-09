@@ -11,9 +11,8 @@ export default class FCardExchangeLinks extends Feature<CBadges> {
         return Settings.steamcardexchange;
     }
 
-    override async apply():Promise<string|null> {
+    override async apply():Promise<void> {
         this.context.pageUpdateEvent.subscribe(() => this.#onPageUpdated(), true);
-        return null;
     }
 
     #onPageUpdated(): void {

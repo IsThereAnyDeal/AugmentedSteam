@@ -14,10 +14,9 @@ export default class FBackgroundSelection extends Feature<CProfileEdit> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#callback();
         this.context.navEvent.subscribe(() => this.#callback());
-        return null;
     }
 
     async #callback(): Promise<void> {

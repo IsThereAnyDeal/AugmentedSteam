@@ -24,7 +24,7 @@ export default class FSearchSuggestionsDecorations extends Feature<Context> {
         return this.#highlighter.isEnabled() || Settings.show_early_access;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         /*
         * Artificial delay, because it seems like there's some kind of hydration going on and sometimes
         * the feature is not applied correctly - I think the element we find initially gets replaced?
@@ -46,7 +46,6 @@ export default class FSearchSuggestionsDecorations extends Feature<Context> {
         observer.observe(parent, {
             childList: true
         });
-        return null;
     }
 
     async #decorate(parent: Element): Promise<void> {

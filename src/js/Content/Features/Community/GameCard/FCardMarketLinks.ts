@@ -15,9 +15,9 @@ export default class FCardMarketLinks extends Feature<CGameCard> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.saleAppids.includes(this.context.appid)) {
-            return null;
+            return;
         }
 
         let badgeCompletion: BadgeCompletion;
@@ -63,7 +63,5 @@ export default class FCardMarketLinks extends Feature<CGameCard> {
                 }
             });
         }
-
-        return null;
     }
 }

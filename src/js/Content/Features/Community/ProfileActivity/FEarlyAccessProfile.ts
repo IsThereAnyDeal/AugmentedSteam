@@ -13,9 +13,8 @@ export default class FEarlyAccessProfile extends Feature<CProfileActivity> {
         return Settings.show_early_access;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.context.onContent.subscribe((e: ASEvent<HTMLElement>) => this.#callback(e.data))
-        return null;
     }
 
     /**

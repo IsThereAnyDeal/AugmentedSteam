@@ -11,13 +11,11 @@ export default class FFriendsAppendNickname extends Feature<CFriendsAndGroups> {
         return Settings.friends_append_nickname;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.user.isSignedIn) {
             this.context.onSubpageNav.subscribe(() => this.callback(), true);
             this.handleMiniProfile();
         }
-
-        return null;
     }
 
     private async callback(): Promise<void> {

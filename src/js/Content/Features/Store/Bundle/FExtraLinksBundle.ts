@@ -14,7 +14,7 @@ export default class FExtraLinksBundle extends Feature<CBundle> {
             || Settings.showsteamdb;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         const target: HTMLElement|null = document.querySelector(".share, .rightcol .game_details");
         if (!target) {
@@ -29,6 +29,5 @@ export default class FExtraLinksBundle extends Feature<CBundle> {
                 gameid: this.context.bundleid
             }
         });
-        return null;
     }
 }

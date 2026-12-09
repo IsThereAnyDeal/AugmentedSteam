@@ -13,9 +13,9 @@ export default class FProfileDropdownOptions extends Feature<CProfileHome> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.isOwnProfile) {
-            return null;
+            return;
         }
 
         const node = document.querySelector("#profile_action_dropdown .popup_body .profile_actions_follow");
@@ -41,7 +41,5 @@ export default class FProfileDropdownOptions extends Feature<CProfileHome> {
             `<a class="popup_menu_item" href="${window.location.pathname}/posthistory">
                 <img src="https://community.cloudflare.steamstatic.com/public/images/skin_1/icon_btn_comment.png">&nbsp; ${L(__postHistory)}
             </a>`);
-
-        return null;
     }
 }

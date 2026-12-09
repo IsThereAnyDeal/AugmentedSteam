@@ -18,14 +18,13 @@ export default class FSearchHighlights extends Feature<CSearch> {
         return this.context.user.isSignedIn && this.highlighter.isEnabled();
     }
     
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.highlighter.insertStyles();
 
         this.#highlight();
         this.context.onMutation(() => {
             this.#highlight();
         });
-        return null;
     }
 
     async #highlight(): Promise<void> {

@@ -12,9 +12,10 @@ export default class FWishlistProfileLink extends Feature<CProfileHome> {
         return Settings.show_wishlist_link;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.isPrivateProfile || this.context.steamId === null) {
-            return "Private or unknown profile";
+            this.message("Private or unknown profile");
+            return;
         }
 
         const node = document.querySelector(".profile_item_links .profile_count_link");
@@ -45,12 +46,10 @@ export default class FWishlistProfileLink extends Feature<CProfileHome> {
             })();
         }
 
-
         mount(self_, {
             target: node.parentElement!,
             anchor: node.nextElementSibling!,
             props: { count }
         });
-        return null;
     }
 }

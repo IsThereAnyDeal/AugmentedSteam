@@ -12,7 +12,7 @@ export default class FDefaultCommunityTab extends Feature<Context> {
         return Settings.community_default_tab !== ""; // Default value is an empty string
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const tab = Settings.community_default_tab;
 
         const links = document.querySelectorAll<HTMLAnchorElement>("a[href^='https://steamcommunity.com/app/']");
@@ -24,6 +24,5 @@ export default class FDefaultCommunityTab extends Feature<Context> {
             }
             link.pathname += `${tab}/`;
         }
-        return null;
     }
 }

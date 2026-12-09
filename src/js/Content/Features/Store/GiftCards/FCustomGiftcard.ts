@@ -14,7 +14,7 @@ export default class FCustomGiftcard extends Feature<Context> {
         return true;
     }
 
-    public override async apply(): Promise<string|null> {
+    public override async apply(): Promise<void> {
         const minAmountNode = document.querySelector<HTMLElement>(".giftcard_selection");
         if (!minAmountNode) {
             throw new MountTargetError();
@@ -29,7 +29,8 @@ export default class FCustomGiftcard extends Feature<Context> {
         const currency: TCurrency = CurrencyManager.getCurrencyInfo(CurrencyManager.storeCurrency);
         const minValue = Price.parseFromString(minAmount, currency.abbr)?.value;
         if (!minValue) {
-            return "Could not find min price";
+            this.message("Could not find min price");
+            return;
         }
 
         const inputAmountNode = document.querySelector<HTMLInputElement>("#input_amount");
@@ -51,6 +52,5 @@ export default class FCustomGiftcard extends Feature<Context> {
                 }
             }
         });
-        return null;
     }
 }

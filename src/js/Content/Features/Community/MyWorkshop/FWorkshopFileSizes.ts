@@ -27,15 +27,17 @@ export default class FWorkshopFileSizes extends Feature<CMyWorkshop> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const paging = document.querySelector<HTMLElement>(".workshopBrowsePagingInfo");
         if (paging === null) {
-            return "Paging info not found";
+            this.message("Paging info not found");
+            return;
         }
 
         const pages = paging.textContent.replace(/,/g, "").match(/\d+/g);
         if (!pages) {
-            return "Paging info not found";
+            this.message("Paging info not found");
+            return;
         }
         this.#total = Math.max(...[...pages.values()].map(Number));
 
@@ -53,8 +55,6 @@ export default class FWorkshopFileSizes extends Feature<CMyWorkshop> {
         });
 
         this.#addFileSizes(); // Doesn't actually fetch any data unless total size has been calculated before
-
-        return null;
     }
 
     async #addFileSizes(): Promise<void> {

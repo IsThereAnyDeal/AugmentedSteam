@@ -14,7 +14,7 @@ export default class FCustomWallet extends Feature<Context> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const minAmountNode = document.querySelector<HTMLElement>(".addfunds_area_purchase_game");
         if (!minAmountNode) {
             throw new MountTargetError();
@@ -28,7 +28,7 @@ export default class FCustomWallet extends Feature<Context> {
         const currency: TCurrency = CurrencyManager.getCurrencyInfo(CurrencyManager.storeCurrency);
         const minValue = Price.parseFromString(minAmount, currency.abbr)?.value;
         if (!minValue) {
-            return "Could not find min price";
+            this.message("Could not find min price");
         }
 
         const inputAmountNode = document.querySelector<HTMLInputElement>("#input_amount");
@@ -49,6 +49,5 @@ export default class FCustomWallet extends Feature<Context> {
                 }
             }
         });
-        return null;
     }
 }

@@ -11,15 +11,15 @@ export default class FFamilySharingNotice extends Feature<CApp> {
         return Settings.exfgls;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const comingSoonNode = document.querySelector(".game_area_comingsoon");
         if (comingSoonNode) { // TODO temporary fix, return reason from server
-            return null;
+            return;
         }
 
         const familySharing = (await this.context.data)?.family_sharing;
         if (familySharing) {
-            return null;
+            return;
         }
 
         const anchor = document.querySelector("#game_area_purchase");
@@ -31,6 +31,5 @@ export default class FFamilySharingNotice extends Feature<CApp> {
             target: anchor.parentElement!,
             anchor,
         });
-        return null;
     }
 }

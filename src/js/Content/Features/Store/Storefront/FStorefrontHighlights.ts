@@ -16,13 +16,12 @@ export default class FStorefrontHighlights extends Feature<CStoreFront> {
         return this.#highlighter.isEnabled();
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#highlighter.insertStyles();
 
         this.#higlightTabs();
 
         this.context.moreContentEvent.subscribe(() => this.#highlightMoreContent());
-        return null;
     }
 
     #getAppids(nodes: NodeListOf<HTMLElement>): AppId[] {

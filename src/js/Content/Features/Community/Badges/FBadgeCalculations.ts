@@ -13,7 +13,7 @@ export default class FBadgeCalculations extends Feature<CBadges> {
         return this.context.myProfile;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const target = document.querySelector(".profile_xp_block");
         if (!target) {
             throw new MountTargetError();
@@ -27,7 +27,6 @@ export default class FBadgeCalculations extends Feature<CBadges> {
                 getBoosterCountEligibility: () => this.#getBoosterCountEligibility()
             }
         });
-        return null;
     }
 
     async #countDrops(): Promise<[number, number]> {

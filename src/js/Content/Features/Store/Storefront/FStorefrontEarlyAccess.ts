@@ -11,11 +11,10 @@ export default class FStorefrontEarlyAccess extends Feature<CStoreFront> {
         return Settings.show_early_access;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#saleCapsules();
         this.#tabRowCapsules();
         this.context.moreContentEvent.subscribe(() => this.#moreContent());
-        return null;
     }
 
     /**

@@ -11,7 +11,7 @@ export default class FNewQueue extends Feature<CApp> {
         return document.querySelector(".finish_queue_text") !== null;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const next = document.querySelector(".btn_next_in_queue");
         if (!next) {
             throw new MountTargetError()
@@ -21,6 +21,5 @@ export default class FNewQueue extends Feature<CApp> {
             target: next.parentElement!,
             anchor: next
         });
-        return null;
     }
 }

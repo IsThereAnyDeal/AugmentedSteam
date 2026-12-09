@@ -11,7 +11,7 @@ export default class FAddRedeemLink extends Feature<Context> {
         return this.context.user.isSignedIn;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const node: HTMLAnchorElement|null = document.querySelector(
             this.context.isReact
                 ? "header a[href*='/account/preferences/']"
@@ -26,6 +26,5 @@ export default class FAddRedeemLink extends Feature<Context> {
         cloned.textContent = L(__activate);
 
         node.insertAdjacentElement("afterend", cloned);
-        return null;
     }
 }

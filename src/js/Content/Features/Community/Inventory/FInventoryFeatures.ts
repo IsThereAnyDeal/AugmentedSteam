@@ -13,9 +13,10 @@ export default class FInventoryFeatures extends Feature<CInventory> {
             || true // FIXME setting showEquip;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.myInventory) {
-            return "Not your inventory";
+            this.message("Not your inventory");
+            return;
         }
 
         const target = document.querySelector<HTMLElement>(".inventory_page_right");
@@ -30,6 +31,5 @@ export default class FInventoryFeatures extends Feature<CInventory> {
                 context: this.context
             }
         });
-        return null;
     }
 }

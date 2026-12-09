@@ -19,10 +19,9 @@ export default class FToggleComments extends Feature<CProfileActivity> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#callback();
         this.context.onContent.subscribe(e => this.#callback(e.data));
-        return null;
     }
 
     #callback(parent: Document|HTMLElement = document) {

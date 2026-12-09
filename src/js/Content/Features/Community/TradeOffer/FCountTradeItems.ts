@@ -19,7 +19,7 @@ export default class FCountTradeItems extends Feature<CTradeOffer> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const yourSlotsNode = document.querySelector("#your_slots");
         const theirSlotsNode = document.querySelector("#their_slots");
 
@@ -59,7 +59,5 @@ export default class FCountTradeItems extends Feature<CTradeOffer> {
             subtree: true,
             childList: true
         });
-
-        return null;
     }
 }

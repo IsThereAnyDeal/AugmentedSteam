@@ -14,7 +14,7 @@ export default class FInventoryGoTo extends Feature<CInventory> {
         return Settings.showinvnav;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         // Go to first page
         HTML.afterEnd("#pagebtn_previous", '<button id="pagebtn_first" class="pagebtn pagecontrol_element disabled">&lt;&lt;</button>');
@@ -58,7 +58,5 @@ export default class FInventoryGoTo extends Feature<CInventory> {
         }).observe(document.getElementById("inventory_pagecontrols")!, {"subtree": true, "attributes": true});
 
         DOMHelper.insertScript("scriptlets/Community/Inventory/goToControls.js");
-
-        return null;
     }
 }

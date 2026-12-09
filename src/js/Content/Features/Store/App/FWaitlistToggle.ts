@@ -15,7 +15,7 @@ export default class FWaitlistToggle extends Feature<CApp> {
             && (await ITADApiFacade.isConnected());
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const parent = document.querySelector<HTMLElement>(".queue_actions_ctn");
         if (!parent) {
             throw new MountTargetError();
@@ -51,6 +51,5 @@ export default class FWaitlistToggle extends Feature<CApp> {
                 storeid
             }
         });
-        return null;
     }
 }

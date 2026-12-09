@@ -14,12 +14,12 @@ import {MountTargetError} from "@Core/Errors/Errors";
  */
 export default class FBackgroundPreviewLink extends Feature<CPointsShop> {
 
-    public override async isEnabled(): Promise<boolean> {
+    override async isEnabled(): Promise<boolean> {
         // FIXME setting
         return this.context.user.isSignedIn;
     }
 
-    public override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const modalEl = await dynamicNode({
             selector: () => document.querySelector<HTMLElement>(SelectorMap.store.pointsShop.modal)
         });
@@ -35,8 +35,6 @@ export default class FBackgroundPreviewLink extends Feature<CPointsShop> {
                 childList: true,
                 subtree: true
             });
-
-        return null;
     }
 
     #addButton(modalEl: HTMLElement): void {

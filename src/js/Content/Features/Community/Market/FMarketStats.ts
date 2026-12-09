@@ -15,13 +15,13 @@ export default class FMarketStats extends Feature<CMarket> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.user.isSignedIn) {
-            return "Not logged in";
+            this.message("Not logged in");
+            return;
         }
 
         this.context.onPageUpdate.subscribe(() =>this.#mountStats(), true);
-        return null;
     }
 
     #mountStats() {

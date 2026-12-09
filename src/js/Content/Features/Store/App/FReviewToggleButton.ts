@@ -15,7 +15,7 @@ export default class FReviewToggleButton extends Feature<CApp> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const reviewForm = document.querySelector("#review_create");
         if (!reviewForm) {
             throw new MountTargetError();
@@ -43,6 +43,5 @@ export default class FReviewToggleButton extends Feature<CApp> {
                 reviewSection
             }
         });
-        return null;
     }
 }

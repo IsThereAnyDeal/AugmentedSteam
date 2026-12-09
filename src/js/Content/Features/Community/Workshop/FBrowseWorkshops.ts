@@ -12,7 +12,7 @@ export default class FBrowseWorkshops extends Feature<CWorkshop> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         for (const a of document.querySelectorAll<HTMLAnchorElement>(".browseOption a")) {
             a.addEventListener("click", e => {
@@ -26,7 +26,6 @@ export default class FBrowseWorkshops extends Feature<CWorkshop> {
                 this.#changeTab(tab, a);
             });
         }
-        return null;
     }
 
     async #changeTab(tab: HTMLElement, a: HTMLAnchorElement, start: number = 0, count: number = 8): Promise<void> {

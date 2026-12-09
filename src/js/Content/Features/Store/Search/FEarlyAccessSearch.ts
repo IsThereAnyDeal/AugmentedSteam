@@ -10,10 +10,9 @@ export default class FEarlyAccessSearch extends Feature<CSearch> {
         return Settings.show_early_access;
     }
 
-    override async apply(): Promise<null> {
+    override async apply(): Promise<void> {
         this.#addSashes();
         this.context.onMutation(() => this.#addSashes());
-        return null;
     }
 
     #addSashes(): void {

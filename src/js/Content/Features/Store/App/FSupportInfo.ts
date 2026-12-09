@@ -19,7 +19,7 @@ export default class FSupportInfo extends Feature<CApp> {
         return Settings.showsupportinfo;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         let cached = (await LocalStorage.get("support_info")) ?? null;
 
         // todo IDB
@@ -63,6 +63,5 @@ export default class FSupportInfo extends Feature<CApp> {
                 email: supportInfo.email
             }
         });
-        return null;
     }
 }

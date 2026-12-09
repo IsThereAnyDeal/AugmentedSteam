@@ -23,9 +23,9 @@ export default class FEmptyWishlist extends Feature<CWishlist> {
         return Settings.showemptywishlist;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.isMyWishlist) {
-            return null;
+            return;
         }
 
         mount(WishlistButton, {
@@ -36,7 +36,6 @@ export default class FEmptyWishlist extends Feature<CWishlist> {
                 onclick: () => this.#handleClick()
             }
         });
-        return null;
     }
 
     async #handleClick(): Promise<void> {

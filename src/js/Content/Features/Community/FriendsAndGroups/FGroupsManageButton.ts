@@ -28,15 +28,14 @@ export default class FGroupsManageButton extends Feature<CFriendsAndGroups> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.myProfile) {
-            return "Not your profile";
+            this.message("Not your profile");
+            return;
         }
 
         DOMHelper.insertScript("scriptlets/Community/FriendsAndGroups/groupsManager.js");
         this.context.onSubpageNav.subscribe(() => this.#callback(), true);
-
-        return null;
     }
 
     #callback(): void {

@@ -11,7 +11,7 @@ export default class FCardExtraLinks extends Feature<CGameCard> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         const appid = this.context.appid;
         const isFoil = this.context.isFoil;
@@ -28,7 +28,7 @@ export default class FCardExtraLinks extends Feature<CGameCard> {
                     wrap: false
                 }
             });
-            return null;
+            return;
         }
 
         node = document.querySelector<HTMLElement>(".badge_detail_tasks");

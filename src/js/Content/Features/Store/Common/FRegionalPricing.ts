@@ -17,7 +17,7 @@ export default abstract class FRegionalPricing<T extends Context> extends Featur
 
     abstract getPriceMap(countries: string[]): Promise<TPriceMap>;
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const countries = Settings.regional_countries;
         const localCountry = this.context.user.storeCountry.toLowerCase();
 
@@ -65,7 +65,5 @@ export default abstract class FRegionalPricing<T extends Context> extends Featur
                 });
             }
         }
-
-        return null;
     }
 }

@@ -20,10 +20,11 @@ export default class FDLCCheckboxes extends Feature<CApp> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const dlcSection = document.querySelector(".game_area_dlc_section");
         if (!dlcSection) {
-            return "DLC Section not found";
+            this.message("DLC Section not found");
+            return;
         }
 
         let paidDlcs: number = 0;
@@ -75,7 +76,5 @@ export default class FDLCCheckboxes extends Feature<CApp> {
                 anchor: dlcForm.lastElementChild ?? undefined
             });
         }
-
-        return null;
     }
 }

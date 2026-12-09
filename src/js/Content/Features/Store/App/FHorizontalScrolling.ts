@@ -11,7 +11,7 @@ export default class FHorizontalScrolling extends Feature<CApp> {
         return Settings.horizontalscrolling;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const parent = document.querySelector<HTMLElement>(".highlight_ctn");
         if (!parent) {
             throw new MountTargetError("Couldn't find highlights")
@@ -43,6 +43,5 @@ export default class FHorizontalScrolling extends Feature<CApp> {
                 }
             }
         });
-        return null;
     }
 }

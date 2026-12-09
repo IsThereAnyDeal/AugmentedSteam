@@ -6,8 +6,6 @@ import {L} from "@Core/Localization/Localization";
 import {mount} from "svelte";
 import ViewInLibraryButton from "@Content/Features/Store/App/Components/OwnedActionsButtons/ViewInLibraryButton.svelte";
 import GetHelpButton from "@Content/Features/Store/App/Components/OwnedActionsButtons/GetHelpButton.svelte";
-import {MountTargetError} from "@Core/Errors/Errors";
-import DynamicStore from "@Content/Modules/Data/DynamicStore";
 
 /**
  * Handles buttons in the owned section of app page
@@ -23,10 +21,11 @@ export default class FOwnedActionsButtons extends Feature<CApp> {
         ;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const node = document.querySelector(".game_area_play_stats .already_owned_actions")!;
         if (!node) {
-            return "Game is not owned, or we couldn't find an HTML target";
+            this.message("Game is not owned, or we couldn't find an HTML target");
+            return;
         }
 
         const appid = this.context.appid;
@@ -56,6 +55,5 @@ export default class FOwnedActionsButtons extends Feature<CApp> {
             anchor: node.nextElementSibling ?? undefined,
             props: { appid }
         });
-        return null;
     }
 }

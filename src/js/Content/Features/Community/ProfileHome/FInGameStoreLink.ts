@@ -16,9 +16,10 @@ export default class FInGameStoreLink extends Feature<CProfileHome> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.isPrivateProfile) {
-            return "Private profile";
+            this.message("Private profile");
+            return;
         }
 
         const gameNameNode = document.querySelector<HTMLElement>(".profile_in_game_name");
@@ -26,7 +27,7 @@ export default class FInGameStoreLink extends Feature<CProfileHome> {
             // Non-Steam game or private
             || gameNameNode.textContent!.trim() === ""
         ) {
-            return null;
+            return;
         }
 
         let appid: number|null = null;
@@ -71,6 +72,5 @@ export default class FInGameStoreLink extends Feature<CProfileHome> {
                 break;
             }
         }
-        return null;
     }
 }

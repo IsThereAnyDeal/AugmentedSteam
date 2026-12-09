@@ -10,12 +10,14 @@ export default class FCustomTheme extends Feature<CProfileHome> {
         return Settings.show_custom_themes;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.isPrivateProfile) {
-            return "Private profile";
+            this.message("Private profile");
+            return;
         }
         if (!this.context.isOwnProfile) {
-            return "Only works on your own profile";
+            this.message("Only works on your own profile");
+            return;
         }
 
         if (window.location.hash.startsWith("#theme-editor")) {
@@ -32,11 +34,10 @@ export default class FCustomTheme extends Feature<CProfileHome> {
                     }
                 }
             });
-            return null;
+            return;
         }
 
         this.#applySettingsTheme();
-        return null;
     }
 
     #applySettingsTheme(): void {

@@ -12,10 +12,11 @@ export default class FPurchaseDate extends Feature<CApp> {
         return Settings.purchase_dates && this.context.user.isSignedIn;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const node = document.querySelector(".game_area_already_owned .already_in_library");
         if (!node) {
-            return "Not owned or we didn't find an HTML node";
+            this.message("Not owned or we didn't find an HTML node");
+            return;
         }
 
         const date = await SteamStoreApiFacade.getPurchaseDate(this.context.appid);
@@ -38,6 +39,5 @@ export default class FPurchaseDate extends Feature<CApp> {
                 })
             })})`;
         }
-        return null;
     }
 }

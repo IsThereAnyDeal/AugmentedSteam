@@ -17,9 +17,10 @@ export default class FCommunityProfileLinks extends Feature<CProfileHome> {
             || Settings.profile_steamrepcn && (["schinese", "tchinese"].includes(this.context.language?.name ?? ""));
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.steamId === null) {
-            return "Unknown SteamID";
+            this.message("Unknown SteamID");
+            return;
         }
 
         let wrap: boolean = false;
@@ -41,6 +42,5 @@ export default class FCommunityProfileLinks extends Feature<CProfileHome> {
                 wrap
             }
         });
-        return null;
     }
 }

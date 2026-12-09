@@ -9,8 +9,7 @@ export default class FPatchBlotterFunc extends Feature<CProfileActivity> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         DOMHelper.insertScript("scriptlets/Community/ProfileActivity/patchBlotter.js");
-        return null;
     }
 }

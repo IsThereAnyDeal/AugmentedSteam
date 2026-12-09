@@ -16,7 +16,7 @@ export default class FExtraLinksAppError extends Feature<CApp> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const header = document.querySelector("h2.pageheader")!;
         if (!header) {
             throw new MountTargetError();
@@ -48,6 +48,5 @@ export default class FExtraLinksAppError extends Feature<CApp> {
                 }
             });
         }
-        return null;
     }
 }

@@ -9,7 +9,7 @@ export default class FMaxLengthIndicator extends Feature<CEditGuide> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const description = document.querySelector("textarea#description");
         if (!description) {
             throw new MountTargetError("Textarea not found");
@@ -33,7 +33,5 @@ export default class FMaxLengthIndicator extends Feature<CEditGuide> {
             const count = textarea.value.length;
             counter.innerText = String(count);
         });
-
-        return null;
     }
 }

@@ -10,7 +10,7 @@ export default class FProfileStoreLinks extends Feature<CProfileHome> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         for (const node of document.querySelectorAll<HTMLAnchorElement>(".game_name .whiteLink")) {
             const br = document.createElement("br");
             const a = document.createElement("a");
@@ -24,6 +24,5 @@ export default class FProfileStoreLinks extends Feature<CProfileHome> {
             node.insertAdjacentElement("afterend", a);
             node.insertAdjacentElement("afterend", br);
         }
-        return null;
     }
 }

@@ -15,9 +15,8 @@ export default class FSoldAmountLastDay extends Feature<CMarket> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.context.onPageNav.subscribe(() => this.#onPageNav())
-        return null;
     }
 
     #unmount(): void {

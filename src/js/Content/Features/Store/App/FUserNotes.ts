@@ -12,7 +12,7 @@ export default class FUserNotes extends Feature<CApp> {
         return this.context.user.isSignedIn && Settings.user_notes_app;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const queue = document.querySelector("#queueCtn");
         if (!queue) {
             throw new MountTargetError();
@@ -26,6 +26,5 @@ export default class FUserNotes extends Feature<CApp> {
                 appName: this.context.appName
             }
         });
-        return null;
     }
 }

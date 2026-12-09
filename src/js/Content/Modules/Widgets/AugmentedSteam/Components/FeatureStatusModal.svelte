@@ -1,10 +1,12 @@
 <script lang="ts">
     import Modal from "@Core/Modals/Contained/Modal.svelte";
-    import FeatureReport, {FeatureDesc} from "@Content/FeatureReport.svelte.js";
+    import FeatureReport from "@Content/Modules/Context/FeatureReport.svelte.js";
     import YesIcon from "@Content/Icons/Status/EnabledIcon.svelte";
     import NoIcon from "@Content/Icons/Status/DisabledIcon.svelte";
     import ErrorIcon from "@Content/Icons/Status/ErrorIcon.svelte";
     import LoadingIcon from "@Content/Icons/Status/LoadingIcon.svelte";
+
+    import {FeatureState} from "@Content/Modules/Context/FeatureState.svelte.js";
 
     interface Props {
         report: FeatureReport,
@@ -13,8 +15,8 @@
 
     let { report, onclose }: Props = $props();
 
-    const features: FeatureDesc[] = $derived.by(() => {
-        let result: Array<[string, FeatureDesc]> = report.features.map(desc => [desc.name, desc])
+    const features: FeatureState[] = $derived.by(() => {
+        let result: Array<[string, FeatureState]> = report.features.map(desc => [desc.name, desc])
         result.sort((a, b) => a[0].localeCompare(b[0]));
         return result.map(a => a[1]);
     });
@@ -41,7 +43,12 @@
                 </div>
                 <div>
                     <div class="name">{feature.name}</div>
-                    <div class="message">{feature.message}</div>
+                    <div class="message">
+                        <!-- {feature.log.length > 1 ? feature.log[feature.log.length-1] : ""} -->
+                        {#each feature.log as message}
+                            {message}
+                        {/each}
+                    </div>
                 </div>
             </li>
         {/each}

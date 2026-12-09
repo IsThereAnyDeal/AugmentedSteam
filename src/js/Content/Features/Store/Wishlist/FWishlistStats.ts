@@ -18,7 +18,7 @@ export default class FWishlistStats extends Feature<CWishlist> {
         return Settings.showwishliststats;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         mount(WishlistButton, {
             target: await getMenuNode().getTarget(3),
@@ -27,7 +27,6 @@ export default class FWishlistStats extends Feature<CWishlist> {
                 onclick: () => this.#openStats()
             }
         });
-        return null;
     }
 
     #openStats(): void {

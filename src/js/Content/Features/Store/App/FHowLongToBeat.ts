@@ -13,10 +13,11 @@ export default class FHowLongToBeat extends Feature<CApp> {
             && !this.context.isVideoOrHardware;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const hltb = (await this.context.data)?.hltb;
         if (!hltb) {
-            return "No HLTB data";
+            this.message("No HLTB data");
+            return;
         }
 
         const anchor = document.querySelector("div.game_details")!.nextElementSibling!;
@@ -34,7 +35,5 @@ export default class FHowLongToBeat extends Feature<CApp> {
                 url: hltb.url
             }
         });
-
-        return null;
     }
 }

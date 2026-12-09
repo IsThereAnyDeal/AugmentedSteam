@@ -14,13 +14,13 @@ export default class FBadgePageLink extends Feature<CMarket> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.user.isSignedIn) {
-            return "Not signed in";
+            this.message("Not signed in");
+            return;
         }
 
         this.context.onPageNav.subscribe(() => this.#onPageNav())
-        return null;
     }
 
     #unmount(): void {

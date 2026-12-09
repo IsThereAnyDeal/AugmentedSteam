@@ -10,11 +10,12 @@ export default class FHideReportedTags extends Feature<CApp> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         // This feature intends to remove reported tags mistakenly shown as user-defined, see #1423
         const yourTags = document.querySelectorAll<HTMLElement>(".app_tag.user_defined");
         if (yourTags.length === 0) {
-            return "No reported tags founds";
+            this.message("No reported tags founds");
+            return;
         }
 
         /**
@@ -26,7 +27,8 @@ export default class FHideReportedTags extends Feature<CApp> {
             name: string
         }>(/\[{"tagid".+}\],\s*(\[{"tagid".+}\])/);
         if (!userTags) {
-            return "No reported tags founds";
+            this.message("No reported tags founds");
+            return;
         }
 
         const reportedTagNames = new Set();
@@ -38,7 +40,8 @@ export default class FHideReportedTags extends Feature<CApp> {
         }
 
         if (reportedTagNames.size === 0) {
-            return "No reported tags founds";
+            this.message("No reported tags founds");
+            return;
         }
 
         for (const tagNode of yourTags) {
@@ -49,6 +52,5 @@ export default class FHideReportedTags extends Feature<CApp> {
 
         // trigger displaying additional popular tags
         DOMHelper.insertScript("scriptlets/Store/App/triggerResize.js");
-        return null;
     }
 }

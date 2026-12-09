@@ -12,9 +12,9 @@ export default class FTwitchShowcase extends Feature<CProfileHome> {
         return Settings.profile_showcase_twitch;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.isOwnProfile) {
-            return null;
+            return;
         }
 
         let selector = ".profile_summary a[href*='twitch.tv/']";
@@ -23,19 +23,22 @@ export default class FTwitchShowcase extends Feature<CProfileHome> {
         }
         const search = document.querySelector<HTMLAnchorElement>(selector);
         if (!search) {
-            return "No twitch link found";
+            this.message("No twitch link found");
+            return;
         }
 
         const m = search.href.match(/twitch\.tv\/(.+)/);
         if (!m) {
-            return "No twitch link found";
+            this.message("No twitch link found");
+            return;
         }
 
         const twitchId = m[1]!.replace(/\//g, "");
 
         const data = await AugmentedSteamApiFacade.fetchTwitchStream(twitchId);
         if (Array.isArray(data)) {
-            return "Failed to fetch stream";
+            this.message("Failed to fetch stream");
+            return;
         }
 
         const target = document.querySelector(".profile_leftcol");
@@ -56,6 +59,5 @@ export default class FTwitchShowcase extends Feature<CProfileHome> {
                 viewers: data.view_count
             }
         });
-        return null;
     }
 }

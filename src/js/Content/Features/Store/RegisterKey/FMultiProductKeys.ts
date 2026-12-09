@@ -11,7 +11,7 @@ export default class FMultiProductKeys extends Feature<CRegisterKey> {
         return true;
     }
 
-    public override async apply(): Promise<string|null> {
+    public override async apply(): Promise<void> {
         const anchor: HTMLElement|null = document.querySelector("#registerkey_examples_text");
         if (!anchor) {
             throw new MountTargetError();
@@ -24,6 +24,5 @@ export default class FMultiProductKeys extends Feature<CRegisterKey> {
                 user: this.context.user
             }
         });
-        return null;
     }
 }

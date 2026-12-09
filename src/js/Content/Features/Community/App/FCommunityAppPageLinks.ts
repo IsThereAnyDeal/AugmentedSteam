@@ -11,9 +11,10 @@ export default class FCommunityAppPageLinks extends Feature<CApp> {
         return Settings.showitadlinks || Settings.showsteamdb;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (this.context.appid === null) {
-            return "Appid not found";
+            this.message("Appid not found");
+            return;
         }
 
         const node = document.querySelector(".apphub_OtherSiteInfo");
@@ -27,6 +28,5 @@ export default class FCommunityAppPageLinks extends Feature<CApp> {
                 appid: this.context.appid!
             },
         });
-        return null;
     }
 }

@@ -25,18 +25,18 @@ export default class FWishlistHighlights extends Feature<CWishlist> {
         return this.context.user.isSignedIn && this.highlighter.isEnabled();
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const appids = this.context.wishlistData?.map(entry => new AppId(entry.appid)) ?? [];
 
         if (appids.length === 0) {
-            return "No appids found";
+            this.message("No appids found");
+            return;
         }
 
         this.highlighter.insertStyles();
         this.map = await this.highlighter.query(appids);
 
         this.context.dom.onUpdate.subscribe(() => this.highlight(), true);
-        return null;
     }
 
     private highlight(): void {

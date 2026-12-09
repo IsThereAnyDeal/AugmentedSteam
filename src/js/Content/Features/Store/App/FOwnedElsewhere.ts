@@ -13,10 +13,10 @@ export default class FOwnedElsewhere extends Feature<CApp> {
             && await ITADApiFacade.isConnected();
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const response = await ITADApiFacade.getFromCollection(this.context.storeid);
         if (response === null) {
-            return null;
+            return;
         }
 
         const node = document.querySelector<HTMLElement>(".queue_overflow_ctn")!;
@@ -32,6 +32,5 @@ export default class FOwnedElsewhere extends Feature<CApp> {
                 copies:  response
             }
         });
-        return null;
     }
 }

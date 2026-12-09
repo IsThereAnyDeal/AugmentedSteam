@@ -11,16 +11,18 @@ export default class FCollectionSort extends Feature<Context> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         const container = document.querySelector<HTMLElement>(".collectionChildren");
         if (!container?.parentElement) {
-            return "No items to sort found";
+            this.message("No items to sort found");
+            return;
         }
 
         const items: HTMLElement[] = Array.from(container.querySelectorAll<HTMLElement>(".collectionItem"));
         if (items.length <= 1) {
-            return "No items to sort found";
+            this.message("No items to sort found");
+            return;
         }
 
         mount(self_, {
@@ -30,7 +32,6 @@ export default class FCollectionSort extends Feature<Context> {
                 handler: (config: SortConfig) => this.#sort(container, items, config)
             }
         });
-        return null;
     }
 
     #sort(container: HTMLElement, items: HTMLElement[], config: SortConfig): void {

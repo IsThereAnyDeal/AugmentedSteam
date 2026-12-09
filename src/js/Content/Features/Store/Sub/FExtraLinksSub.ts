@@ -14,7 +14,7 @@ export default class FExtraLinksSub extends Feature<CSub> {
             || Settings.showsteamdb;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         const target: HTMLElement|null = document.querySelector(".rightcol.game_meta_data");
         if (!target) {
@@ -29,6 +29,5 @@ export default class FExtraLinksSub extends Feature<CSub> {
                 gameid: this.context.subid
             }
         });
-        return null;
     }
 }

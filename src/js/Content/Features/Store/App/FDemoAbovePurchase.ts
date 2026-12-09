@@ -18,15 +18,17 @@ export default class FDemoAbovePurchase extends Feature<CApp> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const demoLink = document.querySelector<HTMLAnchorElement>(".download_demo_button a.btn_medium")?.href.slice(11) ?? null;
         if (!demoLink) {
-            return "No demo found";
+            this.message("No demo found");
+            return;
         }
 
         const demoAbovePurchase = document.querySelector(".demo_above_purchase") !== null;
         if (demoAbovePurchase) {
-            return "Demo is natively listed above purchase section";
+            this.message("Demo is natively listed above purchase section");
+            return;
         }
 
         // Determine available platforms from system requirements
@@ -62,7 +64,5 @@ export default class FDemoAbovePurchase extends Feature<CApp> {
                 demoLink
             }
         });
-
-        return null;
     }
 }

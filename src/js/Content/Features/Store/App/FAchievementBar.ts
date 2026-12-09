@@ -26,20 +26,22 @@ export default class FAchievementBar extends Feature<CApp> {
             && this.context.isOwnedAndPlayed;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const { achievementProgress } = await ServiceFactory.PlayerService(this.context.user, EOrigin.Store).getAchievementsProgress({
             steamid: this.context.user.steamIdLong,
             appids: [this.context.communityAppid]
         });
 
         if (!achievementProgress || achievementProgress.length === 0) {
-            return "No achievement progress found";
+            this.message("No achievement progress found");
+            return;
         }
 
         const {unlocked, total, percentage} = achievementProgress[0]!;
 
         if (total === 0) {
-            return "No achievements found";
+            this.message("No achievements found");
+            return;
         }
 
         const props = {
@@ -55,12 +57,10 @@ export default class FAchievementBar extends Feature<CApp> {
         if (!inSidebar && !inActivity) {
             throw new MountTargetError();
         } else if (!inSidebar) {
-            return "Sidebar target not found";
+            this.message("Sidebar target not found");
         } else if (!inActivity) {
-            return "Activity target not found";
+            this.message("Activity target not found");
         }
-
-        return null;
     }
 
     async #mountActivity(props: TProps): Promise<boolean> {

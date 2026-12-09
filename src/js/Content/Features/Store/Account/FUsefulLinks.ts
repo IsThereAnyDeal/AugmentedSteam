@@ -11,7 +11,7 @@ export default class FUsefulLinks extends Feature<CAccount> {
         return true;
     }
 
-    public override async apply(): Promise<string|null> {
+    public override async apply(): Promise<void> {
         const anchor = document.querySelector(".account_setting_block_short");
         if (!anchor) {
             throw new MountTargetError();
@@ -21,7 +21,5 @@ export default class FUsefulLinks extends Feature<CAccount> {
             target: anchor.parentElement!,
             anchor
         });
-
-        return null;
     }
 }

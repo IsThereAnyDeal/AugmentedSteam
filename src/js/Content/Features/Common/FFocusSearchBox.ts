@@ -9,7 +9,7 @@ export default class FFocusSearchBox extends Feature<Context> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
 
         function isContentEditable(el: Element): boolean {
             return el.tagName === "INPUT"
@@ -51,6 +51,5 @@ export default class FFocusSearchBox extends Feature<Context> {
 
             node.focus();
         });
-        return null;
     }
 }

@@ -18,10 +18,9 @@ export default class FHighlightFriendsActivity extends Feature<CProfileActivity>
         return this.#highlighter.isEnabled();
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#highlighter.insertStyles();
         this.context.onContent.subscribe((e: ASEvent<HTMLElement>) => this.#callback(e.data))
-        return null;
     }
 
     async #callback(parent: Document|HTMLElement = document): Promise<void> {

@@ -18,7 +18,7 @@ export default class FSearchFilters extends Feature<CSearch> {
         return true;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         const collapseName = "augmented_steam";
 
         const rightColNode = document.querySelector("#advsearchform .rightcol");
@@ -48,7 +48,6 @@ export default class FSearchFilters extends Feature<CSearch> {
             collapseName,
             shouldCollapse: false
         });
-        return null;
     }
 
     #onFilterChange(enabled: boolean, filter: FilterFn): void {
