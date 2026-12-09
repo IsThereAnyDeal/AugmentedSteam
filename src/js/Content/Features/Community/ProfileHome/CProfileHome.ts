@@ -77,17 +77,19 @@ export async function run(): Promise<void> {
     const params = await bootstrapLegacy();
 
     // This regex can't be translated to a match pattern / glob combination in the manifest
-    const context = /^\/(?:id|profiles)\/[^/]+\/?$/.test(window.location.pathname)
+    const isProfileHome = /^\/(?:id|profiles)\/[^/]+\/?$/.test(window.location.pathname);
+
+    const context = isProfileHome
         ? new CProfileHome(params)
-        : new CCommunityBase(params);
+        : new CCommunityBase(params)
 
     // Don't apply features if there's an error message (e.g. non-existent profile)
-    const hasFeatures = document.getElementById("message") === null;
+    const hasError = document.getElementById("message") !== null;
 
     await features(context, [
         ...commonFeatures(),
         ...communityFeatures(),
-        ...(hasFeatures ? [
+        ...(isProfileHome && !hasError ? [
             FCommunityProfileLinks,
             FWishlistProfileLink,
             FCustomBackground,
