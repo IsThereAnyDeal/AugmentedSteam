@@ -57,7 +57,7 @@ const map = {
     },
     market: {
         listing: {
-            sellColumn: ".ekE5QEU9qis-:last-child",
+            sellColumn: ".M-j4g1Xmya4- .ekE5QEU9qis-:last-child",
             addToWatchlistBox: ".KHOD4K-lWWs-.rFurYHdyDxI-"
         },
         search: {
