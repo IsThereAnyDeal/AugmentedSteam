@@ -1,6 +1,4 @@
 import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
-import EarlyAccessUtils from "@Content/Modules/EarlyAccess/EarlyAccessUtils";
-import SpamComments from "@Content/Modules/Community/SpamComments";
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";

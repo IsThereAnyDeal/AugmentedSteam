@@ -142,3 +142,7 @@
 .requiredItem .loader {
     float: right;
 }
+
+.es_slider_toggle i {
+    background-image: url("extension://img/fullscreen-icons.gif");
+}
