@@ -69,15 +69,8 @@
     let node = $state() as HTMLElement;
 
     async function fetchPage(page: number): Promise<TMarketHistory['data']> {
-        let offset: number;
-        let count: number;
-        if (page === 0) {
-            offset = 0;
-            count = 50;
-        } else {
-            offset = 50 + (page-1)*25;
-            count = 25;
-        }
+        const offset = page*50;
+        const count = 50;
 
         const data = await RequestData.getJson<TMarketHistory>(`https://steamcommunity.com/market/actions?q=QueryMyHistory&qp=[${offset},${count}]`);
         if (data.data.eResult !== 1) {
