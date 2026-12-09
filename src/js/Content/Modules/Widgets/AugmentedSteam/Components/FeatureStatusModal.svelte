@@ -7,6 +7,7 @@
     import LoadingIcon from "@Content/Icons/Status/LoadingIcon.svelte";
 
     import {FeatureState} from "@Content/Modules/Context/FeatureState.svelte.js";
+    import FeatureStatusLog from "@Content/Modules/Widgets/AugmentedSteam/Components/FeatureStatusLog.svelte";
 
     interface Props {
         report: FeatureReport,
@@ -43,12 +44,7 @@
                 </div>
                 <div>
                     <div class="name">{feature.name}</div>
-                    <div class="message">
-                        <!-- {feature.log.length > 1 ? feature.log[feature.log.length-1] : ""} -->
-                        {#each feature.log as message}
-                            {message}
-                        {/each}
-                    </div>
+                    <FeatureStatusLog {feature} />
                 </div>
             </li>
         {/each}
@@ -94,10 +90,5 @@
 
     .name {
         color: white;
-    }
-
-    .message {
-        font-size: 12px;
-        color: #acb2b8;
     }
 </style>

@@ -21,21 +21,22 @@ export default class FSoldAmountLastDay extends Feature<CMarket> {
 
     #unmount(): void {
         if (this.#mounted) {
-            console.log("FSoldAmountLastDay unmounting");
             unmount(this.#mounted);
             this.#mounted = null;
+            this.message("Unmounted");
         }
     }
 
     async #onPageNav(): Promise<void> {
         const target = document.querySelector<HTMLElement>(SelectorMap.market.listing.sellColumn);
         if (!target || this.context.currentPage !== MarketPage.Listing) {
+            this.message("Non-listing page");
             this.#unmount();
             return;
         }
 
         if (this.#mounted && this.#mounted.isConnected()) {
-            console.log("FSoldAmountLastDay already mounted");
+            this.message("Already mounted");
             return;
         }
         const country = this.context.user.storeCountry;
@@ -57,6 +58,6 @@ export default class FSoldAmountLastDay extends Feature<CMarket> {
                 volume: data.volume ?? 0
             }
         });
-        console.log("FSoldAmountLastDay mounted");
+        this.message("Mounted");
     }
 }

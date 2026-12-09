@@ -25,28 +25,29 @@ export default class FBadgePageLink extends Feature<CMarket> {
 
     #unmount(): void {
         if (this.#mounted) {
-            console.log("FBadgePageLink unmounting");
             unmount(this.#mounted);
             this.#mounted = null;
+            this.message("Unmounted");
         }
     }
 
     async #onPageNav(): Promise<void> {
         if (this.context.currentPage !== MarketPage.Listing) {
+            this.message("Non-listing page");
             this.#unmount();
             return;
         }
 
         if (this.context.appid !== 753) {
             // return "Wrong app type";
-            console.log("Wrong app type");
+            this.message("Wrong app type");
             return;
         }
 
         if (this.context.itemClass === null
             || ![String(EItemClass.Card), String(EItemClass.BoosterPack)].includes(this.context.itemClass)) {
             // return `Wrong or unknown item class (${this.context.itemClass})`;
-            console.log(`Wrong or unknown item class (${this.context.itemClass})`);
+            this.message(`Wrong or unknown item class (${this.context.itemClass})`);
             return;
         }
 
@@ -77,6 +78,6 @@ export default class FBadgePageLink extends Feature<CMarket> {
                 isFoil
             }
         });
-        console.log("FBadgePageLink mounted");
+        this.message("Mounted");
     }
 }

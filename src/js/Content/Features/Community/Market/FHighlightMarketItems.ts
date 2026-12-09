@@ -19,17 +19,17 @@ export default class FHighlightMarketItems extends Feature<CMarket> {
         return Settings.highlight_owned;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         this.#highlighter.insertStyles();
 
         this.context.onPageUpdate.subscribe(() => this.#observe(), true);
-        return null;
     }
 
     #disconnect(): void {
         if (this.#observer) {
             this.#observer.disconnect();
             this.#observer = null;
+            this.message("Disconnected");
         }
     }
 
@@ -55,6 +55,7 @@ export default class FHighlightMarketItems extends Feature<CMarket> {
         });
 
         this.#callback();
+        this.message("Observing");
     }
 
 
