@@ -44,7 +44,7 @@
                     "miniprofilebackground",
                     "avatarframe",
                     "animatedavatar",
-                    "keyboardskin"
+                    // "keyboardskin"
                 ].includes(itemType);
 
                 show1ClickGoo = Boolean(Settings.show1clickgoo && appid && hasGooOption);
