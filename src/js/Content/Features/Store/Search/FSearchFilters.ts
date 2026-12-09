@@ -4,6 +4,7 @@ import type CSearch from "@Content/Features/Store/Search/CSearch";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import {MountTargetError} from "@Core/Errors/Errors";
 import {mount} from "svelte";
+import "./FSearchFilters.css";
 
 export type FilterFn = (row: HTMLElement) => boolean;
 export type RegisterFilterFn = (enabled: boolean, fn: FilterFn) => void;

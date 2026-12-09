@@ -1,0 +1,15 @@
+
+.as-hide {
+    &:nth-child(-n+200) {
+        display: none;
+    }
+
+    /* Prevent infinite scrolling for absurd filters */
+    &:nth-child(n+200) {
+        opacity: 0.2;
+        filter: blur(10px) saturate(0.2);
+        max-height: 5px;
+        pointer-events: none;
+    }
+}
+

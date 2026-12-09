@@ -5,6 +5,7 @@
     import {onMount} from "svelte";
     import FEquipProfileItems from "@Content/Features/Community/Inventory/Components/FEquipProfileItems.svelte";
     import FQuickSellOptions from "@Content/Features/Community/Inventory/Components/FQuickSellOptions.svelte";
+    import "./FInventoryFeatures.css";
 
     interface Props {
         context: CInventory;
