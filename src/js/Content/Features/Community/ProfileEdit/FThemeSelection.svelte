@@ -42,7 +42,7 @@
                     {L(__thewordclear)}
                 </LargeSteamButton>
 
-                <LargeSteamButton href="/my/#theme-editor" target="_blank" disabled={theme === null}>
+                <LargeSteamButton href="/my/#theme-editor" target="_blank">
                     {L(__profile_theme_editInEditor)}
                 </LargeSteamButton>
             </div>
