@@ -32,7 +32,6 @@ export default {
                 "html/*",
                 "scriptlets/*",
                 "localization/*",
-                "js/extra/holidayprofile.js",
                 "changelog.json",
                 "*.map",
             ],

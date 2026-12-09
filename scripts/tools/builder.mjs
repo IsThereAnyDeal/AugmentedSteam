@@ -152,8 +152,6 @@ export default async function(options) {
             {out: "offscreen_domparser", in: `${srcDir}/js/Background/offscreen_domparser.ts`},
             // content
             ...contentEntryPoints,
-            // extra
-            {out: "extra/holidayprofile", in: `${srcDir}/js/Steam/holidayprofile.js`}
         ],
         globalName: "_as",
         format: "iife",
