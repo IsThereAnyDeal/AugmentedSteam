@@ -2,7 +2,7 @@
     import {L} from "@Core/Localization/Localization";
     import {__viewOnWebsite} from "@Strings/_strings";
     import Settings from "@Options/Data/Settings";
-    import ExtraLink from "@Content/Features/Store/Common/ExtraLinks/ExtraLink.svelte";
+    import ExtraLink from "@Content/Features/Store/Common/Components/ExtraLinks/ExtraLink.svelte";
 
     interface Props {
         type: "app"|"sub"|"bundle";

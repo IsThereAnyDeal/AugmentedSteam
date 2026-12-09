@@ -9,7 +9,7 @@ import ITADApiFacade from "@Content/Facades/ITADApiFacade";
 import SteamFacade from "@Content/Facades/SteamFacade";
 import NoteEditModal from "@Content/Modules/UserNotes/Modals/NoteEditModal.svelte";
 import {mount, unmount} from "svelte";
-import OutOfCapacityDialog from "@Content/Features/Store/Common/UserNotes/OutOfCapacityDialog.svelte";
+import OutOfCapacityDialog from "@Content/Features/Store/Common/Components/UserNotes/OutOfCapacityDialog.svelte";
 
 export default class UserNotes {
 

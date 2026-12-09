@@ -1,7 +1,7 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
     import {__userNote_add, __userNote_update} from "@Strings/_strings";
-    import UserNotes from "@Content/Features/Store/Common/UserNotes/UserNotes";
+    import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";
     import {onMount} from "svelte";
     import UserNoteIcon from "@Content/Icons/UserNoteIcon.svelte";
     import DOMPurify from "dompurify";

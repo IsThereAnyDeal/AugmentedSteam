@@ -6,7 +6,7 @@ import type Context from "@Content/Modules/Context/Context";
 import Settings from "@Options/Data/Settings";
 import SelectorMap from "@Content/SelectorMap";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
-import EarlyAccessQuickSearchFlag from "@Content/Features/Store/Common/EarlyAccess/EarlyAccessQuickSearchFlag.svelte";
+import EarlyAccessQuickSearchFlag from "@Content/Features/Store/Common/Components/EarlyAccess/EarlyAccessQuickSearchFlag.svelte";
 import {mount, tick, unmount} from "svelte";
 import TimeUtils from "@Core/Utils/TimeUtils";
 

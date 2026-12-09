@@ -1,4 +1,4 @@
-import UserNotes from "@Content/Features/Store/Common/UserNotes/UserNotes";
+import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";
 import Price from "@Content/Modules/Currency/Price";
 
 export type WishlistData = Array<{

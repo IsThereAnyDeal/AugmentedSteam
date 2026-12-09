@@ -1,7 +1,7 @@
 <script lang="ts">
     import {__userNote_add} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
-    import UserNotes from "@Content/Features/Store/Common/UserNotes/UserNotes";
+    import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";
     import {onMount} from "svelte";
 
     interface Props {

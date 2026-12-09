@@ -1,9 +1,9 @@
 import Feature from "@Content/Modules/Context/Feature";
-import AppLinks from "@Content/Features/Store/Common/ExtraLinks/AppLinks.svelte";
+import AppLinks from "@Content/Features/Store/Common/Components/ExtraLinks/AppLinks.svelte";
 import type CApp from "@Content/Features/Store/App/CApp";
 import Settings from "@Options/Data/Settings";
 import {mount} from "svelte";
-import CommunityHubButton from "@Content/Features/Store/Common/ExtraLinks/CommunityHubButton.svelte";
+import CommunityHubButton from "@Content/Features/Store/Common/Components/ExtraLinks/CommunityHubButton.svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 
 /**
