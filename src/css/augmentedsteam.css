@@ -57,26 +57,6 @@ img.astats_icon {
 }
 
 
-.es_each {
-  color: #626366;
-  font-size: 11px;
-  margin-top: -2px;
-}
-.es_each_price {
-  color: rgb(137, 138, 140);
-  font-size: 13px;
-}
-.es_each_box {
-  font-family: tahoma, helvetica, arial, trebuchet ms, sans-serif;
-  background-color: black;
-  padding-right: 10px;
-  padding-top: 3px;
-  padding-left: 10px;
-  height: 31px;
-  float: left;
-  margin-left: 3px;
-}
-
 .wishlist_row {
   overflow: visible !important;
 }
@@ -97,44 +77,6 @@ img.astats_icon {
   opacity: 1;
 }
 
-/* throbber loading image --TODO check usage */
-.es_loading span {
-  vertical-align: top;
-  line-height: 32px;
-  margin-left: 5px;
-}
-
-/***************************************
- * Funds page
- * FCustomGiftcardAndWallet
- **************************************/
-#es_custom_money_input {
-  background-color: #4d4b49;
-  border: 1px solid #82807c;
-  color: #ffffff;
-  height: 18px;
-  padding: 2px 4px 3px 4px;
-  width: 54px;
-}
-.giftcard_selection #es_custom_money_input {
-  height: 15px;
-  vertical-align: middle;
-}
-.addfunds_area_purchase_game #es_custom_money_input {
-  margin-top: -5px;
-}
-.es_custom_money a {
-  cursor: pointer;
-}
-.es_custom_money a .giftcard_style {
-  cursor: default;
-}
-.es_custom_money .giftcard_corner {
-  filter: hue-rotate(160deg);
-}
-.es_custom_money .giftcard_text.small {
-  font-size: 14px !important;
-}
 
 
 /***************************************
@@ -159,19 +101,7 @@ img.astats_icon {
   text-align: right !important;
   cursor: auto;
 }
-.es_faq_cards {
-  margin-top: 4px;
-}
 
-
-/***************************************
- * Achievement stats page
- * FShowHiddenAchievements
- **************************************/
-#as_ach_showall {
-  margin-left: auto;
-  margin-right: 6px;
-}
 
 /***************************************
  * User Inventory
@@ -212,226 +142,13 @@ img.astats_icon {
 
 
 /***************************************
- * User Inventory
- * FAddPriceToGifts
- **************************************/
-.es_game_purchase_action {
-  margin-bottom: 16px;
-}
-.es_game_purchase_action_bg {
-  height: 34px;
-  background-color: #3c3d3e;
-  padding: 3px 3px 3px 0px;
-  border-radius: 3px;
-}
-.es_game_purchase_action .es_game_purchase_price,
-.es_game_purchase_action .es_game_purchase_discount,
-.es_game_purchase_action .es_game_purchase_action_bg {
-  float: left;
-  margin-left: 3px;
-}
-.es_game_purchase_action .es_game_purchase_price {
-  background-color: #000000;
-  font-size: 13px;
-  padding: 8px 12px 0px;
-  height: 26px;
-  font-family: tahoma, helvetica, arial, trebuchet ms, sans-serif;
-  color: #b0aeac;
-}
-.es_game_purchase_discount {
-  height: 34px;
-  position: relative;
-  background-color: #000000;
-}
-.es_game_purchase_discount .es_discount_pct {
-  position: absolute;
-  left: 0px;
-  width: 69px;
-  height: 34px;
-  line-height: 34px;
-  font-size: 25px;
-  text-align: center;
-  background-color: #4c6b22;
-  color: #a4d007;
-}
-.es_game_purchase_discount .es_discount_original_price {
-  position: absolute;
-  left: 76px;
-  top: 2px;
-  font-size: 11px;
-}
-.es_game_purchase_discount .es_discount_final_price {
-  padding: 13px 6px 0px 76px;
-  font-size: 14px;
-}
-.es_discount_original_price {
-  font-family: tahoma, helvetica, arial, trebuchet ms, sans-serif;
-  color: #626366;
-  text-decoration: line-through;
-}
-.es_discount_final_price {
-  font-family: tahoma, helvetica, arial, trebuchet ms, sans-serif;
-  color: #acdbf5;
-}
-
-/***************************************
  * App pages
  * player_hd_button()
  **************************************/
-.es_hd_toggle {
-  float: right;
-  line-height: 19px;
-  margin-right: 10px;
-  font-family: 'Motiva Sans', sans-serif;
-  font-weight: bold;
-  cursor: pointer;
-  opacity: 0.4;
-}
-.es_playback_hd .es_hd_toggle {
-  opacity: 1;
-}
-
 video.highlight_movie:hover + .html5_video_overlay {
   transition: bottom 0.2s linear;
 }
 
-/***************************************
- * App pages
- * FWaitlistDropdown
- **************************************/
-.queue_control_button.as_btn_wishlist_menu {
-  display: inline;
-}
-.as_btn_wishlist .btnv6_blue_hoverfade {
-  border-top-right-radius: 0px;
-  border-bottom-right-radius: 0px;
-}
-.as_btn_wishlist .btnv6_blue_hoverfade img {
-  vertical-align: middle;
-  margin-left: -6px;
-  margin-top: -2px;
-  margin-right: 3px;
-}
-.queue_btn_menu.on_wishlist #queue_menu_option_on_wishlist .queue_ignore_menu_option_image.selected,
-.queue_btn_menu.on_waitlist #queue_menu_option_on_waitlist .queue_ignore_menu_option_image.selected {
-  display: inline-block;
-}
-.es-loading-wl {
-  width: 16px;
-  /* Makes the image more consistent with others */
-  filter: brightness(350%);
-}
-.queue_actions_ctn:not(.loading) .as_btn_wishlist a:hover img.es-remove-wl {
-  display: inline !important;
-}
-.queue_btn_menu.on_wishlist #queue_menu_option_on_wishlist .queue_ignore_menu_option_image.unselected,
-.queue_btn_menu.on_waitlist #queue_menu_option_on_waitlist .queue_ignore_menu_option_image.unselected,
-.queue_actions_ctn:not(.loading) .as_btn_wishlist img:not(.es-in-wl),
-.queue_actions_ctn.loading .as_btn_wishlist img:not(.es-loading-wl),
-.queue_actions_ctn:not(.loading) .as_btn_wishlist a:hover img:not(.es-remove-wl) {
-  display: none;
-}
-
-/***************************************
- * App pages
- * FFullscreenScreenshotView
- **************************************/
-.es_screenshot_fullscreen_toggle {
-  position: absolute;
-  right: 18%;
-  bottom: 0;
-}
-.es_screenshot_fullscreen_toggle i {
-  display: block;
-  background-position: top left;
-  width: 16px;
-  height: 16px;
-  margin: 5px;
-}
-.es_screenshot_open_btn {
-  position: absolute;
-  right: 24%;
-  bottom: 0;
-}
-.es_screenshot_open_btn i {
-  display: block;
-  background-position: center;
-  background-repeat: no-repeat;
-  width: 16px;
-  height: 16px;
-  margin: 5px;
-}
-.screenshot_popup_modal_content:fullscreen .es_screenshot_fullscreen_toggle i {
-  background-position: bottom left;
-}
-.screenshot_popup_modal_content:fullscreen {
-  padding: 0;
-  background: none;
-}
-.screenshot_popup_modal_content .screenshot_popup_modal_title {
-  display: none;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_img_ctn {
-  width: 100%;
-  height: 100%;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_img_ctn > img {
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: scale-down;
-  width: 100%;
-  height: 100%;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_popup_modal_footer {
-  position: absolute;
-  width: 100%;
-  bottom: 0;
-  overflow: visible;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_popup_modal_footer > .btn_medium {
-  opacity: 0;
-  transition: opacity 0.25s ease-in-out;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_popup_modal_footer:hover > .btn_medium {
-  opacity: 1;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_popup_modal_footer > div:first-child {
-  display: inline-block;
-  background: rgba(103, 193, 245, 0.2);
-  border-radius: 100px;
-  padding: 0 1em;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_popup_modal_footer > .previous::before,
-.screenshot_popup_modal_content:fullscreen .screenshot_popup_modal_footer > .next::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 40vw;
-  height: 100vh;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_popup_modal_footer > .previous::before {
-  left: 0;
-}
-.screenshot_popup_modal_content:fullscreen .screenshot_popup_modal_footer > .next::before {
-  right: 0;
-}
-
-
-/***************************************
- * Wishlist
- * FKeepEditableRanking
- **************************************/
-#wishlist_ctn:not(.sort_order).as_show_order_input .capsule {
-  margin-left: 40px;
-}
-#wishlist_ctn:not(.sort_order).as_show_order_input .as_hover_handle {
-  display: block;
-  width: 40px;
-  border-right: 1px solid rgba(0, 0, 0, 0.2);
-}
-#wishlist_ctn.sort_order.as_show_order_input .as_hover_handle {
-  display: none;
-}
 
 /***************************************
  * Wishlist
@@ -564,62 +281,6 @@ video.highlight_movie:hover + .html5_video_overlay {
 }
 
 
-/***************************************
- * Market home
- * FMarketLowestPrice
- **************************************/
-.es_market_listing_lowest {
-  width: 115px;
-}
-.es_priced_higher {
-  color: #ff1717;
-}
-.es_priced_lower {
-  color: #60ad0a;
-}
-
-/***************************************
- * Market home
- * FPopularRefreshToggle
- **************************************/
-#es_popular_refresh_toggle {
-  position: absolute;
-  right: 0;
-  width: 20px;
-  height: 20px;
-  text-align: center;
-  font-size: 12px;
-  line-height: 20px;
-  margin: 8px 8px 0 0;
-  border: 1px solid rgba(73, 193, 245, 0.25) !important;
-}
-#es_popular_refresh_toggle:after {
-  content: "▶";
-  display: inline-block;
-}
-#es_popular_refresh_toggle.es_refresh_off:after {
-  content: "❚❚";
-}
-
-
-/***************************************
- * Market listings pages
- * FBadgePageLink
- **************************************/
-
-
-/* Customizer, SpamComments */
-.esi-shown {
-  display: block !important;
-}
-.esi-hidden {
-  display: none !important;
-}
-/* Ensures that the top most shown section always has the same margin */
-.esi-hidden ~ .esi-shown {
-  margin-top: 32px;
-}
-
 
 
 /** spam comments */
@@ -646,29 +307,6 @@ video.highlight_movie:hover + .html5_video_overlay {
 }
 
 
-/***************************************
- * User profiles
- * FSupporterBadges
- **************************************/
-#es_supporter_badges {
-  margin-top: -40px; /* Remove excessive space between profile badges and es-supporter badges */
-}
-#es_supporter_badges .profile_badges_badge:nth-child(4n) {
-  margin-right: 0;
-}
-#es_supporter_badges .profile_badges_badge:nth-child(4n+1) {
-  margin-bottom: 16px;
-}
-#es_supporter_badges .profile_count_link_preview {
-  display: flex;
-  flex-wrap: wrap;
-}
-#es_supporter_badges .profile_badges_badge {
-  float: none;
-}
-
-
-
 /* || SEARCH PAGE FILTERS */
 
 /*
@@ -690,118 +328,14 @@ video.highlight_movie:hover + .html5_video_overlay {
 }
 
 .search_results.cart .ds_incart,
-.search_results.ea .es_early_access,
-.search_results.mixed .as-hide-mixed,
-.search_results.negative .as-hide-negative,
-.search_results.reviews-score .as-reviews-score,
-.search_results .as-reviews-count,
-.search_results .as-discount-percent {
+.search_results.ea .es_early_access
+{
   display: none;
   margin: 0;
   border: none;
 }
 
-.as-reviews-count-filter, .as-discount-percent-filter {
-  margin-top: 10px;
-}
 
-.as-reviews-count-filter__header, .as-discount-percent-filter__header {
-  margin-left: 8px;
-  font-size: 13px;
-  font-family: "Motiva Sans", Sans-serif;
-  font-weight: normal;
-  color: #9fbbcb;
-}
-
-.as-reviews-count-filter__content, .as-discount-percent-filter__content {
-  display: flex;
-  align-items: center;
-  padding: 0 12px;
-  margin-top: 5px;
-}
-
-/* https://github.com/SteamDatabase/SteamTracking/blob/ad1bfe7966cbfc3a8cdff7d0fcc9f3437425b7a8/store.steampowered.com/public/css/v6/search.css#L546 */
-.as-reviews-count-filter__input, .as-discount-percent-filter__input  {
-  min-width: 0;
-  background-color: rgba( 0, 0, 0, 0.2 );
-  color: #fff;
-  border-radius: 3px;
-  border: 1px solid rgba( 0, 0, 0, 0.3);
-  box-shadow: 1px 1px 0px rgba( 255, 255, 255, 0.2);
-  padding: 5px;
-  margin: 5px;
-}
-
-.as-reviews-count-filter__input::placeholder {
-  text-transform: lowercase;
-}
-
-/*
- * Profiles
- */
-.as-pd {
-  margin-top: 30px;
-}
-
-.as-pd__help {
-  color: #66c0f4;
-}
-
-.as-pd__cnt {
-  padding: 20px;
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 3px;
-  max-height: 600px;
-  overflow: auto;
-  margin-top: 15px;
-}
-
-.as-pd__list {
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.as-pd__item {
-  cursor: pointer;
-}
-.as-pd__item:hover {
-  color: #66C0F4;
-}
-.as-pd__item.is-selected {
-  color: #66C0F4;
-  font-weight: bold;
-}
-
-.as-pd__imgs {
-  display: grid;
-  grid-template-columns: 200px 200px 200px;
-  grid-row-gap: 15px;
-  justify-content: space-between;
-}
-.as-pd__img {
-  width: 100%;
-}
-
-.as-pd__select {
-  max-width: 100%;
-}
-
-.as-pd__buttons {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 15px;
-}
-
-.as-pd__btn {
-  width: 200px !important;
-  margin-left: 12px !important;
-}
-
-.as-pd__preview {
-  display: block;
-  margin: auto;
-  max-width: 100%;
-}
 
 
 .es_slider_toggle i,
