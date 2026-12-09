@@ -2,7 +2,7 @@ import self_ from "./FCommunityProfileLinks.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
 import {mount} from "svelte";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {MountTargetError} from "@Core/Errors/Errors";
 
 export default class FCommunityProfileLinks extends Feature<CProfileHome> {

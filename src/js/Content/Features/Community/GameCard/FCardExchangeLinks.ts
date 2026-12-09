@@ -1,4 +1,4 @@
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import Feature from "@Content/Modules/Context/Feature";
 import {mount} from "svelte";
 import type CGameCard from "@Content/Features/Community/GameCard/CGameCard";

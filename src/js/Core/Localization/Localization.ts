@@ -1,4 +1,4 @@
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import ExtensionResources from "@Core/ExtensionResources";
 import Language from "@Core/Localization/Language";
 import SteamStoreApiFacade from "@Content/Facades/SteamStoreApiFacade";

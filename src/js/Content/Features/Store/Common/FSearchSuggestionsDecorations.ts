@@ -3,7 +3,7 @@ import HighlightsTagsUtils2, {EHighlightStyle, type ItemSetup} from "@Content/Mo
 import AppId from "@Core/GameId/AppId";
 import {MountTargetError} from "@Core/Errors/Errors";
 import type Context from "@Content/Modules/Context/Context";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import SelectorMap from "@Content/SelectorMap";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import EarlyAccessQuickSearchFlag from "@Content/Features/Store/Common/Components/EarlyAccess/EarlyAccessQuickSearchFlag.svelte";

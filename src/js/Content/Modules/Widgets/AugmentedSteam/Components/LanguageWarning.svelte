@@ -6,7 +6,7 @@
     import {createEventDispatcher, onMount} from "svelte";
     import Warning from "@Content/Modules/Widgets/AugmentedSteam/Components/Warning.svelte";
     import SteamFacade from "@Content/Facades/SteamFacade";
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
     import Language from "@Core/Localization/Language";
 
     const dispatch = createEventDispatcher<{

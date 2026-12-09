@@ -4,7 +4,7 @@ import AppConfigFactory from "@Core/AppConfig/AppConfigFactory";
 import LanguageFactory from "@Core/Localization/LanguageFactory";
 import UserFactory from "@Core/User/UserFactory";
 import type UserInterface from "@Core/User/UserInterface";
-import {SettingsStore} from "@Options/Data/Settings";
+import {SettingsStore} from "@Core/Storage/Settings";
 import bootstrapDomPurify from "../bootstrapDomPurify";
 import Localization from "@Core/Localization/Localization";
 import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";

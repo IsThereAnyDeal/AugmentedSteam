@@ -13,12 +13,11 @@
         __userNote_syncOption,
     } from "@Strings/_strings";
     import {type Writable, writable} from "svelte/store";
-    import Settings from "../../Data/Settings";
+    import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
     import ITADConnection from "./Settings/ITADConnection.svelte";
-    import type {SettingsSchema} from "../../Data/_types";
     import NotesSyncControls from "@Options/Modules/Options/Settings/NotesSyncControls.svelte";
     import ITADApiFacade from "@Content/Facades/ITADApiFacade";
     import SyncEvents from "@Options/Modules/Options/Settings/SyncEvents.svelte";

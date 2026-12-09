@@ -2,7 +2,7 @@ import self_ from "./FDRMWarnings.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import {L} from "@Core/Localization/Localization";
 import {__drmThirdParty, __drmThirdPartySub} from "@Strings/_strings";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 import type CApp from "@Content/Features/Store/App/CApp";

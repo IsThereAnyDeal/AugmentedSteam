@@ -1,5 +1,5 @@
 import self_ from "./FUserNotes.svelte";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import type CApp from "@Content/Features/Store/App/CApp";
 import Feature from "@Content/Modules/Context/Feature";
 import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";

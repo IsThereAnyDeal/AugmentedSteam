@@ -1,6 +1,6 @@
 import Version from "@Core/Version";
 import {SyncedStorage} from "@Core/Storage/SyncedStorage";
-import {SettingsStore} from "@Options/Data/Settings";
+import {SettingsStore} from "@Core/Storage/Settings";
 import AccessToken from "@Background/Modules/IsThereAnyDeal/AccessToken";
 
 export default class SettingsMigration {

@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CSearch from "@Content/Features/Store/Search/CSearch";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 
 export default class FIFeelLucky extends Feature<CSearch> {
 

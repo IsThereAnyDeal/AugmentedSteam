@@ -3,7 +3,7 @@
     import {__cancel, __options_userNotes_saveWithEnter, __save, __userNote_addForGame} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import {onMount, tick} from "svelte";
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
 
     interface Props {
         appName: string;

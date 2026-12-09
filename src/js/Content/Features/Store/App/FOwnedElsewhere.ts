@@ -2,7 +2,7 @@ import self_ from "./FOwnedElsewhere.svelte";
 import type CApp from "@Content/Features/Store/App/CApp";
 import Feature from "@Content/Modules/Context/Feature";
 import ITADApiFacade from "@Content/Facades/ITADApiFacade";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import { mount } from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 

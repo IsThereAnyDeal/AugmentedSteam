@@ -38,3 +38,21 @@ export class SyncedStorage<Schema extends StorageSchema> extends Storage<ns.Sync
 }
 
 export default new SyncedStorage<SyncedStorageSchema>();
+
+
+/*
+ FIXME not settings, more like cached values
+"user_notes": {},
+"homepage_tab_last": null,
+"sortfriendsby": "default_ASC",
+"sortreviewsby": "default_ASC",
+"sortgroupsby": "default_ASC",
+"sortmylistingsby": "default_ASC",
+"fav_emoticons": [],
+
+
+const PERSISTENT: (keyof typeof DEFAULTS)[] = [
+    "user_notes",
+    "user_notes_adapter",
+];
+*/

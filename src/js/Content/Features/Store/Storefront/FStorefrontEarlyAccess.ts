@@ -3,7 +3,7 @@ import type CStoreFront from "@Content/Features/Store/Storefront/CStoreFront";
 import {mount} from "svelte";
 import EarlyAccessFlag from "@Content/Features/Store/Storefront/Components/EarlyAccessFlag.svelte";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 
 export default class FStorefrontEarlyAccess extends Feature<CStoreFront> {
 

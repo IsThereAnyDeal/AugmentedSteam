@@ -1,6 +1,6 @@
 <script lang="ts">
     import CInventory, {type MarketInfo} from "@Content/Features/Community/Inventory/CInventory";
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
     import FOneClickGemsOption from "@Content/Features/Community/Inventory/Components/FOneClickGemsOption.svelte";
     import {onMount} from "svelte";
     import FEquipProfileItems from "@Content/Features/Community/Inventory/Components/FEquipProfileItems.svelte";

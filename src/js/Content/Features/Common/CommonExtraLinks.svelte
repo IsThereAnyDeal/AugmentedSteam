@@ -1,7 +1,7 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
     import {__viewOnWebsite} from "@Strings/_strings";
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
     import ExtraLink from "@Content/Features/Store/Common/Components/ExtraLinks/ExtraLink.svelte";
 
     interface Props {

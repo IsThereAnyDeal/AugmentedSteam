@@ -1,7 +1,7 @@
 import self_ from "./FGamesStats.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CGames from "@Content/Features/Community/Games/CGames";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 

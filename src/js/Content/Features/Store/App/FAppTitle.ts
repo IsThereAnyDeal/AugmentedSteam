@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CApp from "@Content/Features/Store/App/CApp";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 
 /**
  * Prepends app name to the document <title> if it doesn't already start with app name

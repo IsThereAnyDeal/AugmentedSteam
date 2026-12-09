@@ -15,11 +15,10 @@
         __showProgressbar,
     } from "@Strings/_strings";
     import {type Writable, writable} from "svelte/store";
-    import Settings from "../../Data/Settings";
+    import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
     import Select from "./Components/Select.svelte";
-    import type {SettingsSchema} from "../../Data/_types";
     import LanguageWarningSetting from "./Settings/LanguageWarningSetting.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import ContextMenuOptions from "@Options/Modules/Options/Settings/ContextMenuOptions.svelte";

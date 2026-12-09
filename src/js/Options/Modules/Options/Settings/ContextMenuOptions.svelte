@@ -1,6 +1,5 @@
 <script lang="ts">
     import type {Writable} from "svelte/store";
-    import type {SettingsSchema} from "../../../Data/_types";
     import {
         __options_contextItad, __options_contextProtondb,
         __options_contextSteamdb,
@@ -13,6 +12,7 @@
     import {L} from "@Core/Localization/Localization";
     import Toggle from "../Components/Toggle.svelte";
     import ContextMenu, {type ContextMenuKeys} from "@Background/Modules/ContextMenu/ContextMenu";
+    import type {SettingsSchema} from "@Core/Storage/Settings";
 
     interface Props {
         settings: Writable<SettingsSchema>;

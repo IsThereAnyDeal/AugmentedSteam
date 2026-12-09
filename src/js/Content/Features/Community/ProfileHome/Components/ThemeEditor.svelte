@@ -4,7 +4,7 @@
     import LargeSteamButton from "@Content/Steam/LargeSteamButton.svelte";
     import {L} from "@Core/Localization/Localization";
     import {__close, __profile_theme_editor, __save} from "@Strings/_strings";
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
 
     interface Props {
         onsaved: () => void,

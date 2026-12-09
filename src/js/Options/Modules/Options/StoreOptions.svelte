@@ -37,13 +37,12 @@
         __wishlist,
     } from "@Strings/_strings";
     import {type Writable, writable} from "svelte/store";
-    import Settings, {SettingsStore} from "../../Data/Settings";
+    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
     import ColorToggle from "./Components/ColorToggle.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
     import Select from "./Components/Select.svelte";
-    import type {SettingsSchema} from "../../Data/_types";
     import UserNotesAdapter from "@Content/Modules/UserNotes/UserNotesAdapter";
 
     let settings: Writable<SettingsSchema> = writable(Settings);

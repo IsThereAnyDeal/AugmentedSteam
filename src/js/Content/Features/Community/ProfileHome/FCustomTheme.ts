@@ -1,6 +1,6 @@
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {mount, unmount} from "svelte";
 import ThemeEditor from "@Content/Features/Community/ProfileHome/Components/ThemeEditor.svelte";
 

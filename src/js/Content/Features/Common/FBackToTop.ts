@@ -1,7 +1,7 @@
 import self_ from "./FBackToTop.svelte";
 import Context from "@Content/Modules/Context/Context";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {mount} from "svelte";
 
 export default class FBackToTop extends Feature<Context> {

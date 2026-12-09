@@ -3,9 +3,8 @@
     import {__options_quickinv, __options_quickinvDiff, __theworddefault} from "@Strings/_strings";
     import SubOptions from "../Components/SubOptions.svelte";
     import Toggle from "../Components/Toggle.svelte";
-    import type {SettingsSchema} from "../../../Data/_types";
     import type {Writable} from "svelte/store";
-    import {SettingsStore} from "../../../Data/Settings";
+    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
 
     interface Props {
         settings: Writable<SettingsSchema>;

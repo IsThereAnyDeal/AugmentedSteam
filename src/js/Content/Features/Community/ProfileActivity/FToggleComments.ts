@@ -1,7 +1,7 @@
 import self_ from "./FToggleComments.svelte";
 import type CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {mount} from "svelte";
 import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 

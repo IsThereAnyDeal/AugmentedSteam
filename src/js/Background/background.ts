@@ -9,7 +9,7 @@ import browser, {type Runtime, type Storage as ns} from "webextension-polyfill";
 import type MessageHandlerInterface from "@Background/MessageHandlerInterface";
 import InventoryApi from "@Background/Modules/Inventory/InventoryApi";
 import CacheApi from "@Background/Modules/Cache/CacheApi";
-import {SettingsStore} from "@Options/Data/Settings";
+import {SettingsStore} from "@Core/Storage/Settings";
 import Environment, {ContextType} from "@Core/Environment";
 import SettingsMigration from "@Core/Update/SettingsMigration";
 import Version from "@Core/Version";

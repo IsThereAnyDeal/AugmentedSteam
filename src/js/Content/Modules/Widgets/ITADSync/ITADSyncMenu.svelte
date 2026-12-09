@@ -3,7 +3,7 @@
     import ITADSyncStatus from "@Content/Modules/Widgets/ITADSync/ITADSyncStatus.svelte";
     import ESyncStatus from "@Core/Sync/ESyncStatus";
     import SyncIndicator from "@Core/Sync/SyncIndicator.svelte";
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
 
     const itadLogo = ExtensionResources.getURL("img/itad.png");
 

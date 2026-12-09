@@ -1,7 +1,7 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
     import {__hideComments, __showComments,} from "@Strings/_strings";
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
     import {mount, onMount, unmount} from "svelte";
     import HideAnnouncementCommentsModal
         from "@Content/Features/Community/ProfileActivity/ToggleComments/HideAnnouncementCommentsModal.svelte";

@@ -1,6 +1,6 @@
 import type CApp from "@Content/Features/Store/App/CApp";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {mount} from "svelte";
 import MetacriticUserScore from "@Content/Features/Store/App/Components/ReviewScores/MetacriticUserScore.svelte";
 import OpenCriticScore from "@Content/Features/Store/App/Components/ReviewScores/OpenCriticScore.svelte";

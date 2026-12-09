@@ -4,7 +4,7 @@
     import Header from "./Modules/Header.svelte";
     import Footer from "./Modules/Footer.svelte";
     import Localization, {L} from "@Core/Localization/Localization";
-    import {SettingsStore} from "./Data/Settings";
+    import {SettingsStore} from "@Core/Storage/Settings";
     import "./options.css";
     import Changelog from "./Modules/Changelog/Changelog.svelte";
     import About from "./Modules/About/About.svelte";

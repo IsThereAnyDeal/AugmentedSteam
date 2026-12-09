@@ -7,9 +7,8 @@ import {
     __options_contextSteamStore,
 } from "@Strings/_strings";
 import Localization, {L} from "@Core/Localization/Localization";
-import Settings, {SettingsStore} from "@Options/Data/Settings";
+import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
 import browser, {type Menus} from "webextension-polyfill";
-import type {SettingsSchema} from "@Options/Data/_types";
 
 export type ContextMenuKeys = keyof SettingsSchema & (
       "context_steam_store"

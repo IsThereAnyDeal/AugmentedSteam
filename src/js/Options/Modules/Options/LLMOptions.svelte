@@ -7,10 +7,9 @@
         __options_showVaporlensSummary,
     } from "@Strings/_strings";
     import {type Writable, writable} from "svelte/store";
-    import Settings from "../../Data/Settings";
+    import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
-    import type {SettingsSchema} from "../../Data/_types";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import {slide} from "svelte/transition";
 

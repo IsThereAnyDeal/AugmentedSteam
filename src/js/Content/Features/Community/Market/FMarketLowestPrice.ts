@@ -1,4 +1,4 @@
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import type CMarket from "@Content/Features/Community/Market/CMarket";
 import Feature from "@Content/Modules/Context/Feature";
 import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";

@@ -1,4 +1,4 @@
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 
 

@@ -1,4 +1,4 @@
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {L} from "@Core/Localization/Localization";
 import {__spamCommentShow} from "@Strings/_strings";
 import "./SpamComments.css";

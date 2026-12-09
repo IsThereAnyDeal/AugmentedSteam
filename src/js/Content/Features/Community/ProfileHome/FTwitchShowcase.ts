@@ -1,7 +1,7 @@
 import self_ from "./FTwitchShowcase.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import {MountTargetError} from "@Core/Errors/Errors";
 import {mount} from "svelte";

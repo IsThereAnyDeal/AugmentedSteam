@@ -2,8 +2,7 @@
     import {__options_addCustomLink, __options_icon, __options_name} from "@Strings/_strings";
     import {onMount} from "svelte";
     import {L} from "@Core/Localization/Localization";
-    import type {TCustomLink} from "../../../Data/_types";
-    import Settings, {DefaultSettings} from "../../../Data/Settings";
+    import Settings, {DefaultSettings, type TCustomLink} from "@Core/Storage/Settings";
     import ToggleIcon from "../../Icons/ToggleIcon.svelte";
     import {slide} from "svelte/transition";
     import DeleteIcon from "../../Icons/DeleteIcon.svelte";

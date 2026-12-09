@@ -31,12 +31,11 @@
         __options_youtube,
     } from "@Strings/_strings";
     import {type Writable, writable} from "svelte/store";
-    import Settings from "../../Data/Settings";
+    import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
     import CustomLinks from "./Settings/CustomLinks.svelte";
-    import type {SettingsSchema} from "../../Data/_types";
 
     let settings: Writable<SettingsSchema> = writable(Settings);
 </script>

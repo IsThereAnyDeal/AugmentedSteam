@@ -46,13 +46,12 @@
         __workshop_workshop,
     } from "@Strings/_strings";
     import {type Writable, writable} from "svelte/store";
-    import Settings from "../../Data/Settings";
+    import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
     import CustomLinks from "./Settings/CustomLinks.svelte";
     import Select from "./Components/Select.svelte";
-    import type {SettingsSchema} from "../../Data/_types";
     import HideSpamCommentsSettings from "./Settings/HideSpamCommentsSettings.svelte";
     import SubOptions from "./Components/SubOptions.svelte";
     import QuickSellSettings from "./Settings/QuickSellSettings.svelte";

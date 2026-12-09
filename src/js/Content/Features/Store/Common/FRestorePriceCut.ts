@@ -1,5 +1,5 @@
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import type CApp from "@Content/Features/Store/App/CApp";
 
 export default class FRestorePriceCut extends Feature<CApp> { // StoreBase

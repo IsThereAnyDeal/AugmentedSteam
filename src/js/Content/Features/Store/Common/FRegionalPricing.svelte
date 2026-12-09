@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
     import Price from "@Content/Modules/Currency/Price";
     import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
     import {L} from "@Core/Localization/Localization";

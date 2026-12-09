@@ -4,7 +4,7 @@ import UserNotesAdapter from "@Content/Modules/UserNotes/UserNotesAdapter";
 import {L} from "@Core/Localization/Localization";
 import {__userNote_syncError} from "@Strings/_strings";
 import type AdapterInterface from "@Content/Modules/UserNotes/Adapters/AdapterInterface";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import ITADApiFacade from "@Content/Facades/ITADApiFacade";
 import SteamFacade from "@Content/Facades/SteamFacade";
 import NoteEditModal from "@Content/Modules/UserNotes/Modals/NoteEditModal.svelte";

@@ -2,7 +2,7 @@ import self_ from "./FCommunityAppPageWishlist.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CApp from "@Content/Features/Community/App/App/CApp";
 import DynamicStore from "@Content/Modules/Data/DynamicStore";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import { mount } from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 

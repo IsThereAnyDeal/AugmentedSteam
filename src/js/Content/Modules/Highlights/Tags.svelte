@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
     import type {Options} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
     import {L} from "@Core/Localization/Localization";
     import {

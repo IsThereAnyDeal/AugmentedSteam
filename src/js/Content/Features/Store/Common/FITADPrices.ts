@@ -1,6 +1,6 @@
 import BundleOverview from "../../../Modules/Prices/BundleOverview.svelte";
 import PriceOverview from "../../../Modules/Prices/PriceOverview.svelte";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import Feature from "@Content/Modules/Context/Feature";
 import Prices from "@Content/Modules/Prices/Prices";
 import type {TBundle, TPriceOverview} from "@Background/Modules/AugmentedSteam/_types";

@@ -1,7 +1,7 @@
 import self_ from "./FThemeSelection.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import CProfileEdit, {CurrentPage} from "@Content/Features/Community/ProfileEdit/CProfileEdit";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import {mount, unmount} from "svelte";
 import SelectorMap from "@Content/SelectorMap";
 

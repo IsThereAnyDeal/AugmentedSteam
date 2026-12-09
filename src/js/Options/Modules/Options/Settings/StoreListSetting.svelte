@@ -1,9 +1,8 @@
 <script lang="ts">
     import ITADApiFacade from "@Content/Facades/ITADApiFacade";
     import {onMount} from "svelte";
-    import Settings from "../../../Data/Settings";
+    import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
     import type {TGetStoreListResponse} from "@Background/Modules/IsThereAnyDeal/_types";
-    import type {SettingsSchema} from "../../../Data/_types";
     import {__error, __loading, __options_storesAll} from "@Strings/_strings";
     import Toggle from "../Components/Toggle.svelte";
     import {slide} from "svelte/transition";

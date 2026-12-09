@@ -9,6 +9,6 @@ document.addEventListener("DOMContentLoaded", function() {
     if (!root) { return; }
 
     mount(Options, {
-            target: root
-        });
+        target: root
+    });
 });

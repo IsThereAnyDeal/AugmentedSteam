@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CFriendsAndGroups from "@Content/Features/Community/FriendsAndGroups/CFriendsAndGroups";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import RequestData from "@Content/Modules/Data/RequestData";
 import "./FFriendsAppendNickname.css";
 

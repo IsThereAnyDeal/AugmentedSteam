@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CGuides from "@Content/Features/Community/App/Guides/CGuides";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import HTML from "@Core/Html/Html";
 
 export default class FRemoveGuidesLangFilter extends Feature<CGuides> {

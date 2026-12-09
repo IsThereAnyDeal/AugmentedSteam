@@ -2,10 +2,10 @@
     import {L} from "@Core/Localization/Localization";
     import {__options_autoDetect, __options_viewInCurrency} from "@Strings/_strings";
     import type {Writable} from "svelte/store";
-    import type {SettingsSchema} from "../../../Data/_types";
     import Select from "../Components/Select.svelte";
     import {onMount} from "svelte";
     import Currencies from "@Core/Currencies";
+    import type {SettingsSchema} from "@Core/Storage/Settings";
 
     interface Props {
         settings: Writable<SettingsSchema>;

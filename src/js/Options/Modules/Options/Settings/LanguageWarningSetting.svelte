@@ -1,7 +1,6 @@
 <script lang="ts">
     import Select from "../Components/Select.svelte";
     import type {Writable} from "svelte/store";
-    import type {SettingsSchema} from "../../../Data/_types";
     import {onMount} from "svelte";
     import {
         __options_lang_brazilian,
@@ -36,6 +35,7 @@
     } from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import Toggle from "../Components/Toggle.svelte";
+    import type {SettingsSchema} from "@Core/Storage/Settings";
 
     const setup: Array<[string, string, string]> = [
         ["english", __options_lang_english, "English"],

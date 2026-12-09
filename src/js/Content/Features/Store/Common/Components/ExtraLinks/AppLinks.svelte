@@ -2,7 +2,7 @@
     import HTML from "@Core/Html/Html";
     import {L} from "@Core/Localization/Localization";
     import {__viewOnWebsite, __wikiArticle, __youtubeGameplay, __youtubeReviews} from "@Strings/_strings";
-    import Settings from "@Options/Data/Settings";
+    import Settings from "@Core/Storage/Settings";
     import ExtraLink from "@Content/Features/Store/Common/Components/ExtraLinks/ExtraLink.svelte";
     import CommonExtraLinks from "@Content/Features/Common/CommonExtraLinks.svelte";
     import UrlUtils from "@Core/Utils/UrlUtils";

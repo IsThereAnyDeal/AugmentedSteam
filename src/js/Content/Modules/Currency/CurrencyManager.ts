@@ -1,7 +1,7 @@
 import HTMLParser from "@Core/Html/HtmlParser";
 import type {TCurrency} from "@Core/Currencies";
 import Currencies from "@Core/Currencies";
-import Settings from "@Options/Data/Settings";
+import Settings from "@Core/Storage/Settings";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import SteamStoreApiFacade from "@Content/Facades/SteamStoreApiFacade";
 
