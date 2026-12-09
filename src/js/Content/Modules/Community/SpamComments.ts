@@ -1,6 +1,7 @@
 import Settings from "@Options/Data/Settings";
 import {L} from "@Core/Localization/Localization";
 import {__spamCommentShow} from "@Strings/_strings";
+import "./SpamComments.css";
 
 export default class SpamComments {
 

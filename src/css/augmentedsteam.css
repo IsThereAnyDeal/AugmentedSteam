@@ -6,15 +6,6 @@
 }
 
 /**
- * https://github.com/jshackles/Enhanced_Steam/issues/1173
- * Better display for locked achievements on global achievement stats page
- */
-.achieveRow:not(.unlocked) > .compareImg > img:not(:hover) {
-  opacity: 0.15;
-  filter: grayscale(75%);
-  transition: opacity 0.25s ease-in-out;
-}
-/**
  * https://github.com/IsThereAnyDeal/AugmentedSteam/issues/485
  * Always show "View all comments" links on friends activity page
  */
@@ -38,66 +29,6 @@
  */
 .collectionChoiceSection {
   height: 400px;
-}
-/**
- * https://github.com/IsThereAnyDeal/AugmentedSteam/issues/1472
- * Fix achievement progress bar and text display
- */
-.achieveTxt.withProgress {
-  width: 100%;
-}
-.achieveTxt h3.ellipsis {
-  white-space: normal;
-}
-
-
-/***************************************
- * Badges and Game Cards page
- **************************************/
-.esi-badge .badge_empty_right {
-  margin-top: 7px;
-}
-.esi-badge .badge_info_unlocked {
-  color: #5c5c5c;
-}
-.esi-badge .gamecard_badge_progress .badge_info {
-  width: 296px;
-}
-
-/***************************************
- * Badges page
- * FBadgeCalculations
- **************************************/
-.profile_xp_block_right {
-  width: 280px !important;
-  text-align: right !important;
-  cursor: auto;
-}
-
-
-
-
-/** spam comments */
-.esi_commentthread_button {
-  display: block;
-  text-align: center;
-  background-color: #490000;
-  color: white;
-  padding: 0.8em 0;
-  border-radius: 2px;
-  opacity: 0.4;
-}
-.esi_commentthread_button:hover {
-  opacity: 1;
-}
-.esi_commentthread--showspam .esi_comment_hidden {
-  display: block;
-}
-.esi_commentthread--showspam .esi_commentthread_button {
-  display: none;
-}
-.esi_comment_hidden {
-  display: none;
 }
 
 

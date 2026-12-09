@@ -5,6 +5,7 @@ import HTML from "@Core/Html/Html";
 import RequestData from "@Content/Modules/Data/RequestData";
 import { mount } from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
+import "./FBadgeCalculations.css";
 
 export default class FBadgeCalculations extends Feature<CBadges> {
 

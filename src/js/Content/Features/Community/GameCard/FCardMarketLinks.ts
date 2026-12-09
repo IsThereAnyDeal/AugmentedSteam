@@ -6,6 +6,7 @@ import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import CardLowestPrice from "@Content/Features/Community/GameCard/Components/CardLowestPrice.svelte";
 import BadgeCompletion from "@Content/Features/Community/GameCard/Components/BadgeCompletion.svelte";
 import {mount} from "svelte";
+import "./FCardMarketLinks.css";
 
 export default class FCardMarketLinks extends Feature<CGameCard> {
 
