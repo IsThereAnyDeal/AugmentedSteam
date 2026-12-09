@@ -2,7 +2,7 @@ import type CWishlist from "@Content/Features/Store/Wishlist/CWishlist";
 import Feature from "@Content/Modules/Context/Feature";
 import Prices from "@Content/Modules/Prices/Prices";
 import PriceOverview from "@Content/Modules/Prices/PriceOverview.svelte";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import type {TPriceOverview} from "@Background/Modules/AugmentedSteam/_types";
 import {mount, unmount} from "svelte";
 

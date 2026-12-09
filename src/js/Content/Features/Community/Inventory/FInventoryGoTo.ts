@@ -2,7 +2,7 @@ import {__go} from "@Strings/_strings";
 import {L} from "@Core/Localization/Localization";
 import type CInventory from "@Content/Features/Community/Inventory/CInventory";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import HTML from "@Core/Html/Html";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import {MountTargetError} from "@Core/Errors/Errors";

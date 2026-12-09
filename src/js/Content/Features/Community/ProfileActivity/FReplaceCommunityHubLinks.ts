@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FReplaceCommunityHubLinks extends Feature<CProfileActivity> {
 

@@ -7,7 +7,7 @@ import {
     __options_contextSteamStore,
 } from "@Strings/_strings";
 import Localization, {L} from "@Core/Localization/Localization";
-import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
+import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
 import browser, {type Menus} from "webextension-polyfill";
 
 export type ContextMenuKeys = keyof SettingsSchema & (

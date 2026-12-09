@@ -15,7 +15,7 @@
     import ESyncStatus from "@Core/Sync/ESyncStatus";
     import {type Writable} from "svelte/store";
 
-    import type {SettingsSchema} from "@Core/Storage/Settings";
+    import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
 
     const dispatch = createEventDispatcher<{connection: void}>();
 

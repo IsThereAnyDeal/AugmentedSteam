@@ -1,6 +1,6 @@
 import self_ from "./FRegionalPricing.svelte";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import type {StoreItem_PurchaseOption} from "@Protobufs/Compiled/proto.bundle";
 import {mount} from "svelte";
 import type Context from "@Content/Modules/Context/Context";

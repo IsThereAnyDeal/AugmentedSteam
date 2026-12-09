@@ -1,5 +1,5 @@
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import type Context from "@Content/Modules/Context/Context";
 

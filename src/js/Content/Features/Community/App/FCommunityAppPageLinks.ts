@@ -2,7 +2,7 @@ import self_ from "./FCommunityAppPageLinks.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CApp from "@Content/Features/Community/App/App/CApp";
 import {mount} from "svelte";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 
 export default class FCommunityAppPageLinks extends Feature<CApp> {

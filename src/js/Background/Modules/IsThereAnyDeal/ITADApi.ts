@@ -15,7 +15,7 @@ import type {
 } from "./_types";
 import type MessageHandlerInterface from "@Background/MessageHandlerInterface";
 import Authorization from "./Authorization";
-import Settings, {SettingsStore} from "@Core/Storage/Settings";
+import Settings, {SettingsStore} from "@Core/Storage/Settings.svelte";
 import AccessToken from "@Background/Modules/IsThereAnyDeal/AccessToken";
 import {EAction} from "@Background/EAction";
 import Errors from "@Core/Errors/Errors";

@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CWishlist from "@Content/Features/Store/Wishlist/CWishlist";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import WishlistStatsModal from "@Content/Features/Store/Wishlist/Components/WishlistStatsModal.svelte";
 import Language from "@Core/Localization/Language";
 import WishlistButton from "@Content/Features/Store/Wishlist/Components/WishlistButton.svelte";

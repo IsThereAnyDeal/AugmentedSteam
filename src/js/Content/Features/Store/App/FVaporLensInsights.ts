@@ -2,7 +2,7 @@ import self_ from "./FVaporLensInsights.svelte";
 import type CApp from "@Content/Features/Store/App/CApp";
 import Feature from "@Content/Modules/Context/Feature";
 import VaporLensApiFacade from "@Content/Facades/VaporLensApiFacade";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import type {TVaporLensResponse,} from "@Background/Modules/VaporLens/_types";
 import {mount} from "svelte";
 import dynamicNode from "@Content/Modules/DOM/DynamicNode";

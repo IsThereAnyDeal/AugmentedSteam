@@ -4,7 +4,7 @@
     import SubOptions from "../Components/SubOptions.svelte";
     import Toggle from "../Components/Toggle.svelte";
     import type {Writable} from "svelte/store";
-    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
+    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
 
     interface Props {
         settings: Writable<SettingsSchema>;

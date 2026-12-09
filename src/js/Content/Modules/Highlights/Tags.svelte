@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Settings from "@Core/Storage/Settings";
+    import Settings from "@Core/Storage/Settings.svelte";
     import type {Options} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
     import {L} from "@Core/Localization/Localization";
     import {

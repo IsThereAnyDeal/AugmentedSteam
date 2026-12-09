@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Settings from "@Core/Storage/Settings";
+    import Settings from "@Core/Storage/Settings.svelte";
     import {onMount} from "svelte";
     import LoginWarning from "@Content/Modules/Widgets/AugmentedSteam/Components/LoginWarning.svelte";
     import Language from "@Core/Localization/Language";

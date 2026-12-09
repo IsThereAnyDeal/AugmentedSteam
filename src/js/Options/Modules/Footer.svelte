@@ -10,7 +10,7 @@
         __options_settingsMngmt_reset
     } from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
-    import {DefaultSettings, type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
+    import {DefaultSettings, type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
     import Downloader from "@Core/Downloader";
     import Info from "@Core/Info";
     import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";

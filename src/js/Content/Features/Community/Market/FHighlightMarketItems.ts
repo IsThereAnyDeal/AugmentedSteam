@@ -1,5 +1,5 @@
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import InventoryApiFacade from "@Content/Facades/InventoryApiFacade";
 import SelectorMap from "@Content/SelectorMap";
 import HighlightsTagsUtils2, {EHighlightStyle} from "@Content/Modules/Highlights/HighlightsTagsUtils2";

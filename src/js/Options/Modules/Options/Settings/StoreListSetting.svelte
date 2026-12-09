@@ -1,7 +1,7 @@
 <script lang="ts">
     import ITADApiFacade from "@Content/Facades/ITADApiFacade";
     import {onMount} from "svelte";
-    import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
+    import Settings, {type SettingsSchema} from "@Core/Storage/Settings.svelte";
     import type {TGetStoreListResponse} from "@Background/Modules/IsThereAnyDeal/_types";
     import {__error, __loading, __options_storesAll} from "@Strings/_strings";
     import Toggle from "../Components/Toggle.svelte";

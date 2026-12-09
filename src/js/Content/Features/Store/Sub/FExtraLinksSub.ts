@@ -3,7 +3,7 @@ import CommonExtraLinks from "@Content/Features/Common/CommonExtraLinks.svelte";
 import type CSub from "@Content/Features/Store/Sub/CSub";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FExtraLinksSub extends Feature<CSub> {
 

@@ -1,7 +1,7 @@
 import Feature from "@Content/Modules/Context/Feature";
 import {__packageInfo} from "@Strings/_strings";
 import type CApp from "@Content/Features/Store/App/CApp";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import HTML from "@Core/Html/Html";
 import {L} from "@Core/Localization/Localization";
 

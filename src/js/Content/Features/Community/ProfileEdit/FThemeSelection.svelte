@@ -8,7 +8,7 @@
     } from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import LargeSteamButton from "@Content/Steam/LargeSteamButton.svelte";
-    import Settings from "@Core/Storage/Settings";
+    import Settings from "@Core/Storage/Settings.svelte";
 
     let theme = $state(Settings.profile_theme);
 

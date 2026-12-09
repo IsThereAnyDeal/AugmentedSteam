@@ -2,7 +2,7 @@
     import {L} from "@Core/Localization/Localization";
     import {__addToWaitlist, __removeFromWaitlistTooltip,} from "@Strings/_strings";
     import WaitlistIcon from "@Content/Icons/WaitlistIcon.svelte";
-    import Settings from "@Core/Storage/Settings";
+    import Settings from "@Core/Storage/Settings.svelte";
     import {onMount} from "svelte";
     import ITADApiFacade from "@Content/Facades/ITADApiFacade";
 

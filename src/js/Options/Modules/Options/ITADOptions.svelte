@@ -13,7 +13,7 @@
         __userNote_syncOption,
     } from "@Strings/_strings";
     import {type Writable, writable} from "svelte/store";
-    import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
+    import Settings, {type SettingsSchema} from "@Core/Storage/Settings.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";

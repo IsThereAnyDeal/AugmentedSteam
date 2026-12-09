@@ -1,4 +1,4 @@
-import Settings, {type SettingsSchema} from "@Core/Storage/Settings";
+import Settings, {type SettingsSchema} from "@Core/Storage/Settings.svelte";
 import type AdapterInterface from "@Content/Modules/UserNotes/Adapters/AdapterInterface";
 import SyncedStorageAdapter from "@Content/Modules/UserNotes/Adapters/SyncedStorageAdapter";
 import IdbAdapter from "@Content/Modules/UserNotes/Adapters/IdbAdapter";

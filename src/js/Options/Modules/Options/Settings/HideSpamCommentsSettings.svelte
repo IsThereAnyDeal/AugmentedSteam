@@ -3,7 +3,7 @@
     import {__options_hidespamcomments, __options_spamcommentregex, __theworddefault} from "@Strings/_strings";
     import Toggle from "../Components/Toggle.svelte";
     import type {Writable} from "svelte/store";
-    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
+    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
     import SubOptions from "../Components/SubOptions.svelte";
 
     interface Props {

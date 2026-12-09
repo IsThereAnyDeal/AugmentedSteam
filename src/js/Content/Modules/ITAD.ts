@@ -2,7 +2,7 @@ import ITADApiFacade from "@Content/Facades/ITADApiFacade";
 import ITADSyncMenu from "@Content/Modules/Widgets/ITADSync/ITADSyncMenu.svelte";
 import type UserInterface from "@Core/User/UserInterface";
 import ITADDisconnectModal from "@Content/Modules/Widgets/ITADSync/ITADDisconnectModal.svelte";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import { mount, unmount } from "svelte";
 
 export default class ITAD {

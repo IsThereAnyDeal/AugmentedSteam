@@ -2,7 +2,7 @@ import RequestData from "@Content/Modules/Data/RequestData";
 import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
 import SteamFacade from "@Content/Facades/SteamFacade";
 import type {MarketInfo} from "@Content/Features/Community/Inventory/CInventory";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 
 interface IPriceResponse {
     low: number,

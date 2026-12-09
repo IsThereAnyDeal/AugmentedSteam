@@ -2,7 +2,7 @@ import Feature from "@Content/Modules/Context/Feature";
 import type CBundle from "@Content/Features/Store/Bundle/CBundle";
 import CommonExtraLinks from "@Content/Features/Common/CommonExtraLinks.svelte";
 import {mount} from "svelte";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 
 export default class FExtraLinksBundle extends Feature<CBundle> {

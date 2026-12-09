@@ -2,7 +2,7 @@ import self_ from "./FEarlyAccessSearch.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CSearch from "@Content/Features/Store/Search/CSearch";
 import {mount} from "svelte";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FEarlyAccessSearch extends Feature<CSearch> {
 

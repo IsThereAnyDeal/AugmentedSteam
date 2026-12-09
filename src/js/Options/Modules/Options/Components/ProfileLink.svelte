@@ -1,7 +1,7 @@
 <script lang="ts">
     import ProfileLinkIcon from "@Icons/ProfileLinkIcon.svelte";
 
-    import type {SettingsSchema} from "@Core/Storage/Settings";
+    import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
 
     interface Props {
         id: string;

@@ -3,7 +3,7 @@ import type CInventory from "@Content/Features/Community/Inventory/CInventory";
 import self_ from "@Content/Features/Community/Inventory/FInventoryFeatures.svelte";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FInventoryFeatures extends Feature<CInventory> {
 

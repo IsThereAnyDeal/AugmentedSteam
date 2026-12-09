@@ -12,7 +12,7 @@
     import {L} from "@Core/Localization/Localization";
     import Toggle from "../Components/Toggle.svelte";
     import ContextMenu, {type ContextMenuKeys} from "@Background/Modules/ContextMenu/ContextMenu";
-    import type {SettingsSchema} from "@Core/Storage/Settings";
+    import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
 
     interface Props {
         settings: Writable<SettingsSchema>;

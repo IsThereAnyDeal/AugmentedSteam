@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Settings from "@Core/Storage/Settings";
+    import Settings from "@Core/Storage/Settings.svelte";
     import external from "@Content/externalLink";
     import ProfileLinkIcon from "@Icons/ProfileLinkIcon.svelte";
 

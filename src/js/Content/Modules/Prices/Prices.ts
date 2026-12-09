@@ -1,7 +1,7 @@
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import type {TBundle, TPriceOverview} from "@Background/Modules/AugmentedSteam/_types";
 import ITADApiFacade from "@Content/Facades/ITADApiFacade";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import type UserInterface from "@Core/User/UserInterface";
 
 type TIdType = "app"|"sub"|"bundle";

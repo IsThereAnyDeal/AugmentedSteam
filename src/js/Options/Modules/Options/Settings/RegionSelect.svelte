@@ -10,7 +10,7 @@
     } from "@Strings/_strings";
     import Toggle from "../Components/Toggle.svelte";
     import {onMount} from "svelte";
-    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
+    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
     import LocalizedCountryList from "../Components/LocalizedCountryList";
     import Select from "../Components/Select.svelte";
     import type {Writable} from "svelte/store";

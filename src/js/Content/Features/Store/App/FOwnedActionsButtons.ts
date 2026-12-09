@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CApp from "@Content/Features/Store/App/CApp";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import {__viewinclient} from "@Strings/_strings";
 import {L} from "@Core/Localization/Localization";
 import {mount} from "svelte";

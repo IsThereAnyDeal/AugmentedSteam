@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Settings from "@Core/Storage/Settings";
+    import Settings from "@Core/Storage/Settings.svelte";
     import ProfileLink from "@Content/Modules/Community/ProfileLink.svelte";
     import HTML from "@Core/Html/Html";
     import UrlUtils from "@Core/Utils/UrlUtils";

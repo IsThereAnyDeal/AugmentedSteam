@@ -1,6 +1,6 @@
 import type Context from "@Content/Modules/Context/Context";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import {__viewinclient} from "@Strings/_strings";
 import {L} from "@Core/Localization/Localization";
 import "./FInstallSteamButton.css";

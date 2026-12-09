@@ -4,7 +4,7 @@
     import type {TCollectionCopy} from "@Background/Modules/IsThereAnyDeal/_types";
     import RedeemedIcon from "@Content/Icons/RedeemedIcon.svelte";
     import RedeemableIcon from "@Content/Icons/RedeemableIcon.svelte";
-    import Settings from "@Core/Storage/Settings";
+    import Settings from "@Core/Storage/Settings.svelte";
 
     interface Props {
         appName: string;

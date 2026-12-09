@@ -385,86 +385,57 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
 };
 
 
-type TListener = () => void;
-
-class Event {
-    private listeners: Set<TListener> = new Set();
-
-    addListener(listener: TListener): void {
-        this.listeners.add(listener);
-    }
-
-    removeListener(listener: TListener): void {
-        this.listeners.delete(listener);
-    }
-
-    invoke(): void {
-        for (const listener of this.listeners) {
-            listener();
-        }
-    }
-}
+let settings = $state() as SettingsSchema;
 
 export class SettingsStore {
 
-    private static promise: Promise<void>;
-
-    private static data: SettingsSchema;
-    private static storage: StorageInterface<SettingsSchema> = new SyncedStorage<SettingsSchema>();
-
-    public static readonly onSaveStart: Event = new Event();
-    public static readonly onSaveEnd: Event = new Event();
+    static #promise: Promise<void>;
+    static #storage: StorageInterface<SettingsSchema> = new SyncedStorage<SettingsSchema>();
 
     public static async load(): Promise<void> {
-        this.data = await this.storage.getObject(DefaultSettings);
+        settings = await this.#storage.getObject(DefaultSettings);
     }
 
     static init(): Promise<void> {
-        if (!this.promise) {
-            this.promise = this.load();
-        }
-        return this.promise;
+        this.#promise ??= this.load();
+        return this.#promise;
     }
 
+    // @deprecated
     static getDefault<K extends keyof SettingsSchema>(key: K): SettingsSchema[K] {
         return DefaultSettings[key];
     }
 
     static get<K extends keyof SettingsSchema>(key: K): SettingsSchema[K] {
-        if (!this.data) {
+        if (!settings) {
             throw new Error("Settings have not been loaded");
         }
-
-        return this.data[key];
+        return settings[key];
     }
 
     static async set<K extends SchemaKeys<SettingsSchema>>(key: K, value: SchemaValue<SettingsSchema, K>): Promise<void> {
-        this.onSaveStart.invoke();
-
-        this.data[key] = value;
-        await this.storage.set(key, value);
-
-        this.onSaveEnd.invoke();
+        settings[key] = value;
+        await this.#storage.set(key, value);
     }
 
     static remove<K extends SchemaKeys<SettingsSchema>>(key: K): void {
-        this.storage.remove(key);
-        this.data[key] = structuredClone(DefaultSettings[key]);
+        this.#storage.remove(key);
+        settings[key] = structuredClone(DefaultSettings[key]);
     }
 
     static clear(): void {
-        this.storage.remove(...(Object.keys(this.data) as SchemaKeys<SettingsSchema>[]));
-        this.data = structuredClone(DefaultSettings);
+        this.#storage.remove(...(Object.keys(settings) as SchemaKeys<SettingsSchema>[]));
+        settings = structuredClone(DefaultSettings);
     }
 
     static async import(data: Partial<SettingsSchema>): Promise<void> {
         // TODO check data for valid keys and values
-        await this.storage.setObject(data);
+        await this.#storage.setObject(data);
         await this.load();
     }
 
     static asObject(): SettingsSchema {
-        return structuredClone(this.data);
+        return structuredClone($state.snapshot(settings));
     }
 }
 

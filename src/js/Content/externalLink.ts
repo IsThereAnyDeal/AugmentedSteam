@@ -1,4 +1,4 @@
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import type {Attachment} from "svelte/attachments";
 
 const external: Attachment<HTMLAnchorElement> = (node: HTMLAnchorElement): void => {

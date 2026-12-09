@@ -5,7 +5,7 @@
     import Select from "../Components/Select.svelte";
     import {onMount} from "svelte";
     import Currencies from "@Core/Currencies";
-    import type {SettingsSchema} from "@Core/Storage/Settings";
+    import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
 
     interface Props {
         settings: Writable<SettingsSchema>;

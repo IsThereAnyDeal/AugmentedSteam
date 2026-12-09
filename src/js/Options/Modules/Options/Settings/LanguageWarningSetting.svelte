@@ -35,7 +35,7 @@
     } from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import Toggle from "../Components/Toggle.svelte";
-    import type {SettingsSchema} from "@Core/Storage/Settings";
+    import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
 
     const setup: Array<[string, string, string]> = [
         ["english", __options_lang_english, "English"],

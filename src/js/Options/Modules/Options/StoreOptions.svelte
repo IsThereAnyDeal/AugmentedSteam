@@ -37,7 +37,7 @@
         __wishlist,
     } from "@Strings/_strings";
     import {type Writable, writable} from "svelte/store";
-    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings";
+    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
     import ColorToggle from "./Components/ColorToggle.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";

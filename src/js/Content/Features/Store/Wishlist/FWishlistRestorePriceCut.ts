@@ -1,5 +1,5 @@
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import type CWishlist from "@Content/Features/Store/Wishlist/CWishlist";
 import Price from "@Content/Modules/Currency/Price";
 import SelectorMap from "@Content/SelectorMap";

@@ -1,6 +1,6 @@
 import Version from "@Core/Version";
 import Info from "@Core/Info";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import Changelog from "@Core/Update/Changelog.svelte";
 import { mount, unmount } from "svelte";
 

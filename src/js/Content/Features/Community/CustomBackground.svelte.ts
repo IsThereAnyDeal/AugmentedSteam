@@ -1,4 +1,4 @@
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 
 

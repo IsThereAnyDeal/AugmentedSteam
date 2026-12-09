@@ -1,4 +1,4 @@
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import {L} from "@Core/Localization/Localization";
 import {__spamCommentShow} from "@Strings/_strings";
 import "./SpamComments.css";

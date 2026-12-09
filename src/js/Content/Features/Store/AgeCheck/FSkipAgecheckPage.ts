@@ -1,7 +1,7 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CApp from "@Content/Features/Community/App/App/CApp";
 import type CAgeCheck from "@Content/Features/Store/AgeCheck/CAgecheck";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FSkipAgecheckPage extends Feature<CApp|CAgeCheck> {
 

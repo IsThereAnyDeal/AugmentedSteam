@@ -1,7 +1,7 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CMarket from "@Content/Features/Community/Market/CMarket";
 import MarketStats from "@Content/Features/Community/Market/Components/MarketStats.svelte";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import {mount, unmount} from "svelte";
 import SelectorMap from "@Content/SelectorMap";
 import {MountTargetError} from "@Core/Errors/Errors";

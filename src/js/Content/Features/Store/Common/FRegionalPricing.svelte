@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Settings from "@Core/Storage/Settings";
+    import Settings from "@Core/Storage/Settings.svelte";
     import Price from "@Content/Modules/Currency/Price";
     import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
     import {L} from "@Core/Localization/Localization";

@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CWishlist from "@Content/Features/Store/Wishlist/CWishlist";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";
 import UserNote from "@Content/Features/Store/Wishlist/Components/WishlistUserNote.svelte";
 import {mount, tick, unmount} from "svelte";

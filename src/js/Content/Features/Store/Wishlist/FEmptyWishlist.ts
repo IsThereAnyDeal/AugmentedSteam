@@ -8,7 +8,7 @@ import {
 } from "@Strings/_strings";
 import type CWishlist from "@Content/Features/Store/Wishlist/CWishlist";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import DynamicStore from "@Content/Modules/Data/DynamicStore";
 import BlockingWaitDialog from "@Core/Modals/BlockingWaitDialog";
 import WishlistButton from "@Content/Features/Store/Wishlist/Components/WishlistButton.svelte";

@@ -1,7 +1,7 @@
 import self_ from "./FWishlistProfileLink.svelte";
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 import ServiceFactory, {EOrigin} from "@Protobufs/ServiceFactory";

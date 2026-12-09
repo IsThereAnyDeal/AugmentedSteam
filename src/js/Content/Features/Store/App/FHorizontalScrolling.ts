@@ -1,5 +1,5 @@
 import Feature from "@Content/Modules/Context/Feature";
-import Settings from "@Core/Storage/Settings";
+import Settings from "@Core/Storage/Settings.svelte";
 import type CApp from "@Content/Features/Store/App/CApp";
 import SelectorMap from "@Content/SelectorMap";
 import dynamicNode from "@Content/Modules/DOM/DynamicNode";
