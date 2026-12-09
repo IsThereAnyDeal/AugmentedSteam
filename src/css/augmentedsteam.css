@@ -51,34 +51,6 @@
 }
 
 
-img.astats_icon {
-  width: 16px;
-  margin-left: 4px;
-}
-
-
-.wishlist_row {
-  overflow: visible !important;
-}
-.wishlist_row .itad-pricing {
-  color: white;
-  width: 100%;
-  position: absolute;
-  visibility: hidden;
-  left: 0;
-  z-index: 1000;
-  background-color: #303e4c;
-  opacity: 0;
-  box-sizing: border-box;
-  transition: visibility, opacity 0.2s ease-in-out;
-}
-.wishlist_row:hover .itad-pricing {
-  visibility: visible;
-  opacity: 1;
-}
-
-
-
 /***************************************
  * Badges and Game Cards page
  **************************************/
