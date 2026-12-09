@@ -82,7 +82,7 @@ function QuestService(_user: UserInterface, origin: EOrigin = EOrigin.Store): Qu
     return new Quest(async (method, requestData, callback) => {
         const url = getServiceUrl("Quest", method.name, origin);
 
-        const queryMethod = /^set/i.test(method.name) ? "POST" : "GET";
+        const queryMethod = /^set|^ActivateProfileModifierItem$/i.test(method.name) ? "POST" : "GET";
         const {body, headers} = getRequestParams(queryMethod, url, requestData);
 
         const response = await fetch(url, {
