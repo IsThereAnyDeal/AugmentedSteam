@@ -1,6 +1,5 @@
 <script lang="ts">
-    import SteamFacade from "@Content/Facades/SteamFacade";
-    import WebBrowserChatIcon from "@Content/Icons/WebBrowserChatIcon.svelte";
+    import SteamChatIcon from "@Content/Icons/SteamChatIcon.svelte";
 
     interface Props {
         sendButton: HTMLElement;
@@ -11,13 +10,13 @@
     let { steamid, accountid }: Props = $props();
 
     function onclick() {
-        SteamFacade.openFriendChatInWebChat(steamid, accountid);
+        window.location.assign(`steam://friends/message/${steamid}`);
     }
 </script>
 
 
 <button type="button" {onclick}>
-    <WebBrowserChatIcon />
+    <SteamChatIcon />
 </button>
 
 
@@ -27,18 +26,18 @@
         outline: 0;
         color: inherit;
         transition: background 200ms, color 200ms;
-        font-size: 16px;
+        font-size: 18px;
         display: flex;
         align-items: center;
         justify-content: center;
         border-radius: 2px;
         width: 30px;
-        background: rgba(0, 0, 0, 0.5);
+        background: var(--btn-background, rgba(0, 0, 0, 0.5));
         cursor: pointer;
 
         &:hover {
             color: white;
-            background: #417a9b;
+            background: var(--btn-background-hover, #417a9b);
         }
     }
 </style>

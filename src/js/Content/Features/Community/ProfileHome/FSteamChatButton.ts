@@ -1,10 +1,10 @@
-import self_ from "./FBrowserChatButton.svelte";
+import self_ from "./FSteamChatButton.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
 import { mount } from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 
-export default class FBrowserChatButton extends Feature<CProfileHome> {
+export default class FSteamChatButton extends Feature<CProfileHome> {
 
     override async isEnabled(): Promise<boolean> {
         // FIXME setting
@@ -14,6 +14,7 @@ export default class FBrowserChatButton extends Feature<CProfileHome> {
     override async apply(): Promise<void> {
         if (!this.context.user.isSignedIn) {
             this.message("Not logged in");
+            return;
         }
 
         if (this.context.isOwnProfile) {

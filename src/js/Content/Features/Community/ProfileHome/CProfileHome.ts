@@ -11,7 +11,7 @@ import FProfileDropdownOptions from "@Content/Features/Community/ProfileHome/FPr
 import FInGameStoreLink from "@Content/Features/Community/ProfileHome/FInGameStoreLink";
 import FTwitchShowcase from "@Content/Features/Community/ProfileHome/FTwitchShowcase";
 import FViewSteamId from "@Content/Features/Community/ProfileHome/FViewSteamId";
-import FBrowserChatButton from "@Content/Features/Community/ProfileHome/FBrowserChatButton";
+import FSteamChatButton from "@Content/Features/Community/ProfileHome/FSteamChatButton";
 import FCustomTheme from "@Content/Features/Community/ProfileHome/FCustomTheme";
 import {CCommunityBase} from "@Content/Features/Community/Common/CCommunityBase";
 
@@ -98,7 +98,7 @@ export async function run(): Promise<void> {
             FInGameStoreLink,
             FCustomTheme,
             FTwitchShowcase,
-            FBrowserChatButton,
+            FSteamChatButton,
             FViewSteamId,
         ] : [])
     ]);
