@@ -29,6 +29,7 @@ export default class FCustomWallet extends Feature<Context> {
         const minValue = Price.parseFromString(minAmount, currency.abbr)?.value;
         if (!minValue) {
             this.message("Could not find min price");
+            return;
         }
 
         const inputAmountNode = document.querySelector<HTMLInputElement>("#input_amount");
