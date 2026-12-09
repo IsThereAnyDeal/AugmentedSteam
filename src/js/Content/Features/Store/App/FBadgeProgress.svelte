@@ -98,6 +98,6 @@
 
     .cards_numbers {
         padding: 8px 0 8px 44px;
-        color: #67c1f5;
+        color: var(--as-accent);
     }
 </style>

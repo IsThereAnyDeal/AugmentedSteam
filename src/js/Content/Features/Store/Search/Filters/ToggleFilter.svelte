@@ -45,7 +45,7 @@
         }
 
         &.checked {
-            background: linear-gradient(135deg, #67c1f5 0%,#417a9b 100%);
+            background: linear-gradient(135deg, var(--as-accent) 0%, #417a9b 100%);
             color: #ffffff;
         }
     }

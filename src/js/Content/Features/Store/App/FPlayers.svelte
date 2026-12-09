@@ -45,7 +45,7 @@
         display: flex;
         flex-direction: column-reverse;
         align-items: center;
-        color: #67c1f5;
+        color: var(--as-accent);
         font-size: 22px;
     }
 

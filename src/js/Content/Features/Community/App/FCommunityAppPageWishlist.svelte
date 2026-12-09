@@ -64,14 +64,14 @@
         display: inline-block;
         font-size: 15px;
         line-height: 30px;
-        color: #67c1f5;
-        background: #67c1f533;
+        color: var(--as-accent);
+        background: hsla(from var(--as-accent) h s l / 0.2);
         margin-left: 5px;
         cursor: pointer;
 
         &:hover {
             color: #fff;
-            background: linear-gradient(-60deg, #417a9b 5%, #67c1f5 95%);
+            background: linear-gradient(-60deg, #417a9b 5%, var(--as-accent) 95%);
         }
     }
     img {
@@ -98,6 +98,6 @@
     .fail {
         position: absolute;
         right: 0;
-        color: #d72e2e;
+        color: var(--as-error);
     }
 </style>

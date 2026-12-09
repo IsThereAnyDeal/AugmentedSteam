@@ -24,16 +24,16 @@
         align-items: center;
         gap: 5px;
         text-decoration: none !important;
-        color: #67c1f5 !important;
-        background: rgba( 103, 193, 245, 0.2 );
+        color: var(--as-accent) !important;
+        background: hsla(from var(--as-accent) h s l / 0.2);
         cursor: pointer;
 
         &:hover {
             text-decoration: none !important;
             color: #fff !important;
             background: #417a9b;
-            background: -webkit-linear-gradient( 150deg, #417a9b 5%,#67c1f5 95%);
-            background: linear-gradient( -60deg, #417a9b 5%,#67c1f5 95%);
+            background: -webkit-linear-gradient( 150deg, #417a9b 5%,var(--as-accent) 95%);
+            background: linear-gradient( -60deg, #417a9b 5%, var(--as-accent) 95%);
         }
     }
 </style>

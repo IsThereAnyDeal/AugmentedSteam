@@ -178,13 +178,13 @@
         margin-right: 5px;
 
         &.loading {
-            background: #67c1f5;
+            background: var(--as-accent);
         }
         &.success {
-            background: #02ba55;
+            background: var(--as-success);
         }
         &.error {
-            background: #d72e2e;
+            background: var(--as-error);
         }
     }
 </style>

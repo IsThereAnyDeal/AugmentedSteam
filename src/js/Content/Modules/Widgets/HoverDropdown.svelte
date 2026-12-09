@@ -33,16 +33,16 @@
 
     .as-active {
         cursor: pointer;
-        background: #67c1f566;
+        background: hsla(from var(--as-accent) h s l / 0.4);
         font-size: 12px;
-        color: #67c1f5;
+        color: var(--as-accent);
         line-height: 29px;
         padding: 0 7px;
         display: block;
 
         &:hover {
             color: #ffffff;
-            background: linear-gradient(-60deg, #67c1f5, #417a9b);
+            background: linear-gradient(-60deg, var(--as-accent), #417a9b);
         }
 
         & i {

@@ -132,7 +132,7 @@
 }
 
 .as-side-details.es_expanded a {
-    color: #67c1f5;
+    color: var(--as-accent);
 }
 
 .as-side-details.es_expanded a:hover {

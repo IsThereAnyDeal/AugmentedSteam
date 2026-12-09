@@ -64,14 +64,14 @@
     .label {
         cursor: pointer;
         margin-right: 16px;
-        color: #67c1f5;
+        color: var(--as-accent);
 
         &:hover {
             color: #fff;
         }
 
         & :global(i) {
-            fill: #67c1f5;
+            fill: var(--as-accent);
             width: 1.6em;
         }
     }

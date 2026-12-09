@@ -145,7 +145,7 @@
     }
     .as-reverse {
         cursor: pointer;
-        color: #67c1f5;
+        color: var(--as-accent);
         font-size: 1.2em;
         line-height: 1em;
         vertical-align: middle;
@@ -157,7 +157,7 @@
     .as-trigger {
         display: block;
         width: 100%;
-        color: #67c1f5;
+        color: var(--as-accent);
         padding: 0 30px 0 8px;
         font-size: 12px;
         line-height: 21px;
@@ -176,7 +176,7 @@
             z-index: 91;
             position: relative;
             color: #ffffff;
-            background: #67c1f5;
+            background: var(--as-accent);
         }
 
         &::after {
@@ -222,7 +222,7 @@
 
         &:hover {
             color: #ffffff;
-            background: #67c1f5 linear-gradient(-60deg, #417a9b 5%, #67c1f5 95%);
+            background: var(--as-accent) linear-gradient(-60deg, #417a9b 5%, var(--as-accent) 95%);
         }
     }
 </style>

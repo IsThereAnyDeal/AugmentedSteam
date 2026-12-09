@@ -18,11 +18,11 @@
         display: inline-block;
         vertical-align: middle;
         align-self: center;
-        border: 3px solid #02ba55;
+        border: 3px solid var(--as-success);
         border-radius: 50%;
     }
     span.is-error {
-        border-color: #d72e2e;
+        border-color: var(--as-error);
     }
     span.is-loading {
         border-color: #3090ce;

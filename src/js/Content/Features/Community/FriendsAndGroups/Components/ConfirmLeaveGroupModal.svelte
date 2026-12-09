@@ -40,7 +40,7 @@
     .admin {
         margin-bottom: 30px;
         font-size: 21px;
-        color: #d72e2e;
+        color: var(--as-error);
     }
 
     a:hover {

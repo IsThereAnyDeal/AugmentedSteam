@@ -45,13 +45,13 @@
         background: linear-gradient(110deg, transparent, hsla(from var(--color) h s l / 0.15));
 
         &.as-higher {
-            --color: #02ba55;
+            --color: var(--as-success);
         }
         &.as-same {
-            --color: #f8b100;
+            --color: var(--as-mid);
         }
         &.as-lower {
-            --color: #d72e2e;
+            --color: var(--as-error);
         }
     }
 </style>

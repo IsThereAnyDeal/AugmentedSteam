@@ -61,7 +61,7 @@
 <style>
     button {
         background: transparent;
-        color: #67c1f5;
+        color: var(--as-accent);
         font-size: 13px;
         cursor: pointer;
         padding: 0;

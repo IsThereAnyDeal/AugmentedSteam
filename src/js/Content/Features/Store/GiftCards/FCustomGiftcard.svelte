@@ -63,7 +63,7 @@
     input {
         border: 0;
         background: transparent;
-        border-bottom: 1px solid #67c1f5;
+        border-bottom: 1px solid var(--as-accent);
         border-radius: 2px;
         color: #ffffff;
         height: 18px;

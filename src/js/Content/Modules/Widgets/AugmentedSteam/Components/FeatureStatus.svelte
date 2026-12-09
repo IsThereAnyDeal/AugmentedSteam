@@ -58,8 +58,8 @@
         border-radius: 2px;
         background: linear-gradient(
                 135deg,
-                hsla(from #d72e2e h s l / 0.1) 10%,
-                hsla(from #d72e2e h s l / 0.5) 100%
+                hsla(from var(--as-error) h s l / 0.1) 10%,
+                hsla(from var(--as-error) h s l / 0.5) 100%
         )
     }
 </style>

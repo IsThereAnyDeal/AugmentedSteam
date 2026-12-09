@@ -52,7 +52,7 @@
         display: inline-block;
         line-height: 19px;
         padding: 0 7px;
-        color: #67c1f5;
+        color: var(--as-accent);
         background-color: rgba(103, 193, 245, 0.2);
         box-shadow: none;
         border-radius: 2px;
@@ -62,7 +62,7 @@
         &:hover {
             text-decoration: none;
             color: #ffffff;
-            background: linear-gradient(135deg, #67c1f5 0%, #417a9b 100%);
+            background: linear-gradient(135deg, var(--as-accent) 0%, #417a9b 100%);
         }
     }
 </style>

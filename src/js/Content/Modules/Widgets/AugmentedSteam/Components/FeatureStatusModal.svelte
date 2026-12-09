@@ -57,7 +57,7 @@
     }
 
     li {
-        --color: #67c1f5;
+        --color: var(--as-accent);
         padding: 5px;
         display: grid;
         grid-template-columns: auto 1fr;
@@ -70,10 +70,10 @@
         );
 
         &.enabled {
-            --color: #02ba55;
+            --color: var(--as-success);
         }
         &.failed {
-            --color: #d72e2e;
+            --color: var(--as-error);
         }
 
         & + li {
