@@ -1,10 +1,12 @@
 <script lang="ts">
+    import type {Snippet} from "svelte";
+
     interface Props {
-        title?: string|undefined;
-        children?: import('svelte').Snippet;
+        title?: string;
+        children?: Snippet;
     }
 
-    let { title = undefined, children }: Props = $props();
+    let { title, children }: Props = $props();
 </script>
 
 
@@ -17,10 +19,10 @@
 <style>
     .group {
         padding: 10px 0;
-    }
 
-    .group + :global(.group) {
-        border-top: 1px solid #262833;
+        & + :global(.group) {
+            border-top: 1px solid #262833;
+        }
     }
 
     .title {

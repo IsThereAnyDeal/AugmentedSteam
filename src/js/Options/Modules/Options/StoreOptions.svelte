@@ -21,7 +21,7 @@
         __options_removebroadcasts,
         __options_showAlternativeLinuxIcon,
         __options_showEarlyAccess,
-        __options_showEmptyWishlist, __options_showWishlistRanking,
+        __options_showEmptyWishlist,
         __options_showWishlistStats,
         __options_skipGotSteam,
         __options_tag,
@@ -36,7 +36,6 @@
         __tagShort,
         __wishlist,
     } from "@Strings/_strings";
-    import {type Writable, writable} from "svelte/store";
     import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
     import ColorToggle from "./Components/ColorToggle.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
@@ -45,13 +44,8 @@
     import Select from "./Components/Select.svelte";
     import UserNotesAdapter from "@Content/Modules/UserNotes/UserNotesAdapter";
 
-    let settings: Writable<SettingsSchema> = writable(Settings);
-
-    function handleUserNotesAdapterChange(e_: Event) {
-        const e = e_ as (InputEvent & {target: HTMLSelectElement});
-        const newType = e.target.value;
-        // @ts-expect-error
-        UserNotesAdapter.changeAdapter(newType);
+    function handleUserNotesAdapterChange(newType: string) {
+        UserNotesAdapter.changeAdapter(newType as SettingsSchema['user_notes_adapter']);
     }
 </script>
 
@@ -59,148 +53,148 @@
 <div>
     <Section title={L(__highlight)}>
         <OptionGroup>
-            <ColorToggle bind:enabled={$settings.highlight_owned}
-                         bind:color={$settings.highlight_owned_color}
+            <ColorToggle bind:enabled={Settings.highlight_owned}
+                         bind:color={Settings.highlight_owned_color}
                          defaultColor={SettingsStore.getDefault("highlight_owned_color")}>
                 {L(__options_owned)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.highlight_wishlist}
-                         bind:color={$settings.highlight_wishlist_color}
+            <ColorToggle bind:enabled={Settings.highlight_wishlist}
+                         bind:color={Settings.highlight_wishlist_color}
                          defaultColor={SettingsStore.getDefault("highlight_wishlist_color")}>
                 {L(__options_wishlist)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.highlight_followed}
-                         bind:color={$settings.highlight_followed_color}
+            <ColorToggle bind:enabled={Settings.highlight_followed}
+                         bind:color={Settings.highlight_followed_color}
                          defaultColor={SettingsStore.getDefault("highlight_followed_color")}>
                 {L(__options_followed)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.highlight_notinterested}
-                         bind:color={$settings.highlight_notinterested_color}
+            <ColorToggle bind:enabled={Settings.highlight_notinterested}
+                         bind:color={Settings.highlight_notinterested_color}
                          defaultColor={SettingsStore.getDefault("highlight_notinterested_color")}>
                 {L(__notinterested)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.highlight_ignored_owned}
-                         bind:color={$settings.highlight_ignored_owned_color}
+            <ColorToggle bind:enabled={Settings.highlight_ignored_owned}
+                         bind:color={Settings.highlight_ignored_owned_color}
                          defaultColor={SettingsStore.getDefault("highlight_ignored_owned_color")}>
                 {L(__ignoredOwned)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.highlight_collection}
-                         bind:color={$settings.highlight_collection_color}
+            <ColorToggle bind:enabled={Settings.highlight_collection}
+                         bind:color={Settings.highlight_collection_color}
                          defaultColor={SettingsStore.getDefault("highlight_collection_color")}>
                 {L(__options_collection)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.highlight_waitlist}
-                         bind:color={$settings.highlight_waitlist_color}
+            <ColorToggle bind:enabled={Settings.highlight_waitlist}
+                         bind:color={Settings.highlight_waitlist_color}
                          defaultColor={SettingsStore.getDefault("highlight_waitlist_color")}>
                 {L(__options_waitlist)}
             </ColorToggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.highlight_excludef2p}>{L(__options_excludef2p)}</Toggle>
+            <Toggle bind:value={Settings.highlight_excludef2p}>{L(__options_excludef2p)}</Toggle>
         </OptionGroup>
     </Section>
 
     <Section title={L(__options_tag)}>
         <OptionGroup>
-            <ColorToggle bind:enabled={$settings.tag_owned}
-                         bind:color={$settings.tag_owned_color}
+            <ColorToggle bind:enabled={Settings.tag_owned}
+                         bind:color={Settings.tag_owned_color}
                          defaultColor={SettingsStore.getDefault("tag_owned_color")}>
                 {L(__options_owned)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.tag_wishlist}
-                         bind:color={$settings.tag_wishlist_color}
+            <ColorToggle bind:enabled={Settings.tag_wishlist}
+                         bind:color={Settings.tag_wishlist_color}
                          defaultColor={SettingsStore.getDefault("tag_wishlist_color")}>
                 {L(__options_wishlist)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.tag_followed}
-                         bind:color={$settings.tag_followed_color}
+            <ColorToggle bind:enabled={Settings.tag_followed}
+                         bind:color={Settings.tag_followed_color}
                          defaultColor={SettingsStore.getDefault("tag_followed_color")}>
                 {L(__options_followed)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.tag_notinterested}
-                         bind:color={$settings.tag_notinterested_color}
+            <ColorToggle bind:enabled={Settings.tag_notinterested}
+                         bind:color={Settings.tag_notinterested_color}
                          defaultColor={SettingsStore.getDefault("tag_notinterested_color")}>
                 {L(__notinterested)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.tag_ignored_owned}
-                         bind:color={$settings.tag_ignored_owned_color}
+            <ColorToggle bind:enabled={Settings.tag_ignored_owned}
+                         bind:color={Settings.tag_ignored_owned_color}
                          defaultColor={SettingsStore.getDefault("tag_ignored_owned_color")}>
                 {L(__ignoredOwned)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.tag_collection}
-                         bind:color={$settings.tag_collection_color}
+            <ColorToggle bind:enabled={Settings.tag_collection}
+                         bind:color={Settings.tag_collection_color}
                          defaultColor={SettingsStore.getDefault("tag_collection_color")}>
                 {L(__options_collection)}
             </ColorToggle>
 
-            <ColorToggle bind:enabled={$settings.tag_waitlist}
-                         bind:color={$settings.tag_waitlist_color}
+            <ColorToggle bind:enabled={Settings.tag_waitlist}
+                         bind:color={Settings.tag_waitlist_color}
                          defaultColor={SettingsStore.getDefault("tag_waitlist_color")}>
                 {L(__options_waitlist)}
             </ColorToggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.tag_short}>{L(__tagShort)}</Toggle>
+            <Toggle bind:value={Settings.tag_short}>{L(__tagShort)}</Toggle>
         </OptionGroup>
     </Section>
 
     <Section title={L(__options_userNotes_userNotes)}>
         <OptionGroup>
-            <Toggle bind:value={$settings.user_notes_app}>{L(__options_userNotes_app)}</Toggle>
-            <Toggle bind:value={$settings.user_notes_wishlist}>{L(__options_userNotes_wishlist)}</Toggle>
+            <Toggle bind:value={Settings.user_notes_app}>{L(__options_userNotes_app)}</Toggle>
+            <Toggle bind:value={Settings.user_notes_wishlist}>{L(__options_userNotes_wishlist)}</Toggle>
         </OptionGroup>
         <OptionGroup>
-            <Select value={$settings.user_notes_adapter} label={L(__options_userNotes_loc)} options={[
+            <Select value={Settings.user_notes_adapter} label={L(__options_userNotes_loc)} options={[
                 ["idb", L(__options_userNotes_local)],
                 ["synced_storage", L(__options_userNotes_syncedStorage)]
-            ]} on:change={handleUserNotesAdapterChange} />
+            ]} onchange={handleUserNotesAdapterChange} />
         </OptionGroup>
     </Section>
 
     <Section title={L(__wishlist)}>
         <OptionGroup>
-            <Toggle bind:value={$settings.showemptywishlist}>{L(__options_showEmptyWishlist)}</Toggle>
-            <Toggle bind:value={$settings.showwishliststats}>{L(__options_showWishlistStats)}</Toggle>
+            <Toggle bind:value={Settings.showemptywishlist}>{L(__options_showEmptyWishlist)}</Toggle>
+            <Toggle bind:value={Settings.showwishliststats}>{L(__options_showWishlistStats)}</Toggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.oneclickremovewl}>{L(__options_oneclickremovewl)}</Toggle>
+            <Toggle bind:value={Settings.oneclickremovewl}>{L(__options_oneclickremovewl)}</Toggle>
         </OptionGroup>
     </Section>
 
     <Section title={L(__options_general)}>
         <OptionGroup>
-            <Toggle bind:value={$settings.show_early_access}>{L(__options_showEarlyAccess)}</Toggle>
-            <Toggle bind:value={$settings.show_alternative_linux_icon}>{L(__options_showAlternativeLinuxIcon)}</Toggle>
+            <Toggle bind:value={Settings.show_early_access}>{L(__options_showEarlyAccess)}</Toggle>
+            <Toggle bind:value={Settings.show_alternative_linux_icon}>{L(__options_showAlternativeLinuxIcon)}</Toggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.removebroadcasts}>{L(__options_removebroadcasts)}</Toggle>
+            <Toggle bind:value={Settings.removebroadcasts}>{L(__options_removebroadcasts)}</Toggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.horizontalscrolling}>{L(__options_horizontalscrolling)}</Toggle>
+            <Toggle bind:value={Settings.horizontalscrolling}>{L(__options_horizontalscrolling)}</Toggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.skip_got_steam}>{L(__options_skipGotSteam)}</Toggle>
+            <Toggle bind:value={Settings.skip_got_steam}>{L(__options_skipGotSteam)}</Toggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Select bind:value={$settings.homepage_tab_selection} label={L(__options_homepageDefaultTab)} options={[
+            <Select bind:value={Settings.homepage_tab_selection} label={L(__options_homepageDefaultTab)} options={[
                 ["remember", L(__options_homepageDefaultTabRemember)],
                 ["tab_newreleases_content_trigger", L(__options_homepageDefaultTabNewreleases)],
                 ["tab_topsellers_content_trigger", L(__options_homepageDefaultTabTopsellers)],

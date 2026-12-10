@@ -1,30 +1,29 @@
 <script lang="ts">
     import ToggleIcon from "../../Icons/ToggleIcon.svelte";
-    import {createEventDispatcher} from "svelte";
-
-    const dispatch = createEventDispatcher<{toggle: boolean}>();
+    import type {Snippet} from "svelte";
 
     interface Props {
-        value: boolean;
-        children?: import('svelte').Snippet;
+        value: boolean,
+        ontoggle?: (value: boolean) => void,
+        children: Snippet
     }
 
-    let { value = $bindable(), children }: Props = $props();
+    let { value = $bindable(), ontoggle, children }: Props = $props();
 
-    function dispatchChange(): void {
-        dispatch("toggle", value);
+    function onchange(): void {
+        ontoggle?.(value);
     }
 </script>
 
 
 <label>
     <span>
-        <input type="checkbox" bind:checked={value} onchange={dispatchChange}>
+        <input type="checkbox" bind:checked={value} {onchange}>
         <ToggleIcon on={value} />
     </span>
 
     <span>
-        {@render children?.()}
+        {@render children()}
     </span>
 </label>
 
@@ -37,15 +36,16 @@
         align-items: center;
         justify-content: flex-start;
         cursor: pointer;
-    }
-    label:hover {
-        background: #2d303b;
-        border-radius: 4px;
-    }
 
-    label:hover,
-    label:hover :global(i) {
-        color: var(--text-bright);
+        &:hover {
+            background: #2d303b;
+            border-radius: 4px;
+        }
+
+        &:hover,
+        &:hover :global(i) {
+            color: var(--text-bright);
+        }
     }
 
     input {

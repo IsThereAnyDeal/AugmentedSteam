@@ -24,7 +24,6 @@
     import {onMount} from "svelte";
     import type {TSyncEvent} from "@Background/Modules/IsThereAnyDeal/_types";
 
-    let settings: Writable<SettingsSchema> = writable(Settings);
     let isConnected: boolean = $state(false);
 
     let events: TSyncEvent[] = $state();
@@ -42,38 +41,41 @@
 <div>
     <Section title="IsThereAnyDeal">
         <OptionGroup>
+            FIXME
+            <!--
             <ITADConnection {settings} bind:isConnected
                             on:syncEvent={loadSyncEvents}
                             on:connection={loadSyncEvents}
             />
+            -->
 
-            <Toggle bind:value={$settings.itad_disconnect_popup}>{L(__itad_showDisconnectPopup)}</Toggle>
+            <Toggle bind:value={Settings.itad_disconnect_popup}>{L(__itad_showDisconnectPopup)}</Toggle>
         </OptionGroup>
     </Section>
 
     <Section title="Collection">
         <OptionGroup>
-            <Toggle bind:value={$settings.itad_sync_library}>{L(__itad_enableSyncLibrary)}</Toggle>
+            <Toggle bind:value={Settings.itad_sync_library}>{L(__itad_enableSyncLibrary)}</Toggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.collection_banner_notowned}>{L(__options_collectionBannerNotOwned)}</Toggle>
+            <Toggle bind:value={Settings.collection_banner_notowned}>{L(__options_collectionBannerNotOwned)}</Toggle>
         </OptionGroup>
     </Section>
 
     <Section title="Waitlist">
         <OptionGroup>
-            <Toggle bind:value={$settings.itad_sync_wishlist}>{L(__itad_enableSyncWishlist)}</Toggle>
+            <Toggle bind:value={Settings.itad_sync_wishlist}>{L(__itad_enableSyncWishlist)}</Toggle>
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.add_to_waitlist}>{L(__options_addToWaitlist)}</Toggle>
+            <Toggle bind:value={Settings.add_to_waitlist}>{L(__options_addToWaitlist)}</Toggle>
         </OptionGroup>
     </Section>
 
     <Section title="Ignore List">
         <OptionGroup>
-            <Toggle bind:value={$settings.itad_sync_ignored}>{L(__itad_enableSyncIgnored)}</Toggle>
+            <Toggle bind:value={Settings.itad_sync_ignored}>{L(__itad_enableSyncIgnored)}</Toggle>
         </OptionGroup>
     </Section>
 
@@ -89,7 +91,7 @@
         </OptionGroup>
 
         <OptionGroup>
-            <Toggle bind:value={$settings.itad_sync_notes}>{L(__userNote_syncOption)}</Toggle>
+            <Toggle bind:value={Settings.itad_sync_notes}>{L(__userNote_syncOption)}</Toggle>
         </OptionGroup>
     </Section>
 

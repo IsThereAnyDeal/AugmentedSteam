@@ -45,8 +45,7 @@
         __reviews,
         __workshop_workshop,
     } from "@Strings/_strings";
-    import {type Writable, writable} from "svelte/store";
-    import Settings, {type SettingsSchema} from "@Core/Storage/Settings.svelte";
+    import Settings from "@Core/Storage/Settings.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
@@ -56,14 +55,12 @@
     import SubOptions from "./Components/SubOptions.svelte";
     import QuickSellSettings from "./Settings/QuickSellSettings.svelte";
     import ProfileLink from "@Options/Modules/Options/Components/ProfileLink.svelte";
-
-    let settings: Writable<SettingsSchema> = writable(Settings);
 </script>
 
 
 <Section title={L(__options_general)}>
     <OptionGroup>
-        <Select bind:value={$settings.community_default_tab} label={L(__options_communityDefaultTab)} options={[
+        <Select bind:value={Settings.community_default_tab} label={L(__options_communityDefaultTab)} options={[
             ["", L(__all)],
             ["discussions", L(__discussions)],
             ["screenshots", L(__options_screenshots)],
@@ -78,7 +75,7 @@
     </OptionGroup>
 
     <OptionGroup>
-        <Select bind:value={$settings.show_profile_link_images} label={L(__options_profileLinkImages)} options={[
+        <Select bind:value={Settings.show_profile_link_images} label={L(__options_profileLinkImages)} options={[
             ["gray", L(__options_profileLinkImagesGray)],
             ["color", L(__options_profileLinkImagesColor)],
             ["none", L(__options_profileLinkImagesNone)]
@@ -86,77 +83,83 @@
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.showallstats}>{L(__options_showallstats)}</Toggle>
-        <Toggle bind:value={$settings.steamcardexchange}>{L(__options_steamcardexchange)}</Toggle>
-        <Toggle bind:value={$settings.wlbuttoncommunityapp}>{L(__options_wlbuttoncommunityapp)}</Toggle>
-        <Toggle bind:value={$settings.confirmdeletecomment}>{L(__options_confirmdeletecomment)}</Toggle>
+        <Toggle bind:value={Settings.showallstats}>{L(__options_showallstats)}</Toggle>
+        <Toggle bind:value={Settings.steamcardexchange}>{L(__options_steamcardexchange)}</Toggle>
+        <Toggle bind:value={Settings.wlbuttoncommunityapp}>{L(__options_wlbuttoncommunityapp)}</Toggle>
+        <Toggle bind:value={Settings.confirmdeletecomment}>{L(__options_confirmdeletecomment)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.removeguideslanguagefilter}>{L(__options_removeguideslanguagefilter)}</Toggle>
+        <Toggle bind:value={Settings.removeguideslanguagefilter}>{L(__options_removeguideslanguagefilter)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
+        FIXME
+        <!--
         <HideSpamCommentsSettings {settings} />
+        -->
     </OptionGroup>
 </Section>
 
 <Section title={L(__options_market)}>
-    <Toggle bind:value={$settings.showmarkettotal}>{L(__options_marketTotal)}</Toggle>
-    <Toggle bind:value={$settings.showlowestmarketprice}>{L(__options_showlowestmarketprice)}</Toggle>
+    <Toggle bind:value={Settings.showmarkettotal}>{L(__options_marketTotal)}</Toggle>
+    <Toggle bind:value={Settings.showlowestmarketprice}>{L(__options_showlowestmarketprice)}</Toggle>
 </Section>
 
 <Section title={L(__options_inventory)}>
     <OptionGroup>
-        <Toggle bind:value={$settings.showinvnav}>{L(__options_inventoryNavText)}</Toggle>
+        <Toggle bind:value={Settings.showinvnav}>{L(__options_inventoryNavText)}</Toggle>
+        FIXME
+        <!--
         <QuickSellSettings {settings} />
+        -->
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.show1clickgoo}>{L(__options_show1clickgoo)}</Toggle>
+        <Toggle bind:value={Settings.show1clickgoo}>{L(__options_show1clickgoo)}</Toggle>
     </OptionGroup>
 </Section>
 
 <Section title={L(__options_profile)}>
     <OptionGroup>
-        <Toggle bind:value={$settings.show_custom_themes}>{L(__options_showCustomThemes)}</Toggle>
-        <Toggle bind:value={$settings.show_wishlist_link}>{L(__options_showWishlistLink)}</Toggle>
-        {#if $settings.show_wishlist_link}
+        <Toggle bind:value={Settings.show_custom_themes}>{L(__options_showCustomThemes)}</Toggle>
+        <Toggle bind:value={Settings.show_wishlist_link}>{L(__options_showWishlistLink)}</Toggle>
+        {#if Settings.show_wishlist_link}
             <SubOptions>
-                <Toggle bind:value={$settings.show_wishlist_count}>{L(__options_showWishlistCount)}</Toggle>
+                <Toggle bind:value={Settings.show_wishlist_count}>{L(__options_showWishlistCount)}</Toggle>
             </SubOptions>
         {/if}
-        <Toggle bind:value={$settings.profile_steamid}>{L(__options_profileSteamid)}</Toggle>
+        <Toggle bind:value={Settings.profile_steamid}>{L(__options_profileSteamid)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.profile_showcase_twitch}>{L(__options_profileShowcaseTwitch)}</Toggle>
-        {#if $settings.profile_showcase_twitch}
+        <Toggle bind:value={Settings.profile_showcase_twitch}>{L(__options_profileShowcaseTwitch)}</Toggle>
+        {#if Settings.profile_showcase_twitch}
             <SubOptions>
-                <Toggle bind:value={$settings.profile_showcase_own_twitch}>{L(__options_profileShowcaseOwnTwitch)}</Toggle>
-                <Toggle bind:value={$settings.profile_showcase_twitch_profileonly}>{L(__options_profileShowcaseTwitchProfileonly)}</Toggle>
+                <Toggle bind:value={Settings.profile_showcase_own_twitch}>{L(__options_profileShowcaseOwnTwitch)}</Toggle>
+                <Toggle bind:value={Settings.profile_showcase_twitch_profileonly}>{L(__options_profileShowcaseTwitchProfileonly)}</Toggle>
             </SubOptions>
         {/if}
     </OptionGroup>
 
     <OptionGroup>
         <h3>{L(__options_profileLinks)}</h3>
-        {#if $settings.language === "schinese" || $settings.language === "tchinese"}
-            <Toggle bind:value={$settings.profile_steamrepcn}>
-                <ProfileLink id="steamrepcn" type={$settings.show_profile_link_images}>SteamrepCN</ProfileLink>
+        {#if Settings.language === "schinese" || Settings.language === "tchinese"}
+            <Toggle bind:value={Settings.profile_steamrepcn}>
+                <ProfileLink id="steamrepcn" type={Settings.show_profile_link_images}>SteamrepCN</ProfileLink>
             </Toggle>
         {/if}
-        <Toggle bind:value={$settings.profile_steamdbcalc}>
-            <ProfileLink id="steamdbcalc" type={$settings.show_profile_link_images}>SteamDB</ProfileLink>
+        <Toggle bind:value={Settings.profile_steamdbcalc}>
+            <ProfileLink id="steamdbcalc" type={Settings.show_profile_link_images}>SteamDB</ProfileLink>
         </Toggle>
-        <Toggle bind:value={$settings.profile_steamgifts}>
-            <ProfileLink id="steamgifts" type={$settings.show_profile_link_images}>SteamGifts</ProfileLink>
+        <Toggle bind:value={Settings.profile_steamgifts}>
+            <ProfileLink id="steamgifts" type={Settings.show_profile_link_images}>SteamGifts</ProfileLink>
         </Toggle>
-        <Toggle bind:value={$settings.profile_steamtrades}>
-            <ProfileLink id="steamtrades" type={$settings.show_profile_link_images}>SteamTrades</ProfileLink>
+        <Toggle bind:value={Settings.profile_steamtrades}>
+            <ProfileLink id="steamtrades" type={Settings.show_profile_link_images}>SteamTrades</ProfileLink>
         </Toggle>
-        <Toggle bind:value={$settings.profile_backpacktf}>
-            <ProfileLink id="backpacktf" type={$settings.show_profile_link_images}>Backpack.tf</ProfileLink>
+        <Toggle bind:value={Settings.profile_backpacktf}>
+            <ProfileLink id="backpacktf" type={Settings.show_profile_link_images}>Backpack.tf</ProfileLink>
         </Toggle>
     </OptionGroup>
 
@@ -167,16 +170,16 @@
 
 <Section title={L(__options_group)}>
     <h3>{L(__options_groupLinks)}</h3>
-    <Toggle bind:value={$settings.group_steamgifts}>
-        <ProfileLink id="steamgifts" type={$settings.show_profile_link_images}>SteamGifts</ProfileLink>
+    <Toggle bind:value={Settings.group_steamgifts}>
+        <ProfileLink id="steamgifts" type={Settings.show_profile_link_images}>SteamGifts</ProfileLink>
     </Toggle>
 </Section>
 
 <Section title={L(__options_friendsAndGroups)}>
-    <Toggle bind:value={$settings.friends_append_nickname}>{L(__options_friendsAppendNickname)}</Toggle>
+    <Toggle bind:value={Settings.friends_append_nickname}>{L(__options_friendsAppendNickname)}</Toggle>
 </Section>
 
 <Section title={L(__options_friendActivity)}>
-    <Toggle bind:value={$settings.replacecommunityhublinks}>{L(__options_replacecommunityhublinks)}</Toggle>
-    <Toggle bind:value={$settings.hideannouncementcomments}>{L(__options_hideannouncementcomments)}</Toggle>
+    <Toggle bind:value={Settings.replacecommunityhublinks}>{L(__options_replacecommunityhublinks)}</Toggle>
+    <Toggle bind:value={Settings.hideannouncementcomments}>{L(__options_hideannouncementcomments)}</Toggle>
 </Section>

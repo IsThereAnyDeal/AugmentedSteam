@@ -12,24 +12,22 @@
     import Toggle from "./Components/Toggle.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import {slide} from "svelte/transition";
-
-    let settings: Writable<SettingsSchema> = writable(Settings);
 </script>
 
 
 <div>
     <Section title={L(__options_ai_title)}>
         <OptionGroup>
-            <Toggle bind:value={$settings.ai_enabled}>{L(__options_ai_killswitch)}
+            <Toggle bind:value={Settings.ai_enabled}>{L(__options_ai_killswitch)}
                 <div class="note">{L(__options_ai_killswitchInfo)}</div>
             </Toggle>
         </OptionGroup>
 
-        {#if $settings.ai_enabled}
+        {#if Settings.ai_enabled}
             <div class="features" transition:slide={{axis: "y", duration: 400}}>
                 <OptionGroup>
                     <div>
-                        <Toggle bind:value={$settings.show_vaporlens_summary}>{L(__options_showVaporlensSummary)}</Toggle>
+                        <Toggle bind:value={Settings.show_vaporlens_summary}>{L(__options_showVaporlensSummary)}</Toggle>
 
                         <div class="details">
                             <section>

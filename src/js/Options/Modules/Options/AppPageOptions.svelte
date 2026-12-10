@@ -30,59 +30,56 @@
         __options_wsgf,
         __options_youtube,
     } from "@Strings/_strings";
-    import {type Writable, writable} from "svelte/store";
-    import Settings, {type SettingsSchema} from "@Core/Storage/Settings.svelte";
+    import Settings from "@Core/Storage/Settings.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
     import CustomLinks from "./Settings/CustomLinks.svelte";
-
-    let settings: Writable<SettingsSchema> = writable(Settings);
 </script>
 
 
 <Section title={L(__options_apppage)}>
     <OptionGroup>
-        <Toggle bind:value={$settings.showsupportinfo}>{L(__options_supportinfo)}</Toggle>
-        <Toggle bind:value={$settings.showdrm}>{L(__options_drm)}</Toggle>
-        <Toggle bind:value={$settings.showviewinlibrary}>{L(__options_showViewInLibrary)}</Toggle>
-        <Toggle bind:value={$settings.show_package_info}>{L(__options_showPackageInfo)}</Toggle>
-        <Toggle bind:value={$settings.showachinstore}>{L(__achievements_option)}</Toggle>
-        <Toggle bind:value={$settings.purchase_dates}>{L(__options_purchaseDates)}</Toggle>
-        <Toggle bind:value={$settings.show_badge_progress}>{L(__options_showBadgeProgress)}</Toggle>
+        <Toggle bind:value={Settings.showsupportinfo}>{L(__options_supportinfo)}</Toggle>
+        <Toggle bind:value={Settings.showdrm}>{L(__options_drm)}</Toggle>
+        <Toggle bind:value={Settings.showviewinlibrary}>{L(__options_showViewInLibrary)}</Toggle>
+        <Toggle bind:value={Settings.show_package_info}>{L(__options_showPackageInfo)}</Toggle>
+        <Toggle bind:value={Settings.showachinstore}>{L(__achievements_option)}</Toggle>
+        <Toggle bind:value={Settings.purchase_dates}>{L(__options_purchaseDates)}</Toggle>
+        <Toggle bind:value={Settings.show_badge_progress}>{L(__options_showBadgeProgress)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.prevent_video_pause}>{L(__options_preventVideoPause)}</Toggle>
-        <Toggle bind:value={$settings.tabtitle_appname_first}>{L(__options_tabtitleAppnameFirst)}</Toggle>
+        <Toggle bind:value={Settings.prevent_video_pause}>{L(__options_preventVideoPause)}</Toggle>
+        <Toggle bind:value={Settings.tabtitle_appname_first}>{L(__options_tabtitleAppnameFirst)}</Toggle>
     </OptionGroup>
 </Section>
 
 <Section title={L(__options_storeGeneralThirdparty)}>
     <OptionGroup>
-        <Toggle bind:value={$settings.exfgls}>{L(__options_exfgls)}</Toggle>
-        <Toggle bind:value={$settings.showmcus}>{L(__options_metacritic)}</Toggle>
-        <Toggle bind:value={$settings.showoc}>{L(__options_opencritic)}</Toggle>
-        <Toggle bind:value={$settings.showhltb}>{L(__options_hltb)}</Toggle>
-        <Toggle bind:value={$settings.showwsgf}>{L(__options_wsgf)}</Toggle>
-        <Toggle bind:value={$settings.show_players_info}>{L(__options_showPlayersInfo)}</Toggle>
+        <Toggle bind:value={Settings.exfgls}>{L(__options_exfgls)}</Toggle>
+        <Toggle bind:value={Settings.showmcus}>{L(__options_metacritic)}</Toggle>
+        <Toggle bind:value={Settings.showoc}>{L(__options_opencritic)}</Toggle>
+        <Toggle bind:value={Settings.showhltb}>{L(__options_hltb)}</Toggle>
+        <Toggle bind:value={Settings.showwsgf}>{L(__options_wsgf)}</Toggle>
+        <Toggle bind:value={Settings.show_players_info}>{L(__options_showPlayersInfo)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.show_steampeek}>{L(__options_showSteampeek)}</Toggle>
+        <Toggle bind:value={Settings.show_steampeek}>{L(__options_showSteampeek)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.showitadlinks}>{L(__options_itadlinks)}</Toggle>
-        <Toggle bind:value={$settings.showsteamdb}>{L(__options_steamdb)}</Toggle>
-        <Toggle bind:value={$settings.showsteamcardexchange}>{L(__options_storeSteamcards)}</Toggle>
-        <Toggle bind:value={$settings.showprotondb}>{L(__options_protondb)}</Toggle>
-        <Toggle bind:value={$settings.showcompletionistme}>{L(__options_completionistme)}</Toggle>
-        <Toggle bind:value={$settings.showpcgw}>{L(__options_pcgw)}</Toggle>
-        <Toggle bind:value={$settings.showtwitch}>{L(__options_twitch)}</Toggle>
-        <Toggle bind:value={$settings.showyoutube}>{L(__options_youtube)}</Toggle>
-        <Toggle bind:value={$settings.showyoutubegameplay}>{L(__options_showYoutubegameplay)}</Toggle>
-        <Toggle bind:value={$settings.showyoutubereviews}>{L(__options_showYoutubereviews)}</Toggle>
+        <Toggle bind:value={Settings.showitadlinks}>{L(__options_itadlinks)}</Toggle>
+        <Toggle bind:value={Settings.showsteamdb}>{L(__options_steamdb)}</Toggle>
+        <Toggle bind:value={Settings.showsteamcardexchange}>{L(__options_storeSteamcards)}</Toggle>
+        <Toggle bind:value={Settings.showprotondb}>{L(__options_protondb)}</Toggle>
+        <Toggle bind:value={Settings.showcompletionistme}>{L(__options_completionistme)}</Toggle>
+        <Toggle bind:value={Settings.showpcgw}>{L(__options_pcgw)}</Toggle>
+        <Toggle bind:value={Settings.showtwitch}>{L(__options_twitch)}</Toggle>
+        <Toggle bind:value={Settings.showyoutube}>{L(__options_youtube)}</Toggle>
+        <Toggle bind:value={Settings.showyoutubegameplay}>{L(__options_showYoutubegameplay)}</Toggle>
+        <Toggle bind:value={Settings.showyoutubereviews}>{L(__options_showYoutubereviews)}</Toggle>
     </OptionGroup>
 </Section>
 

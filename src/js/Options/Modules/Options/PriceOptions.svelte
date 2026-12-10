@@ -8,44 +8,44 @@
         __options_price_restorePriceCut,
         __options_regionalPrice,
     } from "@Strings/_strings";
-    import {type Writable, writable} from "svelte/store";
-    import Settings, {type SettingsSchema} from "@Core/Storage/Settings.svelte";
+    import Settings from "@Core/Storage/Settings.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
     import RegionSelect from "./Settings/RegionSelect.svelte";
     import StoreList from "./Settings/StoreListSetting.svelte";
     import OverridePriceSetting from "./Settings/OverridePriceSetting.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
-
-    let settings: Writable<SettingsSchema> = writable(Settings);
 </script>
 
 
 <Section>
     <OptionGroup>
-        <Toggle bind:value={$settings.restore_price_cut}>{L(__options_price_restorePriceCut)}</Toggle>
+        <Toggle bind:value={Settings.restore_price_cut}>{L(__options_price_restorePriceCut)}</Toggle>
     </OptionGroup>
 </Section>
 
 <Section title={L(__options_headers_itadPriceInfo)}>
     <OptionGroup>
-        <Toggle bind:value={$settings.showlowestprice}>{L(__options_lowestprice)}</Toggle>
-        <Toggle bind:value={$settings.showlowestprice_onwishlist}>{L(__options_lowestpriceOnwishlist)}</Toggle>
+        <Toggle bind:value={Settings.showlowestprice}>{L(__options_lowestprice)}</Toggle>
+        <Toggle bind:value={Settings.showlowestprice_onwishlist}>{L(__options_lowestpriceOnwishlist)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
-        <Toggle bind:value={$settings.showlowestpricecoupon}>{L(__options_lowestpriceCoupon)}</Toggle>
+        <Toggle bind:value={Settings.showlowestpricecoupon}>{L(__options_lowestpriceCoupon)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
-        <StoreList {settings} />
+        FIXME
+        <!-- <StoreList {settings} /> -->
     </OptionGroup>
 
     <OptionGroup>
-        <OverridePriceSetting {settings} />
+        FIXME
+        <!-- <OverridePriceSetting {settings} /> -->
     </OptionGroup>
 </Section>
 
 <Section title={L(__options_regionalPrice)}>
-    <RegionSelect {settings} />
+    FIXME
+    <!-- <RegionSelect {settings} /> -->
 </Section>

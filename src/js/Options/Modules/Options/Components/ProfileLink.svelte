@@ -1,12 +1,12 @@
 <script lang="ts">
     import ProfileLinkIcon from "@Icons/ProfileLinkIcon.svelte";
-
     import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
+    import type {Snippet} from "svelte";
 
     interface Props {
         id: string;
         type: SettingsSchema['show_profile_link_images'];
-        children?: import('svelte').Snippet;
+        children?: Snippet;
     }
 
     let { id, type, children }: Props = $props();
@@ -26,8 +26,9 @@
         display: inline-flex;
         align-items: center;
         position: relative;
-    }
-    span:has(:global(i)) {
-        top: 2px;
+
+        &:has(:global(i)) {
+            top: 2px;
+        }
     }
 </style>

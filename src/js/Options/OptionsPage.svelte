@@ -53,20 +53,15 @@
             <Sidebar bind:selected={section} />
 
             <div>
-                {#if section === "general"}
-                    <GeneralOptions />
-                {:else if section === "itad"}
-                    <ITADOptions />
-                {:else if section === "store"}
-                    <StoreOptions />
-                {:else if section === "app"}
-                    <AppPageOptions />
-                {:else if section === "price"}
-                    <PriceOptions />
-                {:else if section === "community"}
-                    <CommunityOptions />
-                {:else if section === "llm"}
-                    <LLMOptions />
+                <GeneralOptions />
+                <ITADOptions />
+                <StoreOptions />
+                <AppPageOptions />
+                <PriceOptions />
+                <CommunityOptions />
+                <LLMOptions />
+                {#if true}
+                    <!-- -->
                 {:else if section === "changelog"}
                     <Changelog />
                 {:else if section === "about"}
