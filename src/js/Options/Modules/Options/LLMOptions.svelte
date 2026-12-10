@@ -11,10 +11,17 @@
     import Toggle from "./Components/Toggle.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import {slide} from "svelte/transition";
+
+    interface Props {
+        observer: IntersectionObserver,
+        id: string
+    }
+
+    let { observer, id }: Props = $props();
 </script>
 
 
-<Section title={L(__options_ai_title)}>
+<Section title={L(__options_ai_title)} {observer} {id}>
     <OptionGroup>
         <Toggle bind:value={Settings.ai_enabled}>{L(__options_ai_killswitch)}
             <div class="note">{L(__options_ai_killswitchInfo)}</div>

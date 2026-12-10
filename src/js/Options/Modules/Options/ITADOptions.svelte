@@ -3,7 +3,9 @@
     import {
         __itad_enableSyncIgnored,
         __itad_enableSyncLibrary,
-        __itad_enableSyncWishlist, __itad_showDisconnectPopup, __itad_syncEvents,
+        __itad_enableSyncWishlist,
+        __itad_showDisconnectPopup,
+        __itad_syncEvents,
         __options_addToWaitlist,
         __options_collectionBannerNotOwned,
         __options_userNotes_userNotes,
@@ -12,8 +14,7 @@
         __userNote_syncInfo_3,
         __userNote_syncOption,
     } from "@Strings/_strings";
-    import {type Writable, writable} from "svelte/store";
-    import Settings, {type SettingsSchema} from "@Core/Storage/Settings.svelte";
+    import Settings from "@Core/Storage/Settings.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Section from "./Components/Section.svelte";
     import Toggle from "./Components/Toggle.svelte";
@@ -23,6 +24,13 @@
     import SyncEvents from "@Options/Modules/Options/Settings/SyncEvents.svelte";
     import {onMount} from "svelte";
     import type {TSyncEvent} from "@Background/Modules/IsThereAnyDeal/_types";
+
+    interface Props {
+        observer: IntersectionObserver,
+        id: string
+    }
+
+    let { observer, id }: Props = $props();
 
     let isConnected: boolean = $state(false);
     let events: TSyncEvent[] = $state([]);
@@ -37,7 +45,7 @@
 </script>
 
 
-<Section title="IsThereAnyDeal">
+<Section title="IsThereAnyDeal" {observer} {id}>
     <OptionGroup>
         <ITADConnection bind:isConnected
                         onsync={loadSyncEvents}

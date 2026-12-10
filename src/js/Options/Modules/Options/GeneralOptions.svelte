@@ -21,10 +21,17 @@
     import Settings from "@Core/Storage/Settings.svelte";
     import LanguageWarningSetting from "@Options/Modules/Options/Settings/LanguageWarningSetting.svelte";
     import ContextMenuOptions from "@Options/Modules/Options/Settings/ContextMenuOptions.svelte";
+
+    interface Props {
+        observer: IntersectionObserver,
+        id: string
+    }
+
+    let { observer, id }: Props = $props();
 </script>
 
 
-<Section title={L(__options_general)}>
+<Section title={L(__options_general)} {observer} {id}>
     <OptionGroup>
         <Toggle bind:value={Settings.show_progressbar}>{L(__showProgressbar)}</Toggle>
         <Toggle bind:value={Settings.version_show}>{L(__options_versionShow)}</Toggle>

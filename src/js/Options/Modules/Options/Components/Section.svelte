@@ -1,16 +1,24 @@
 <script lang="ts">
-    import type {Snippet} from "svelte";
+    import {onMount, type Snippet} from "svelte";
 
     interface Props {
-        title?: string;
-        children?: Snippet;
+        title?: string,
+        children?: Snippet,
+        observer?: IntersectionObserver,
+        id?: string
     }
 
-    let { title, children }: Props = $props();
+    let { title, children, observer, id }: Props = $props();
+
+    let node = $state() as HTMLElement;
+
+    onMount(() => {
+        observer?.observe(node);
+    });
 </script>
 
 
-<section>
+<section bind:this={node} {id}>
     {#if title}<h2>{title}</h2>{/if}
     <div>{@render children?.()}</div>
 </section>
@@ -18,6 +26,8 @@
 
 <style>
     section {
+        scroll-margin: var(--spacing-6);
+
         & + :global(section) {
             margin-top: var(--spacing-8);
         }

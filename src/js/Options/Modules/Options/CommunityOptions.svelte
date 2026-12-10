@@ -55,10 +55,17 @@
     import SubOptions from "./Components/SubOptions.svelte";
     import QuickSellSettings from "./Settings/QuickSellSettings.svelte";
     import ProfileLink from "@Options/Modules/Options/Components/ProfileLink.svelte";
+
+    interface Props {
+        observer: IntersectionObserver,
+        id: string
+    }
+
+    let { observer, id }: Props = $props();
 </script>
 
 
-<Section title={L(__options_general)}>
+<Section title={L(__options_general)} {observer} {id}>
     <OptionGroup>
         <Select bind:value={Settings.community_default_tab} label={L(__options_communityDefaultTab)} options={[
             ["", L(__all)],

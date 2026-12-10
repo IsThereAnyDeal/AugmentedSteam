@@ -19,20 +19,32 @@
 
     let initialLoad: Promise<void>|null = $state(null);
 
+    let page = $state("options");
+    let section: string = $state("");
+
+    // svelte-ignore non_reactive_update
+    let observer: IntersectionObserver;
+
     onMount(() => {
         initialLoad = (async () => {
             await SettingsStore.init();
             await Localization.init(null);
         })();
+
+        observer = new IntersectionObserver((entries) => {
+            let ratio: number = 0;
+
+            for (const entry of entries) {
+                if (entry.isIntersecting && entry.intersectionRatio > ratio) {
+                    ratio = entry.intersectionRatio;
+                    section = entry.target.id;
+
+                }
+            }
+        }, {
+            threshold: 0.2
+        });
     });
-
-    interface Props {
-        section?: string;
-    }
-
-    let { section = $bindable((window.location.hash === "")
-        ? "general"
-        : window.location.hash.substring(1)) }: Props = $props();
 </script>
 
 
@@ -45,30 +57,32 @@
 </svelte:head>
 
 
-<Header />
-
 {#if initialLoad}
     {#await initialLoad then _}
-        <div class="page">
-            <div>
-                <GeneralOptions />
-                <ITADOptions />
-                <StoreOptions />
-                <AppPageOptions />
-                <PriceOptions />
-                <CommunityOptions />
-                <LLMOptions />
-                {#if true}
-                    <!-- -->
-                {:else if section === "changelog"}
-                    <Changelog />
-                {:else if section === "about"}
-                    <About />
-                {/if}
-            </div>
+        <Header bind:selected={page} />
 
-            <Sidebar bind:selected={section} />
-        </div>
+        <main>
+            {#if page === "changelog"}
+                <div>
+                    <Changelog />
+                </div>
+            {:else if page === "about"}
+                <div>
+                    <About />
+                </div>
+            {:else}
+                <div>
+                    <GeneralOptions {observer} id="general" />
+                    <StoreOptions {observer} id="store" />
+                    <AppPageOptions {observer} id="app" />
+                    <PriceOptions {observer} id="price" />
+                    <CommunityOptions {observer} id="community" />
+                    <ITADOptions {observer} id="itad" />
+                    <LLMOptions {observer} id="llm" />
+                </div>
+                <Sidebar selected={section} />
+            {/if}
+        </main>
 
         <Footer />
     {/await}
@@ -76,16 +90,16 @@
 
 
 <style>
-    .page {
+    main {
         position: relative;
         width: var(--page-width);
-        display: grid;
-        grid-template-columns: 1fr 220px;
-        gap: var(--spacing-4);
-        align-items: flex-start;
         min-height: 100vh;
         margin: auto;
         font-size: var(--text-size);
         padding-bottom: 200px;
+        display: grid;
+        grid-template-columns: 1fr 220px;
+        gap: var(--spacing-4);
+        align-items: flex-start;
     }
 </style>
