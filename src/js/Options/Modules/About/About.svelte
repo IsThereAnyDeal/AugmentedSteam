@@ -79,6 +79,8 @@
         ["zh-CN", __options_lang_schinese],
         ["zh-TW", __options_lang_tchinese],
     ]);
+
+    // svelte-ignore state_referenced_locally
     localeMap = localeMap.sort((a, b) => L(a[1]).localeCompare(L(b[1])));
 
     async function getCoverage(code: string): Promise<number> {

@@ -45,7 +45,7 @@
 
 
 <div>
-    <button type="button" role="button" data-tooltip-text={L(waitlisted ? __removeFromWaitlistTooltip : __addToWaitlist)}
+    <button type="button" data-tooltip-text={L(waitlisted ? __removeFromWaitlistTooltip : __addToWaitlist)}
             style:--color={Settings.tag_waitlist_color}
             class={{active: waitlisted}} {onclick}>
         {#if loading}

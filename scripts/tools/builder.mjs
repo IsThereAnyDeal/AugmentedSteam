@@ -181,7 +181,6 @@ export default async function(options) {
                     sourceMap: true
                 }),
                 compilerOptions: {
-                    hydratable: false,
                     css: "external",
                     dev: options.dev
                 }

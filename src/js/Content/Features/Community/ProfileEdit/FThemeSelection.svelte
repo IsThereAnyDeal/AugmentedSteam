@@ -73,10 +73,6 @@
     p {
         margin: 0;
         font-size: 12px;
-
-        & + p {
-            margin-top: 8px;
-        }
     }
 
     .as-preview {
