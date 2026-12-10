@@ -3,30 +3,22 @@
     import {__options_quickinv, __options_quickinvDiff, __theworddefault} from "@Strings/_strings";
     import SubOptions from "../Components/SubOptions.svelte";
     import Toggle from "../Components/Toggle.svelte";
-    import type {Writable} from "svelte/store";
-    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
-
-    interface Props {
-        settings: Writable<SettingsSchema>;
-    }
-
-    let { settings }: Props = $props();
+    import Settings, {SettingsStore} from "@Core/Storage/Settings.svelte";
 
     function handleDefault() {
         SettingsStore.remove("quickinv_diff");
-        $settings = $settings;
     }
 </script>
 
 
-<Toggle bind:value={$settings.quickinv}>{L(__options_quickinv)}</Toggle>
+<Toggle bind:value={Settings.quickinv}>{L(__options_quickinv)}</Toggle>
 
-{#if $settings.quickinv}
+{#if Settings.quickinv}
     <SubOptions>
         <div>
             <label>
                 <span>{L(__options_quickinvDiff)}</span>
-                <input type="number" class="inpt" step="0.01" bind:value={$settings.quickinv_diff}>
+                <input type="number" class="inpt" step="0.01" bind:value={Settings.quickinv_diff}>
             </label>
             <button type="button" class="btn" onclick={handleDefault}>{L(__theworddefault)}</button>
         </div>

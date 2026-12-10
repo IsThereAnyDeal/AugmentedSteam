@@ -53,9 +53,8 @@
         <Toggle bind:value={Settings.prevent_video_pause}>{L(__options_preventVideoPause)}</Toggle>
         <Toggle bind:value={Settings.tabtitle_appname_first}>{L(__options_tabtitleAppnameFirst)}</Toggle>
     </OptionGroup>
-</Section>
 
-<Section title={L(__options_storeGeneralThirdparty)}>
+    <h3>{L(__options_storeGeneralThirdparty)}</h3>
     <OptionGroup>
         <Toggle bind:value={Settings.exfgls}>{L(__options_exfgls)}</Toggle>
         <Toggle bind:value={Settings.showmcus}>{L(__options_metacritic)}</Toggle>
@@ -81,9 +80,7 @@
         <Toggle bind:value={Settings.showyoutubegameplay}>{L(__options_showYoutubegameplay)}</Toggle>
         <Toggle bind:value={Settings.showyoutubereviews}>{L(__options_showYoutubereviews)}</Toggle>
     </OptionGroup>
-</Section>
 
-<Section>
     <OptionGroup>
         <CustomLinks type="app" />
     </OptionGroup>

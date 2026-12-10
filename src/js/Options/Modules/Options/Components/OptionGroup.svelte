@@ -2,31 +2,24 @@
     import type {Snippet} from "svelte";
 
     interface Props {
-        title?: string;
-        children?: Snippet;
+        children: Snippet;
     }
 
-    let { title, children }: Props = $props();
+    let { children }: Props = $props();
 </script>
 
 
 <div class="group">
-    {#if title}<div class="title">{title}</div>{/if}
-    {@render children?.()}
+    {@render children()}
 </div>
 
 
 <style>
     .group {
-        padding: 10px 0;
+        padding: var(--spacing-2) var(--spacing-0);
 
         & + :global(.group) {
-            border-top: 1px solid #262833;
+            border-top: 1px dashed hsla(from var(--secondary) h s l / 0.5);
         }
-    }
-
-    .title {
-        margin-bottom: 5px;
-        margin-left: 10px;
     }
 </style>

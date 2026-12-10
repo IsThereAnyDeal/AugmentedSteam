@@ -38,37 +38,50 @@
     let { selected = $bindable(setup[0]![0]![0]) }: Props = $props();
 </script>
 
-<div class="sidebar">
+<aside>
     {#each setup as group}
-        <div class="sidebar__group">
+        <menu class="sidebar__group">
             {#each group as [value, locale]}
-                <button type="button"
-                        class:is-selected={selected === value}
-                        onclick={() => select(value)}>{locale}</button>
+                <li>
+                    <button type="button"
+                            class={{selected: selected === value}}
+                            onclick={() => select(value)}>{locale}</button>
+                </li>
             {/each}
-        </div>
+        </menu>
     {/each}
-</div>
+</aside>
 
 
 <style>
-    .sidebar {
+    aside {
         position: sticky;
-        top: 30px;
-        bottom: 30xp;
+        top: var(--spacing-5);
+        bottom: 30px;
         max-height: 100vh;
         scrollbar-width: thin;
         box-sizing: border-box;
     }
 
-    .sidebar__group {
+    menu {
+        margin: 0;
         background: var(--sidebar-bg-color);
-        padding: 10px;
-        border-radius: 10px;
+        padding: var(--spacing-3);
+        border-radius: var(--r2);
+
+        & + menu {
+            margin-top: var(--spacing-4);
+        }
     }
 
-    .sidebar__group + .sidebar__group {
-        margin-top: 15px;
+    li {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+
+        & + li {
+            margin-top: var(--spacing-1);
+        }
     }
 
     button {
@@ -76,18 +89,16 @@
         text-align: left;
         display: block;
         font-size: 15px;
-        padding: 5px 10px;
-        border-radius: 4px;
-    }
-    button:hover {
-        background: var(--sidebar-bg-hover-color);
-        color: white;
-    }
-    button.is-selected {
-        background: var(--sidebar-bg-hover-color);
-        border-right: 4px solid var(--highlight-color);
-    }
-    button + button {
-        margin-top: 5px;
+        padding: var(--spacing-1) var(--spacing-2);
+        border-radius: var(--r1);
+
+        &:hover {
+            background: var(--sidebar-bg-hover-color);
+            color: white;
+        }
+        &.selected {
+            background: var(--sidebar-bg-hover-color);
+            border-right: 4px solid var(--highlight-color);
+        }
     }
 </style>

@@ -27,7 +27,7 @@
 
 <style>
     .events {
-        padding: 15px;
+        padding: var(--spacing-4);
         line-height: 1.5;
         background: #1a1c21;
         border: 1px dashed #333643;

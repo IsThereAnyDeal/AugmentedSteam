@@ -25,11 +25,11 @@
 
 <style>
     .option {
-        padding: 5px 10px;
+        padding: var(--spacing-2) var(--spacing-3);
     }
 
     .label {
         font-size: 0.9em;
-        padding-bottom: 5px;
+        padding-bottom: var(--spacing-1);
     }
 </style>

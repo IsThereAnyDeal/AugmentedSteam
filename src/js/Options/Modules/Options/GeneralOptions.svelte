@@ -19,39 +19,36 @@
     import Select from "./Components/Select.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Settings from "@Core/Storage/Settings.svelte";
+    import LanguageWarningSetting from "@Options/Modules/Options/Settings/LanguageWarningSetting.svelte";
+    import ContextMenuOptions from "@Options/Modules/Options/Settings/ContextMenuOptions.svelte";
 </script>
 
 
-<div>
-    <Section title={L(__options_general)}>
-        <OptionGroup>
-            <Toggle bind:value={Settings.show_progressbar}>{L(__showProgressbar)}</Toggle>
-            <Toggle bind:value={Settings.version_show}>{L(__options_versionShow)}</Toggle>
-            <Toggle bind:value={Settings.show_backtotop}>{L(__options_showBacktotop)}</Toggle>
-        </OptionGroup>
+<Section title={L(__options_general)}>
+    <OptionGroup>
+        <Toggle bind:value={Settings.show_progressbar}>{L(__showProgressbar)}</Toggle>
+        <Toggle bind:value={Settings.version_show}>{L(__options_versionShow)}</Toggle>
+        <Toggle bind:value={Settings.show_backtotop}>{L(__options_showBacktotop)}</Toggle>
+    </OptionGroup>
 
-        <OptionGroup>
-            <Toggle bind:value={Settings.send_age_info}>{L(__options_sendAgeInfo)}</Toggle>
-            <Toggle bind:value={Settings.disablelinkfilter}>{L(__options_disablelinkfilter)}</Toggle>
-            <Toggle bind:value={Settings.openinnewtab}>{L(__options_openinnewtab)}</Toggle>
-        </OptionGroup>
+    <OptionGroup>
+        <Toggle bind:value={Settings.send_age_info}>{L(__options_sendAgeInfo)}</Toggle>
+        <Toggle bind:value={Settings.disablelinkfilter}>{L(__options_disablelinkfilter)}</Toggle>
+        <Toggle bind:value={Settings.openinnewtab}>{L(__options_openinnewtab)}</Toggle>
+    </OptionGroup>
 
-        <OptionGroup>
-            FIXME
-            <!-- <LanguageWarningSetting {settings} /> -->
-        </OptionGroup>
+    <OptionGroup>
+        <LanguageWarningSetting />
+    </OptionGroup>
 
-        <OptionGroup>
-            <Select bind:value={Settings.installsteam} label={L(__options_installSteamButton)} options={[
-                ["show", L(__show)],
-                ["hide", L(__hide)],
-                ["replace", L(__options_replaceViewClient)]
-            ]} />
-        </OptionGroup>
-    </Section>
+    <OptionGroup>
+        <Select bind:value={Settings.installsteam} label={L(__options_installSteamButton)} options={[
+            ["show", L(__show)],
+            ["hide", L(__hide)],
+            ["replace", L(__options_replaceViewClient)]
+        ]} />
+    </OptionGroup>
 
-    <Section title={L(__options_contextMenu)}>
-        FIXME
-        <!-- <ContextMenuOptions {settings} /> -->
-    </Section>
-</div>
+    <h3>{L(__options_contextMenu)}</h3>
+    <ContextMenuOptions />
+</Section>

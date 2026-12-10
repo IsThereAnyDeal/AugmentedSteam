@@ -104,7 +104,7 @@
 
 <style>
     .box + .box {
-        margin-top: 15px;
+        margin-top: var(--spacing-4);
     }
 
 
@@ -126,9 +126,10 @@
 
     label {
         display: block;
-    }
-    label + label {
-        margin-top: 10px;
+
+        & + label {
+            margin-top: 10px;
+        }
     }
 
     label span {
@@ -147,10 +148,11 @@
 
     .add {
         color: var(--text-color);
-        margin-top: 10px;
-        padding: 5px 10px;
-    }
-    .add:hover {
-        color: var(--text-bright);
+        margin-top: var(--spacing-3);
+        padding: var(--spacing-1) var(--spacing-3);
+
+        &:hover {
+            color: var(--text-bright);
+        }
     }
 </style>

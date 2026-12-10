@@ -50,8 +50,6 @@
 {#if initialLoad}
     {#await initialLoad then _}
         <div class="page">
-            <Sidebar bind:selected={section} />
-
             <div>
                 <GeneralOptions />
                 <ITADOptions />
@@ -68,6 +66,8 @@
                     <About />
                 {/if}
             </div>
+
+            <Sidebar bind:selected={section} />
         </div>
 
         <Footer />
@@ -78,10 +78,10 @@
 <style>
     .page {
         position: relative;
-        width: 935px;
+        width: var(--page-width);
         display: grid;
-        grid-template-columns: 220px 700px;
-        gap: 15px;
+        grid-template-columns: 1fr 220px;
+        gap: var(--spacing-4);
         align-items: flex-start;
         min-height: 100vh;
         margin: auto;

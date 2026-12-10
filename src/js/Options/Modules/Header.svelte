@@ -12,12 +12,12 @@
 
 <style>
     div {
+        width: var(--page-width);
         height: 80px;
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
-        padding-left: 20px;
-        margin-bottom: 30px;
+        margin: 0 auto var(--spacing-2) auto;
     }
 
     img {

@@ -31,20 +31,29 @@
 <style>
     label {
         display: flex;
-        padding: 5px 10px;
-        gap: 5px;
-        align-items: center;
+        padding: var(--spacing-1) var(--spacing-3);
+        gap: var(--spacing-2);
+        align-items: baseline;
         justify-content: flex-start;
         cursor: pointer;
 
         &:hover {
-            background: #2d303b;
-            border-radius: 4px;
+            background: linear-gradient(
+                to left,
+                hsla(from var(--secondary) h s l / 0.4),
+                hsla(from var(--accent) h s l / 0.2)
+            );
+            border-radius: var(--r2);
         }
 
         &:hover,
         &:hover :global(i) {
             color: var(--text-bright);
+        }
+
+        & span:first-child {
+            position: relative;
+            top: 1px;
         }
     }
 

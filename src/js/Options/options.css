@@ -1,14 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Condensed&display=swap');
 
 :root {
-  --body-bg-color: #1b1c24;
-  --sidebar-bg-color: #262833;
+  --page-width: 980px;
+
+  --highlight-color: #3090ce;
+  --secondary: #335d66;
+  --accent: #5e87af;
+
+  --body-bg-color: #1a1b23;
+  --sidebar-bg-color: hsla(from var(--accent) h s l / 0.05);
   --sidebar-bg-hover-color: #333643;
   --sidebar-cat-open-bg-color: #333643;
 
-  --box-color: #262833;
-
-  --highlight-color: #3090ce;
+  --box-color: linear-gradient(120deg,
+      hsla(from var(--secondary) h s l / 0.4),
+      hsla(from var(--secondary) h s l / 0.2)
+  );
 
   --link-color: #3090ce;
   --link-hover-color: #1a9aed;
@@ -20,6 +27,7 @@
   --sub-color: #b1b2bc;
 
   --input-bg-color: #1a1c21;
+  --input-border-color: #252941;
 
   --button-bg-color: #162c3e;
   --button-bg-color-hover: #162c3e;
@@ -30,58 +38,84 @@
   --color-error: #d72e2e;
 
   --text-size: 14px;
+
+  --r1: 2px;
+  --r2: 4px;
+
+  /* copied from Steam */
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 24px;
+  --spacing-6: 32px;
+  --spacing-7: 40px;
+  --spacing-8: 48px;
+  --spacing-9: 64px
 }
 
 html, body {
   color-scheme: dark;
   font-size: 10px;
   color: var(--text-color);
-  background-color: var(--body-bg-color);
+  background: var(--body-bg-color);
   margin: 0;
   font-family: "Roboto", sans-serif;
   text-align: left;
 }
 
 h1 {
-  font-size: 2.6rem;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 4.21rem;
   font-weight: normal;
-  margin: 0 0 15px 0;
+  margin: 0;
 }
 
 h2 {
-  font-size: 1.8rem;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 3.158rem;
   font-weight: normal;
-  margin: 0 0 10px 0;
+  margin: 0;
 }
 
 h3 {
-  font-size: 1.5rem;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 2.369rem;
   font-weight: normal;
-  margin: 0 0 5px 0;
+  margin: 0;
+
+  &:not(:first-child) {
+    margin-top: var(--spacing-6);
+  }
 }
 
 a {
   cursor: pointer;
   text-decoration: none;
   color: var(--link-color);
+
+  &:hover {
+    color: var(--link-hover-color);
+  }
 }
-a:hover {
-  color: var(--link-hover-color);
-}
+
+small {font-size: 0.750rem; /* 12px */}
 
 .inpt {
   outline: 0;
   background-color: var(--input-bg-color);
   color: var(--text-color);
-  padding: 8px;
-  border: 1px solid #333643;
-  border-radius: 4px;
+  padding: var(--spacing-2);
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--r1);
   box-sizing: border-box;
-}
-.inpt:hover,
-.inpt:focus {
-  color: var(--text-bright);
-  border-color: #3c404e;
+
+  &:hover,
+  &:focus {
+    color: var(--text-bright);
+    border-color: var(--accent);
+  }
 }
 
 button {
@@ -99,24 +133,27 @@ button {
   border: 1px solid var(--button-border-color);
   border-radius: 4px;
   background: #1a1c21;
-}
-.btn:hover {
-  border-color: var(--button-border-color-hover);
+
+  &:hover {
+    border-color: var(--button-border-color-hover);
+  }
 }
 
 .box {
-  padding: 10px;
-  border-radius: 10px;
+  padding: var(--spacing-4);
+  border-radius: var(--r2);
   background: var(--box-color);
-}
-.box--text {
-  font-size: 0.92em;
-  line-height: 1.5;
+
+  &.box--text {
+    font-size: 0.92em;
+    line-height: 1.5;
+  }
 }
 
 p {
   margin: 0;
-}
-p + p {
-  margin-top: 5px;
+
+  & + p {
+    margin-top: 5px;
+  }
 }

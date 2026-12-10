@@ -1,6 +1,5 @@
 <script lang="ts">
     import Select from "../Components/Select.svelte";
-    import type {Writable} from "svelte/store";
     import {onMount} from "svelte";
     import {
         __options_lang_brazilian,
@@ -35,7 +34,7 @@
     } from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import Toggle from "../Components/Toggle.svelte";
-    import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
+    import Settings from "@Core/Storage/Settings.svelte";
 
     const setup: Array<[string, string, string]> = [
         ["english", __options_lang_english, "English"],
@@ -68,17 +67,11 @@
         ["vietnamese", __options_lang_vietnamese, "Vietnamese"],
     ];
 
-    interface Props {
-        settings: Writable<SettingsSchema>;
-    }
-
-    let { settings }: Props = $props();
-
     let options: Array<[string, string]> = $state([]);
 
     onMount(() => {
         options = setup.map(([value, locale, english]) => {
-            let localized = L(locale);
+            const localized = L(locale);
             return [value, localized !== english ? `${localized} (${english})` : localized];
         });
         options.sort((a, b) => a[1].localeCompare(b[1]));
@@ -88,9 +81,9 @@
 
 <div class="option">
     <div class="toggle">
-        <Toggle bind:value={$settings.showlanguagewarning}>{L(__options_showLanguagewarning)}</Toggle>
+        <Toggle bind:value={Settings.showlanguagewarning}>{L(__options_showLanguagewarning)}</Toggle>
     </div>
-    <Select bind:value={$settings.showlanguagewarninglanguage} {options}/>
+    <Select bind:value={Settings.showlanguagewarninglanguage} {options}/>
 </div>
 
 
@@ -99,7 +92,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 10px;
+        gap: var(--spacing-3);
     }
 
     .toggle {

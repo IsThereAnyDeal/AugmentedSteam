@@ -1,7 +1,7 @@
 <script lang="ts">
-    import type {Writable} from "svelte/store";
     import {
-        __options_contextItad, __options_contextProtondb,
+        __options_contextItad,
+        __options_contextProtondb,
         __options_contextSteamdb,
         __options_contextSteamdbInstant,
         __options_contextSteamKeys,
@@ -12,56 +12,49 @@
     import {L} from "@Core/Localization/Localization";
     import Toggle from "../Components/Toggle.svelte";
     import ContextMenu, {type ContextMenuKeys} from "@Background/Modules/ContextMenu/ContextMenu";
-    import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
+    import Settings from "@Core/Storage/Settings.svelte";
 
-    interface Props {
-        settings: Writable<SettingsSchema>;
-    }
-
-    let { settings }: Props = $props();
-
-    async function handleChange(key: ContextMenuKeys, value: boolean): Promise<void> {
-        $settings[key] = value;
+    async function onchange(key: ContextMenuKeys, value: boolean): Promise<void> {
+        Settings[key] = value;
         ContextMenu.update(key);
     }
 </script>
 
-<Toggle value={$settings.context_steam_store}
-        on:toggle={async (e) => handleChange("context_steam_store", e.detail)}>
+<Toggle value={Settings.context_steam_store} ontoggle={value => onchange("context_steam_store", value)}>
     {L(__options_contextSteamStore, {query: "..."})}
 </Toggle>
 
-<Toggle value={$settings.context_steam_lucky}
-        on:toggle={async (e) => handleChange("context_steam_lucky", e.detail)}>
+<Toggle value={Settings.context_steam_lucky}
+        ontoggle={value => onchange("context_steam_lucky", value)}>
     {L(__options_contextSteamLucky, {query: "..."})}
 </Toggle>
 
-<Toggle value={$settings.context_steam_market}
-        on:toggle={async (e) => handleChange("context_steam_market", e.detail)}>
+<Toggle value={Settings.context_steam_market}
+        ontoggle={value => onchange("context_steam_market", value)}>
     {L(__options_contextSteamMarket, {query: "..."})}
 </Toggle>
 
-<Toggle value={$settings.context_itad}
-        on:toggle={async (e) => handleChange("context_itad", e.detail)}>
+<Toggle value={Settings.context_itad}
+        ontoggle={value => onchange("context_itad", value)}>
     {L(__options_contextItad, {query: "..."})}
 </Toggle>
 
-<Toggle value={$settings.context_steamdb}
-        on:toggle={async (e) => handleChange("context_steamdb", e.detail)}>
+<Toggle value={Settings.context_steamdb}
+        ontoggle={value => onchange("context_steamdb", value)}>
     {L(__options_contextSteamdb, {query: "..."})}
 </Toggle>
 
-<Toggle value={$settings.context_steamdb_instant}
-        on:toggle={async (e) => handleChange("context_steamdb_instant", e.detail)}>
+<Toggle value={Settings.context_steamdb_instant}
+        ontoggle={value => onchange("context_steamdb_instant", value)}>
     {L(__options_contextSteamdbInstant, {query: "..."})}
 </Toggle>
 
-<Toggle value={$settings.context_protondb}
-        on:toggle={async (e) => handleChange("context_protondb", e.detail)}>
+<Toggle value={Settings.context_protondb}
+        ontoggle={value => onchange("context_protondb", value)}>
     {L(__options_contextProtondb, {query: "..."})}
 </Toggle>
 
-<Toggle value={$settings.context_steam_keys}
-        on:toggle={async (e) => handleChange("context_steam_keys", e.detail)}>
+<Toggle value={Settings.context_steam_keys}
+        ontoggle={value => onchange("context_steam_keys", value)}>
     {L(__options_contextSteamKeys)}
 </Toggle>

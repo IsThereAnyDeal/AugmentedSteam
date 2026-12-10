@@ -1,17 +1,10 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
     import {__options_autoDetect, __options_viewInCurrency} from "@Strings/_strings";
-    import type {Writable} from "svelte/store";
     import Select from "../Components/Select.svelte";
     import {onMount} from "svelte";
     import Currencies from "@Core/Currencies";
-    import type {SettingsSchema} from "@Core/Storage/Settings.svelte";
-
-    interface Props {
-        settings: Writable<SettingsSchema>;
-    }
-
-    let { settings }: Props = $props();
+    import Settings from "@Core/Storage/Settings.svelte";
 
     let options: Array<[string, string]> = $state([]);
 
@@ -24,4 +17,4 @@
 </script>
 
 
-<Select label={L(__options_viewInCurrency)} bind:value={$settings.override_price} {options} />
+<Select label={L(__options_viewInCurrency)} bind:value={Settings.override_price} {options} />

@@ -1,6 +1,4 @@
 <script lang="ts">
-    import { run } from 'svelte/legacy';
-
     import {
         __always, __never,
         __options_addAnotherRegion,
@@ -10,86 +8,77 @@
     } from "@Strings/_strings";
     import Toggle from "../Components/Toggle.svelte";
     import {onMount} from "svelte";
-    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
+    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
     import LocalizedCountryList from "../Components/LocalizedCountryList";
     import Select from "../Components/Select.svelte";
-    import type {Writable} from "svelte/store";
     import {L} from "@Core/Localization/Localization";
     import DeleteIcon from "../../Icons/DeleteIcon.svelte";
     import {slide} from "svelte/transition";
     import OptionGroup from "../Components/OptionGroup.svelte";
     import FlagIcon from "@Icons/FlagIcon.svelte";
 
-    interface Props {
-        settings: Writable<SettingsSchema>;
-    }
-
-    let { settings }: Props = $props();
-
     let localizedCountries: [string, string][] = $state([]);
     let selection: string[] = $state([]);
-    run(() => {
-        selection = $settings.regional_countries;
-    });
 
     function add() {
         selection.push("us");
         selection = selection;
-        $settings.regional_countries = selection;
+        Settings.regional_countries = selection;
     }
 
     function reset() {
         SettingsStore.remove("regional_countries");
-        $settings = $settings;
     }
 
     function clear() {
-        $settings.regional_countries = [];
+        Settings.regional_countries = [];
     }
 
     function handleRemove(index: number) {
         selection.splice(index, 1);
-        $settings.regional_countries = selection;
+        Settings.regional_countries = selection;
     }
 
-    function handleChange(index: number, e: Event) {
-        const country = (<HTMLSelectElement>e.target!).value;
-
+    function onchange(index: number, country: string) {
         selection.splice(index, 1, country);
-        $settings.regional_countries = selection;
+        Settings.regional_countries = selection;
     }
 
     onMount(() => {
         localizedCountries = LocalizedCountryList()
             .sort(([, a], [, b]) => a.localeCompare(b));
     });
+
+    $effect(() => {
+        selection = Settings.regional_countries;
+    });
 </script>
 
 
 <OptionGroup>
-    <Select bind:value={$settings.showregionalprice} label={L(__options_regionalPriceOn)} options={[
+    <Select bind:value={Settings.showregionalprice} label={L(__options_regionalPriceOn)} options={[
         ["mouse", L(__options_regionalPriceMouse)],
         ["always", L(__always)],
         ["off", L(__never)]
     ]} />
 </OptionGroup>
 
-{#if $settings.showregionalprice === "mouse"}
+{#if Settings.showregionalprice === "mouse"}
     <div class="group" transition:slide={{axis: "y", duration: 200}}>
         <OptionGroup>
-            <Toggle bind:value={$settings.regional_hideworld}>{L(__options_regionalHideworld)}</Toggle>
+            <Toggle bind:value={Settings.regional_hideworld}>{L(__options_regionalHideworld)}</Toggle>
         </OptionGroup>
     </div>
 {/if}
 
-{#if $settings.showregionalprice !== "off"}
+{#if Settings.showregionalprice !== "off"}
     <div class="group" transition:slide={{axis: "y", duration: 200}}>
         <OptionGroup>
             <div>
                 {#each selection as country, index}
                     <div class="option">
                         <FlagIcon {country} />
-                        <Select value={country} options={localizedCountries} on:change={e => handleChange(index, e)} />
+                        <Select value={country} options={localizedCountries} onchange={value => onchange(index, value)} />
                         <button type="button" onclick={() => handleRemove(index)}>
                             <DeleteIcon />
                         </button>
@@ -118,9 +107,9 @@
     }
 
     .buttons {
-        margin-top: 10px;
+        margin-top: var(--spacing-3);
         display: flex;
         justify-content: flex-start;
-        gap: 10px;
+        gap: var(--spacing-3);
     }
 </style>

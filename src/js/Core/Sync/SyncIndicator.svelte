@@ -9,8 +9,10 @@
 </script>
 
 
-<span class:is-loading={status === ESyncStatus.Loading}
-      class:is-error={status === ESyncStatus.Error}></span>
+<span class={{
+    loading: status === ESyncStatus.Loading,
+    error: status === ESyncStatus.Error
+}}></span>
 
 
 <style>
@@ -18,16 +20,18 @@
         display: inline-block;
         vertical-align: middle;
         align-self: center;
-        border: 3px solid var(--as-success);
+        border: 3px solid var(--as-success, var(--color-success));
         border-radius: 50%;
+
+        &.error {
+            border-color: var(--as-error, var(--color-error));
+        }
+        &.loading {
+            border-color: var(--as-accent, var(--highlight-color));
+            animation: pulse 600ms alternate infinite;
+        }
     }
-    span.is-error {
-        border-color: var(--as-error);
-    }
-    span.is-loading {
-        border-color: #3090ce;
-        animation: pulse 600ms alternate infinite;
-    }
+
     @keyframes pulse {
         0% { opacity: 0; }
         100% { opacity: 1; }

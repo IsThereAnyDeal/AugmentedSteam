@@ -7,6 +7,7 @@
         __options_lowestpriceOnwishlist,
         __options_price_restorePriceCut,
         __options_regionalPrice,
+        __price,
     } from "@Strings/_strings";
     import Settings from "@Core/Storage/Settings.svelte";
     import Section from "./Components/Section.svelte";
@@ -18,13 +19,13 @@
 </script>
 
 
-<Section>
+<Section title={L(__price)}>
     <OptionGroup>
         <Toggle bind:value={Settings.restore_price_cut}>{L(__options_price_restorePriceCut)}</Toggle>
     </OptionGroup>
-</Section>
 
-<Section title={L(__options_headers_itadPriceInfo)}>
+    <h3>{L(__options_headers_itadPriceInfo)}</h3>
+
     <OptionGroup>
         <Toggle bind:value={Settings.showlowestprice}>{L(__options_lowestprice)}</Toggle>
         <Toggle bind:value={Settings.showlowestprice_onwishlist}>{L(__options_lowestpriceOnwishlist)}</Toggle>
@@ -35,17 +36,13 @@
     </OptionGroup>
 
     <OptionGroup>
-        FIXME
-        <!-- <StoreList {settings} /> -->
+        <StoreList />
     </OptionGroup>
 
     <OptionGroup>
-        FIXME
-        <!-- <OverridePriceSetting {settings} /> -->
+        <OverridePriceSetting />
     </OptionGroup>
-</Section>
 
-<Section title={L(__options_regionalPrice)}>
-    FIXME
-    <!-- <RegionSelect {settings} /> -->
+    <h3>{L(__options_regionalPrice)}</h3>
+    <RegionSelect />
 </Section>

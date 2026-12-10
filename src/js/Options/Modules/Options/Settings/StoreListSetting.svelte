@@ -7,13 +7,6 @@
     import Toggle from "../Components/Toggle.svelte";
     import {slide} from "svelte/transition";
     import {L} from "@Core/Localization/Localization";
-    import type {Writable} from "svelte/store";
-
-    interface Props {
-        settings: Writable<SettingsSchema>;
-    }
-
-    let { settings }: Props = $props();
 
     let promise: Promise<TGetStoreListResponse>|null = $state(null);
     let excludedStores: SettingsSchema['excluded_stores'] = $state([]);
@@ -27,7 +20,7 @@
         }
         excludedStores = [...set];
 
-        $settings.excluded_stores = excludedStores;
+        Settings.excluded_stores = excludedStores;
     }
 
     onMount(() => {
@@ -45,9 +38,9 @@
 </script>
 
 
-<Toggle bind:value={$settings.showallstores}>{L(__options_storesAll)}</Toggle>
+<Toggle bind:value={Settings.showallstores}>{L(__options_storesAll)}</Toggle>
 
-{#if !$settings.showallstores}
+{#if !Settings.showallstores}
     <div class="box storelist" transition:slide={{axis: "y", duration: 200}}>
         {#if promise}
             {#await promise}

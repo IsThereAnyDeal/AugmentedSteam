@@ -94,33 +94,24 @@
     </OptionGroup>
 
     <OptionGroup>
-        FIXME
-        <!--
-        <HideSpamCommentsSettings {settings} />
-        -->
+        <HideSpamCommentsSettings />
     </OptionGroup>
-</Section>
 
-<Section title={L(__options_market)}>
+    <h3>{L(__options_market)}</h3>
     <Toggle bind:value={Settings.showmarkettotal}>{L(__options_marketTotal)}</Toggle>
     <Toggle bind:value={Settings.showlowestmarketprice}>{L(__options_showlowestmarketprice)}</Toggle>
-</Section>
 
-<Section title={L(__options_inventory)}>
+    <h3>{L(__options_inventory)}</h3>
     <OptionGroup>
         <Toggle bind:value={Settings.showinvnav}>{L(__options_inventoryNavText)}</Toggle>
-        FIXME
-        <!--
-        <QuickSellSettings {settings} />
-        -->
+        <QuickSellSettings />
     </OptionGroup>
 
     <OptionGroup>
         <Toggle bind:value={Settings.show1clickgoo}>{L(__options_show1clickgoo)}</Toggle>
     </OptionGroup>
-</Section>
 
-<Section title={L(__options_profile)}>
+    <h3>{L(__options_profile)}</h3>
     <OptionGroup>
         <Toggle bind:value={Settings.show_custom_themes}>{L(__options_showCustomThemes)}</Toggle>
         <Toggle bind:value={Settings.show_wishlist_link}>{L(__options_showWishlistLink)}</Toggle>
@@ -166,20 +157,17 @@
     <OptionGroup>
         <CustomLinks type="profile" />
     </OptionGroup>
-</Section>
 
-<Section title={L(__options_group)}>
+    <h3>{L(__options_group)}</h3>
     <h3>{L(__options_groupLinks)}</h3>
     <Toggle bind:value={Settings.group_steamgifts}>
         <ProfileLink id="steamgifts" type={Settings.show_profile_link_images}>SteamGifts</ProfileLink>
     </Toggle>
-</Section>
 
-<Section title={L(__options_friendsAndGroups)}>
+    <h3>{L(__options_friendsAndGroups)}</h3>
     <Toggle bind:value={Settings.friends_append_nickname}>{L(__options_friendsAppendNickname)}</Toggle>
-</Section>
 
-<Section title={L(__options_friendActivity)}>
+    <h3>{L(__options_friendActivity)}</h3>
     <Toggle bind:value={Settings.replacecommunityhublinks}>{L(__options_replacecommunityhublinks)}</Toggle>
     <Toggle bind:value={Settings.hideannouncementcomments}>{L(__options_hideannouncementcomments)}</Toggle>
 </Section>

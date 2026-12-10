@@ -2,31 +2,23 @@
     import {L} from "@Core/Localization/Localization";
     import {__options_hidespamcomments, __options_spamcommentregex, __theworddefault} from "@Strings/_strings";
     import Toggle from "../Components/Toggle.svelte";
-    import type {Writable} from "svelte/store";
-    import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
+    import Settings, {SettingsStore} from "@Core/Storage/Settings.svelte";
     import SubOptions from "../Components/SubOptions.svelte";
-
-    interface Props {
-        settings: Writable<SettingsSchema>;
-    }
-
-    let { settings }: Props = $props();
 
     function handleDefault() {
         SettingsStore.remove("spamcommentregex");
-        $settings = $settings;
     }
 </script>
 
 
-<Toggle bind:value={$settings.hidespamcomments}>{L(__options_hidespamcomments)}</Toggle>
+<Toggle bind:value={Settings.hidespamcomments}>{L(__options_hidespamcomments)}</Toggle>
 
-{#if $settings.hidespamcomments}
+{#if Settings.hidespamcomments}
     <SubOptions>
         <div>
             <label>
                 <span>{L(__options_spamcommentregex)}</span>
-                <input type="text" class="inpt" bind:value={$settings.spamcommentregex}>
+                <input type="text" class="inpt" bind:value={Settings.spamcommentregex}>
             </label>
             <button type="button" class="btn" onclick={handleDefault}>{L(__theworddefault)}</button>
         </div>
