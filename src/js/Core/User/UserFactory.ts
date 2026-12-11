@@ -72,11 +72,6 @@ export default class UserFactory {
         }
 
         user.storeCountry = appConfig.countryCode!;
-
-        if (appConfig.webApiToken) {
-            user.webApiToken = appConfig.webApiToken;
-        }
-
         return user;
     }
 }
