@@ -3,7 +3,7 @@ import type {DBSchema, StoreNames} from "idb";
 export default interface ADB8 extends DBSchema {
     items: {
         key: string,
-        value: string
+        value: number
     },
     earlyAccessAppids: {
         key: number,

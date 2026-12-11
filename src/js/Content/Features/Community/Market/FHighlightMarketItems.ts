@@ -2,6 +2,7 @@ import Feature from "@Content/Modules/Context/Feature";
 import Settings from "@Core/Storage/Settings.svelte";
 import InventoryApiFacade from "@Content/Facades/InventoryApiFacade";
 import SelectorMap from "@Content/SelectorMap";
+import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import HighlightsTagsUtils2, {EHighlightStyle} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
 import type CMarket from "@Content/Features/Community/Market/CMarket";
 
@@ -21,6 +22,7 @@ export default class FHighlightMarketItems extends Feature<CMarket> {
 
     override async apply(): Promise<void> {
         this.#highlighter.insertStyles();
+        this.#insertBadgeStyles();
 
         this.context.onPageUpdate.subscribe(() => this.#observe(), true);
     }
@@ -75,12 +77,40 @@ export default class FHighlightMarketItems extends Feature<CMarket> {
         if (hashNamesMap.size === 0) { return; }
 
         const hashNames: string[] = Array.from(hashNamesMap.keys());
-        const ownedStatus = await InventoryApiFacade.hasItem(hashNames);
+        const counts = await InventoryApiFacade.getItemCounts(hashNames);
 
         for (const [hashName, node] of hashNamesMap.entries()) {
-            if (ownedStatus[hashName]) {
-                this.#highlighter.highlight(["owned"], EHighlightStyle.Outline, node.children[0] as HTMLElement);
+            const card = node.children[0] as HTMLElement;
+            const count = counts[hashName] ?? 0;
+
+            if (count > 0) {
+                this.#highlighter.highlight(["owned"], EHighlightStyle.Outline, card);
+                card.dataset.asOwnedCount = String(count);
+            } else {
+                // the page reuses nodes, the card might have shown a different item before
+                delete card.dataset.asOwnedCount;
             }
         }
+    }
+
+    #insertBadgeStyles(): void {
+        DOMHelper.insertCSS(`
+            [data-as-owned-count] {
+                position: relative;
+            }
+            [data-as-owned-count]::after {
+                content: "x" attr(data-as-owned-count);
+                position: absolute;
+                top: 4px;
+                right: 6px;
+                z-index: 2;
+                padding: 1px 5px;
+                border-radius: 4px;
+                background: ${Settings.highlight_owned_color};
+                color: #fff;
+                font: bold 11px Arial, sans-serif;
+                pointer-events: none;
+            }
+        `);
     }
 }
