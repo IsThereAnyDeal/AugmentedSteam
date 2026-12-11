@@ -1,8 +1,9 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CFriendsAndGroups from "@Content/Features/Community/FriendsAndGroups/CFriendsAndGroups";
 import Settings from "@Core/Storage/Settings.svelte";
-import RequestData from "@Content/Modules/Data/RequestData";
 import "./FFriendsAppendNickname.css";
+import ServiceFactory, {EOrigin} from "@Protobufs/ServiceFactory";
+import Long from "long";
 
 export default class FFriendsAppendNickname extends Feature<CFriendsAndGroups> {
 
@@ -32,31 +33,35 @@ export default class FFriendsAppendNickname extends Feature<CFriendsAndGroups> {
             steamidMap.set(steamid, node);
         }
 
+        const player = ServiceFactory.PlayerService(this.context.user, EOrigin.Community);
         const chunkSize = 99; // Max 100
-        const token = await this.context.user.getWebApiToken();
 
-        const steamids: string[] = [...steamidMap.keys()];
+        const steamids: Long[] = [...steamidMap.keys()].map(id => Long.fromString(id));
         while (steamids.length > 0) {
-            const chunk = steamids.splice(0, chunkSize).join(",");
+            const chunk: Long[] = steamids.splice(0, chunkSize);
 
             try {
-                const data = await RequestData.getJson<{
-                    players: {
-                        steamid: string,
-                        personaname: string,
-                        lastlogoff?: number, // If friends
-                    }[]
-                }>(`https://api.steampowered.com/ISteamUserOAuth/GetUserSummaries/v1/?steamids=${chunk}&access_token=${token}`, {credentials: "omit"});
+                const response = await player.getPlayerLinkDetails({
+                    steamids: chunk
+                });
+                for (const account of response.accounts) {
+                    if (!account.publicData) {
+                        this.message("Didn't find account");
+                        continue;
+                    }
+                    const {steamid, personaName} = account.publicData;
+                    if (!steamid || !personaName) {
+                        continue;
+                    }
 
-                for (let player of data.players ?? []) {
-                    const node = steamidMap.get(player.steamid)!;
+                    const steamIdStr = Long.fromValue(steamid).toString();
+                    const node = steamidMap.get(steamIdStr)!;
 
-                    const persona = player.personaname;
                     const nickname = node.previousSibling!.textContent!.trim();
 
                     node.querySelector("br")?.remove();
                     node.after(...node.children); // Fix last online text styles
-                    node.previousSibling!.textContent = persona;
+                    node.previousSibling!.textContent = personaName;
                     node.textContent = nickname;
                     node.closest(".friend_block_content")!.classList.add("has-note");
                 }
