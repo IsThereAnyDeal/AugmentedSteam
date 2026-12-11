@@ -2,6 +2,7 @@
     import {L} from "@Core/Localization/Localization";
     import {
         __all,
+        __community,
         __discussions,
         __guides,
         __news,
@@ -12,7 +13,6 @@
         __options_friendActivity,
         __options_friendsAndGroups,
         __options_friendsAppendNickname,
-        __options_general,
         __options_group,
         __options_groupLinks,
         __options_hideannouncementcomments,
@@ -65,7 +65,7 @@
 </script>
 
 
-<Section title={L(__options_general)} {observer} {id}>
+<Section title={L(__community)} {observer} {id}>
     <OptionGroup>
         <Select bind:value={Settings.community_default_tab} label={L(__options_communityDefaultTab)} options={[
             ["", L(__all)],
