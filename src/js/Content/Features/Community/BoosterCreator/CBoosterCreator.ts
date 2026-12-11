@@ -9,6 +9,7 @@ export default class CBoosterCreator extends Context {}
 /**
  * @contentScript
  * @match *://steamcommunity.com/tradingcards/boostercreator
+ * @match *://steamcommunity.com//tradingcards/boostercreator
  */
 export async function run(): Promise<void> {
     const params = await bootstrapLegacy();
