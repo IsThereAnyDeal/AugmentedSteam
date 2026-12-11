@@ -57,7 +57,7 @@ export default class FSoldAmountLastDay extends Feature<CMarket> {
             props: {
                 volume: data.volume ?? 0
             }
-        });
+        }) as self_;
         this.message("Mounted");
     }
 }

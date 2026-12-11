@@ -100,7 +100,7 @@ export default class FWishlistITADPrices extends Feature<CWishlist> {
                     marginTop: `-${margin}`,
                     marginBottom: margin
                 }
-            });
+            }) as PriceOverview;
         }
     }
 

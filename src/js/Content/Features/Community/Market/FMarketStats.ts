@@ -41,7 +41,7 @@ export default class FMarketStats extends Feature<CMarket> {
                 props: {
                     loadOnMount: Settings.showmarkettotal
                 }
-            });
+            }) as MarketStats;
         }
     }
 }

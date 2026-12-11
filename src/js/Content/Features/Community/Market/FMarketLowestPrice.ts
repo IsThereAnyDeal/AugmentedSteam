@@ -35,7 +35,7 @@ export default class FMarketLowestPrice extends Feature<CMarket> {
             }
             this.#tooltip = mount(MarketLowestPriceTooltip, {
                 target: document.body
-            });
+            }) as MarketLowestPriceTooltip;
         }
         return this.#tooltip;
     }

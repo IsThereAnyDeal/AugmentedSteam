@@ -14,9 +14,10 @@ export default class FConfirmDeleteComment extends Feature<Context> {
         return Settings.confirmdeletecomment;
     }
 
-    override async apply(): Promise<string|null> {
+    override async apply(): Promise<void> {
         if (!this.context.user.isSignedIn) {
-            return "Must be logged in";
+            this.message("Must be logged in");
+            return;
         }
 
         document.addEventListener("noDeletionConfirm", () => {
@@ -27,6 +28,5 @@ export default class FConfirmDeleteComment extends Feature<Context> {
             prompt: L(__deleteCommentPrompt),
             label: L(__update_dontShow)
         });
-        return null;
     }
 }

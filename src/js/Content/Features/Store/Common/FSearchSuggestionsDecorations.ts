@@ -97,7 +97,9 @@ export default class FSearchSuggestionsDecorations extends Feature<Context> {
                 const target = node.querySelector<HTMLElement>(SelectorMap.quicksearch.capsuleContainer);
                 if (target) {
                     target.style.position = "relative";
-                    this.#eaComponents.push(mount(EarlyAccessQuickSearchFlag, {target}));
+                    this.#eaComponents.push(
+                        mount(EarlyAccessQuickSearchFlag, {target}) as EarlyAccessQuickSearchFlag
+                    );
                 }
             }
         }

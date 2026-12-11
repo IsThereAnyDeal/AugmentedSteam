@@ -68,7 +68,7 @@ export default class FBackgroundPreviewLink extends Feature<CMarket> {
                 profileUrl: this.context.user.profileUrl,
                 background: "/economy/image/"+url
             }
-        });
+        }) as self_;
         this.message("Mounted");
     }
 }

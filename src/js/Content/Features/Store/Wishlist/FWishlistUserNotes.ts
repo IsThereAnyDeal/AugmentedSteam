@@ -7,7 +7,6 @@ import {mount, tick, unmount} from "svelte";
 
 export default class FWishlistUserNotes extends Feature<CWishlist> {
 
-    #notes: UserNotes|undefined;
     #components: UserNote[] = [];
 
     override async isEnabled(): Promise<boolean> {
@@ -15,14 +14,14 @@ export default class FWishlistUserNotes extends Feature<CWishlist> {
     }
 
     override async apply(): Promise<void> {
-        this.#notes ??= new UserNotes();
+        const notes = new UserNotes()
 
         this.context.dom.onUpdate.subscribe(() => {
-            this.#addNotes();
+            this.#addNotes(notes);
         }, true);
     }
 
-    async #addNotes(): Promise<void> {
+    async #addNotes(notes: UserNotes): Promise<void> {
         const dom = this.context.dom.dom;
 
         for (let game of dom.gameList?.games ?? []) {
@@ -51,12 +50,12 @@ export default class FWishlistUserNotes extends Feature<CWishlist> {
                 mount(UserNote, {
                     target: targetNode,
                     props: {
-                        notes: this.#notes!,
+                        notes: notes,
                         appName,
                         appid: appid.number
                     }
-                })
-            );
+                }) as UserNote
+            )
         }
 
         await tick();

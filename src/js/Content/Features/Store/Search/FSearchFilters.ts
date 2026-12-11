@@ -36,7 +36,7 @@ export default class FSearchFilters extends Feature<CSearch> {
             anchor: rightColNode.firstElementChild ?? undefined,
             props: {
                 collapseName,
-                register: (enabled, filter) => this.#onFilterChange(enabled, filter)
+                register: (enabled: boolean, filter: FilterFn): void => this.#onFilterChange(enabled, filter)
             }
         });
 

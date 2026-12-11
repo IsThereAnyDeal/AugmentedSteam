@@ -17,6 +17,6 @@ export function getMenuNode(): self_ {
     menuComponent = mount(self_, {
         target: header.parentElement!,
         anchor: header.nextElementSibling ?? undefined
-    });
+    }) as self_;
     return menuComponent;
 }

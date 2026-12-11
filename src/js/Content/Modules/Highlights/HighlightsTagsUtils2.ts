@@ -230,7 +230,7 @@ export default class HighlightsTagsUtils2 {
             target,
             anchor,
             props: {options}
-        });
+        }) as Tags;
 
         this.tagsComponents.push(tags);
     }

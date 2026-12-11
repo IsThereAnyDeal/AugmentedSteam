@@ -46,7 +46,7 @@ export default class FCardMarketLinks extends Feature<CGameCard> {
         if (CommunityUtils.userIsOwner(this.context.user)) {
             const target = document.querySelector(".badge_content.gamecard_details");
             if (target) {
-                badgeCompletion = mount(BadgeCompletion, {target});
+                badgeCompletion = mount(BadgeCompletion, {target}) as BadgeCompletion;
             }
         }
 

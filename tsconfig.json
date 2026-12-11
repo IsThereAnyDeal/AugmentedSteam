@@ -16,7 +16,7 @@
 
         // Modules
         "module": "ES2020",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
 
         // Emit
         /**

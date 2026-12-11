@@ -77,7 +77,7 @@ export default class FBadgePageLink extends Feature<CMarket> {
                 gameAppId,
                 isFoil
             }
-        });
+        }) as self_;
         this.message("Mounted");
     }
 }
