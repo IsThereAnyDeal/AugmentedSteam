@@ -76,10 +76,14 @@
         }
 
         const success = orderbook.data.success ?? false;
+        if (!success) {
+            return null;
+        }
+
         const amtMinSellOrder = orderbook.data.data.amtMinSellOrder ?? null;
         const eCurrency = orderbook.data.data.eCurrency;
 
-        if (!success || !amtMinSellOrder || !eCurrency) {
+        if (!amtMinSellOrder || !eCurrency) {
             return null;
         }
 
@@ -93,11 +97,15 @@
         let fetched = false;
         for (const [sb, sf] of CardSuffixes) {
             const suffix = foil ? sf : sb;
-            price = await fetchCardPrices(marketHashName + suffix);
-            if (price) {
-                fetched = true;
-                uriPath += suffix;
-                break;
+            try {
+                price = await fetchCardPrices(marketHashName + suffix);
+                if (price) {
+                    fetched = true;
+                    uriPath += suffix;
+                    break;
+                }
+            } catch (e) {
+                console.error(e);
             }
         }
 
