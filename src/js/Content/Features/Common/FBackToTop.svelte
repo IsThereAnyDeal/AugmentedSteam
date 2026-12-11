@@ -2,11 +2,8 @@
     import {fade} from "svelte/transition";
     import {onMount} from "svelte";
 
-    interface Props {
-        target?: HTMLElement|Window;
-    }
-
-    let { target = window }: Props = $props();
+    let target: Window|HTMLElement = $state(window);
+    let scrollTop: number = $state(0);
 
     function onclick(): void {
         target.scroll({
@@ -16,11 +13,38 @@
         });
     }
 
-    let scrollTop: number = $state(0);
+    function onscroll(target: HTMLElement|Window) {
+        addEventListener("scroll", () => {
+            scrollTop = target instanceof HTMLElement ? target.scrollTop : target.scrollY;
+            console.log(scrollTop);
+        })
+    }
 
     onMount(() => {
-        target.addEventListener("scroll", () => {
-            scrollTop = target instanceof HTMLElement ? target.scrollTop : target.scrollY;
+        /*
+         * Steam can scroll different elements and we don't know which where.
+         * On legacy pages, they scroll window as one would expect,
+         * but for example wishlist scrolls #StoreTemplate.
+         * There's also #CommunityTemplate on community side of things, which I assume can scroll too.
+         *
+         * So I'm adding listeners to everything, assuming only one element will be scrollable, and hoping for the best.
+         */
+
+        window.addEventListener("scroll", () => {
+            scrollTop = window.scrollY;
+            target = window;
+        });
+
+        const storeTemplate = document.querySelector<HTMLElement>("#StoreTemplate");
+        storeTemplate?.addEventListener("scroll", () => {
+            scrollTop = storeTemplate.scrollTop;
+            target = storeTemplate;
+        });
+
+        const communityTemplate = document.querySelector<HTMLElement>("#CommunityTemplate");
+        communityTemplate?.addEventListener("scroll", () => {
+            scrollTop = communityTemplate.scrollTop;
+            target = communityTemplate;
         });
     });
 </script>

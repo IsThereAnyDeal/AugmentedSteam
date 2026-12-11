@@ -12,10 +12,7 @@ export default class FBackToTop extends Feature<Context> {
 
     override async apply(): Promise<void> {
         mount(self_, {
-            target: document.body,
-            props: {
-                target: document.querySelector<HTMLElement>("#StoreTemplate,#CommunityTemplate") ?? undefined
-            }
+            target: document.body
         });
     }
 }
