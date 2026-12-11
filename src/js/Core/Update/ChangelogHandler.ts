@@ -12,12 +12,14 @@ export default class ChangelogHandler {
 
         if (currentVersion.isAfter(lastVersion) && Settings.version_show) {
             const changelog = mount(Changelog, {
-                            target: document.body,
-                            props: {lastVersion}
-                        });
-            changelog.$on("close", () => {
-                Settings.version = Info.version;
-                unmount(changelog)
+                target: document.body,
+                props: {
+                    lastVersion,
+                    onclose: () => {
+                        Settings.version = Info.version;
+                        unmount(changelog)
+                    }
+                }
             });
         } else {
             // overwrite default setting for new installs, or if user has changelogs off
