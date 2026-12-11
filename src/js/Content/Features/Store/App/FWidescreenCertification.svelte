@@ -33,9 +33,9 @@
 
 
 {#snippet rating(value: string, imgPrefix: string, typeName: string)}
-    {@const [level, string] = levelMap[value] ?? [null, null]}
+    {@const [level, string] = levelMap[value as keyof typeof levelMap] ?? [null, null]}
 
-    {#if level}
+    {#if level && string}
         {@const title = L(string, {type: typeName})}
         <div>
             <img src={ExtensionResources.getURL(`img/wsgf/${imgPrefix}-${level}.png`)} {title} alt={title} />

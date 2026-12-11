@@ -6,7 +6,7 @@
 
     let { appid, rank }: Props = $props();
 
-    let node: HTMLElement = $state();
+    let node = $state() as HTMLElement;
 
     export function isConnected(): boolean {
         return node.isConnected;
@@ -30,8 +30,9 @@
         justify-content: flex-end;
         text-align: right;
         transition: color 200ms;
-    }
-    :global(div:hover) > div {
-        color: #b2b8bd;
+
+        :global(div:hover) > & {
+            color: #b2b8bd;
+        }
     }
 </style>

@@ -13,7 +13,7 @@
         close: void
     }>();
 
-    let promise: Promise<TLocale> = $state();
+    let promise: Promise<TLocale> = $state(new Promise(() => {}));
 
     interface Props {
         react: boolean;
@@ -60,23 +60,21 @@
 </script>
 
 
-{#if promise}
-    {#await promise then locale}
-        <Warning {react} on:close={handleClose} on:hide={() => dispatch("close")}>
-            {str__usingLanguage(locale)}
+{#await promise then locale}
+    <Warning {react} on:close={handleClose} on:hide={() => dispatch("close")}>
+        {str__usingLanguage(locale)}
 
-            {#if react}
-                <button type="button" onclick={handleSetLanguage}>
-                    {str__usingLanguageReturn(locale)}
-                </button>
-            {:else}
-                <button type="button" onclick={preventDefault(resetLanguageCode)}>
-                    {str__usingLanguageReturn(locale)}
-                </button>
-            {/if}
-        </Warning>
-    {/await}
-{/if}
+        {#if react}
+            <button type="button" onclick={handleSetLanguage}>
+                {str__usingLanguageReturn(locale)}
+            </button>
+        {:else}
+            <button type="button" onclick={preventDefault(resetLanguageCode)}>
+                {str__usingLanguageReturn(locale)}
+            </button>
+        {/if}
+    </Warning>
+{/await}
 
 
 <style>

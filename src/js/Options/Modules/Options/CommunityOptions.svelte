@@ -176,5 +176,6 @@
 
     <h3>{L(__options_friendActivity)}</h3>
     <Toggle bind:value={Settings.replacecommunityhublinks}>{L(__options_replacecommunityhublinks)}</Toggle>
-    <Toggle bind:value={Settings.hideannouncementcomments}>{L(__options_hideannouncementcomments)}</Toggle>
+    <Toggle value={Settings.hideannouncementcomments ?? false}
+            ontoggle={(value) => Settings.hideannouncementcomments = value}>{L(__options_hideannouncementcomments)}</Toggle>
 </Section>

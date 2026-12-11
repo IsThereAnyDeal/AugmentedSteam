@@ -18,7 +18,7 @@
 
     let { react, page }: Props = $props();
 
-    let host: string = $state();
+    let host: string = $state("");
     run(() => {
         switch(page) {
               case "store": host = "store.steampowered.com"; break;
