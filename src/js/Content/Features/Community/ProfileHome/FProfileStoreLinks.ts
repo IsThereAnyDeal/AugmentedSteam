@@ -19,7 +19,7 @@ export default class FProfileStoreLinks extends Feature<CProfileHome> {
             a.style.fontSize = "10px";
             a.href = node.href
                 .replace("https://steamcommunity.com", "https://store.steampowered.com")
-                .replace(/(\/app\/\d+).+/, "$1");
+                .replace(/(\/app\/\d+).*/, "$1");
 
             node.insertAdjacentElement("afterend", a);
             node.insertAdjacentElement("afterend", br);
