@@ -26,3 +26,11 @@
         -->{#if !full}+{/if}
     </div>
 {/if}
+
+
+<style>
+    div {
+        margin-left: 12px;
+        margin-top: 6px;
+    }
+</style>

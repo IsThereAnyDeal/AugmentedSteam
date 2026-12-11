@@ -84,6 +84,7 @@ export const __apppageSections = "apppageSections";
 export const __website = "website";
 export const __games = "games";
 export const __badgeCompletionCost = "badgeCompletionCost";
+export const __badge_searchInMarket = "badge_searchInMarket";
 export const __loading = "loading";
 export const __selling = "selling";
 export const __saving = "saving";

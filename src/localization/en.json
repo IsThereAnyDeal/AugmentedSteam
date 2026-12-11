@@ -89,6 +89,9 @@
     "website": "Website",
     "games": "Games",
     "badge_completion_cost": "Cost of completing badge: __cost__",
+    "badge": {
+        "search_in_market": "Search in market"
+    },
     "loading": "Loading...",
     "selling": "Selling...",
     "saving": "Saving...",

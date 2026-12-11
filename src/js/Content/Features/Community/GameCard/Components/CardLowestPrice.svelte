@@ -1,171 +1,72 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
-    import {__error, __loadCardPrice, __loading, __lowestPrice, __retry, __toomanyrequests} from "@Strings/_strings";
-    import RequestData from "@Content/Modules/Data/RequestData";
+    import {__badge_searchInMarket, __loading, __lowestPrice} from "@Strings/_strings";
     import {onMount} from "svelte";
-    import SessionCacheApiFacade from "@Content/Facades/SessionCacheApiFacade";
-    import Errors from "@Core/Errors/Errors";
     import Price from "@Content/Modules/Currency/Price";
-    import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
-
-    interface TCacheData {
-        price: string,
-        url: string
-    }
-    const CachePrefix = "market:card";
-    const CardSuffixes = [
-        ["", " (Foil)"],
-        [" (Trading Card)", " (Foil Trading Card)"]
-    ] as const;
+    import type {TMarketSearchAsset} from "@Content/Features/Community/GameCard/FCardMarketLinks";
 
     interface Props {
-        appid: number;
-        cardName: string;
-        foil: boolean;
-        onprice: (price: Price) => void;
+        appid: number,
+        cardName: string,
+        foil: boolean,
+        assets: Promise<TMarketSearchAsset[]|null>
+        onprice: (price: Price) => void
     }
 
     let {
         appid,
         cardName,
         foil,
+        assets,
         onprice
     }: Props = $props();
 
-    // svelte-ignore state_referenced_locally
-    const marketHashName = `${appid}-${cardName}`;
+    let promise: Promise<void> = $state(new Promise(() => {}));
 
-    // svelte-ignore state_referenced_locally
-    const cacheName = marketHashName + (foil ? "-foil" : "");
-
-    // svelte-ignore state_referenced_locally
-    let uriPath: string = $state(`${appid}-${encodeURIComponent(cardName)}`);
-    let promise: Promise<Price|null>|null = $state(null);
-
-    async function loadFromCache(): Promise<Price|null> {
-        const cached = await SessionCacheApiFacade.get<TCacheData|null>(CachePrefix, cacheName);
-        if (cached) {
-            uriPath = cached.url;
-
-            if (cached.price) {
-                const price = Price.parseFromString(cached.price);
-                if (price) {
-                    onprice(price);
-                    return price;
-                }
-            }
-        }
-        return null;
-    }
-
-    async function fetchCardPrices(marketHashName: string): Promise<Price|null> {
-        let orderbook;
-        try {
-            orderbook = await RequestData.getJson<{
-                data: {
-                    success: boolean,
-                    data: {
-                        amtMinSellOrder: number,
-                        eCurrency: number
-                    }
-                }
-            }>(`https://steamcommunity.com/market/orderbook?q=Load&qp=${encodeURIComponent(JSON.stringify([753, marketHashName]))}`);
-        } catch(e) {
-            console.error(e);
-            throw e;
-        }
-
-        const success = orderbook.data.success ?? false;
-        if (!success) {
-            return null;
-        }
-
-        const amtMinSellOrder = orderbook.data.data.amtMinSellOrder ?? null;
-        const eCurrency = orderbook.data.data.eCurrency;
-
-        if (!amtMinSellOrder || !eCurrency) {
-            return null;
-        }
-
-        const price = Number(amtMinSellOrder*0.01);
-        const currencyCode = CurrencyManager.currencyIdToCode(eCurrency);
-        return new Price(price, currencyCode);
-    }
-
-    async function loadMarketCardPrice(): Promise<Price|null> {
-        let price: Price|null = null;
-        let fetched = false;
-        for (const [sb, sf] of CardSuffixes) {
-            const suffix = foil ? sf : sb;
-            try {
-                price = await fetchCardPrices(marketHashName + suffix);
-                if (price) {
-                    fetched = true;
-                    uriPath += suffix;
-                    break;
-                }
-            } catch (e) {
-                console.error(e);
-            }
-        }
-
-        // Apply default suffix
-        if (!fetched) {
-            uriPath += CardSuffixes[0][foil ? 1 : 0];
-        }
-
-        if (price) {
-            await SessionCacheApiFacade.set(CachePrefix, cacheName, {
-                url: uriPath,
-                price: price.toString()
-            });
-        }
-
-        return price;
-    }
-
-    function load(): void {
-        promise = (async () => {
-            const price = await loadMarketCardPrice();
-            if (price) {
-                onprice(price);
-            }
-            return price;
-        })();
-    }
+    let price: Price|null = $state(null);
+    let uriPath: string|null = $state(null);
 
     onMount(() => {
-        loadFromCache().then(price => {
-            if (price) {
-                promise = Promise.resolve(price);
+        promise = (async () => {
+            const assetList = await assets;
+            if (assetList) {
+                for (const asset of assetList) {
+                    if (foil != asset.strHash.includes("Foil")) {
+                        continue;
+                    }
+
+                    if ([
+                        asset.asset_description.market_name,
+                        asset.asset_description.market_name.replace(/\s+\(.+\)/, "") // remove suffixes like (Trading Card) or (Foil)
+                    ].includes(cardName)) {
+                        uriPath = encodeURIComponent(asset.strHash);
+                        const parsed = Price.parseFromString(asset.strMinSellSubtotal);
+                        if (parsed) {
+                            price = parsed
+                            onprice(price);
+                        }
+                    }
+                }
             }
-        });
+        })();
     })
 </script>
 
 
 <span>
-    {#if !promise}
-        <button type="button" onclick={load}>
-            {L(__loadCardPrice)}
-        </button>
-    {:else}
-        {#await promise}
-            {L(__loading)}
-        {:then price}
+    {#await promise}
+        {L(__loading)}
+    {:then _}
+        {#if uriPath}
             <a href="https://steamcommunity.com/market/listings/753/{uriPath}">{L(__lowestPrice)}</a>
             {price?.toString() ?? "N/A"}
-        {:catch e}
-            <button type="button" onclick={load}>
-                {#if e instanceof Errors.HTTPError && e.code === 429}
-                    {L(__toomanyrequests)}
-                {:else}
-                    {L(__error)}
-                {/if}
-                ({L(__retry)})
-            </button>
-        {/await}
-    {/if}
+        {:else}
+            <a href="https://steamcommunity.com/market/search?category_item_class=item_class_5&category_item_class=item_class_2&category_Game=app_{appid}&appid=753&q={cardName}&sort=4&dir=2"
+               target="_blank">
+            {L(__badge_searchInMarket)}
+        </a>
+        {/if}
+    {/await}
 </span>
 
 
@@ -180,20 +81,6 @@
     a {
         padding: 0 2px;
         margin-top: 2px;
-
-        &:hover {
-            text-decoration: underline;
-        }
-    }
-
-    button {
-        display: inline;
-        text-align: right;
-        background: transparent;
-        border: 0;
-        outline: 0;
-        color: white;
-        cursor: pointer;
 
         &:hover {
             text-decoration: underline;
