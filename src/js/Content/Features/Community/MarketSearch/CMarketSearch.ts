@@ -1,9 +1,9 @@
 import ContextType from "@Content/Modules/Context/ContextType";
-import CCommunityBase from "../CCommunityBase";
+import CBase from "@Content/Features/Common/CBase";
 import FHighlightMarketItems from "./FHighlightMarketItems";
 import type {ContextParams} from "@Content/Modules/Context/Context";
 
-export default class CMarketSearch extends CCommunityBase {
+export default class CMarketSearch extends CBase {
 
     constructor(params: ContextParams) {
 

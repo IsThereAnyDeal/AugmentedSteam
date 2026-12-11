@@ -3,7 +3,9 @@
  * @match *://steamcommunity.com/market/search[/*]
  */
 
-import CommunityPage from "../../CommunityPage";
+import ReactPage from "@Content/Features/ReactPage";
 import CMarketSearch from "./CMarketSearch";
 
-(new CommunityPage(CMarketSearch)).run();
+(new ReactPage(CMarketSearch))
+    .hydration()
+    .then(page => page.run());

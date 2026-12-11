@@ -19,17 +19,18 @@ export default class InventoryApi extends Api implements MessageHandlerInterface
         super("https://steamcommunity.com/");
     }
 
-    private async loadInventory(contextId: number) {
-        const login = await LocalStorage.get("login");
+    private async loadInventory(contextId: number, pageSteamId?: string) {
+        // React pages don't store the login, so prefer the ID of the user from the page
+        const steamId = pageSteamId || (await LocalStorage.get("login"))?.steamId;
 
-        if (!login || !login.steamId) {
+        if (!steamId) {
             console.warn("Must be signed in to access Inventory");
             return null;
         }
 
         let data: InventoryData|null = null;
 
-        let url = new URL(`/inventory/${login.steamId}/753/${contextId}`, "https://steamcommunity.com/");
+        let url = new URL(`/inventory/${steamId}/753/${contextId}`, "https://steamcommunity.com/");
         url.searchParams.set("l", "english");
         url.searchParams.set("count", "2000");
 
@@ -80,8 +81,8 @@ export default class InventoryApi extends Api implements MessageHandlerInterface
         return data;
     }
 
-    private async fetchItems() {
-        const data = await this.loadInventory(ContextId.CommunityItems);
+    private async fetchItems(steamId?: string) {
+        const data = await this.loadInventory(ContextId.CommunityItems, steamId);
         if (!data) {
             return null;
         }
@@ -89,10 +90,10 @@ export default class InventoryApi extends Api implements MessageHandlerInterface
         return data.descriptions.map(item => item.market_hash_name);
     }
 
-    private async hasItem(hashes: string[]): Promise<HasItemResponse> {
+    private async hasItem(hashes: string[], steamId?: string): Promise<HasItemResponse> {
         const isExpired = await IndexedDB.isStoreExpired("items");
         if (isExpired) {
-            let data = await this.fetchItems();
+            let data = await this.fetchItems(steamId);
             if (data === null) {
                 await IndexedDB.clear("items");
             } else {
@@ -108,7 +109,7 @@ export default class InventoryApi extends Api implements MessageHandlerInterface
 
         switch(message.action) {
             case EAction.Inventory_HasItem:
-                return this.hasItem(message.params.hashes);
+                return this.hasItem(message.params.hashes, message.params.steamId);
         }
 
         return Unrecognized;
