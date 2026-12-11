@@ -26,6 +26,7 @@
          * On legacy pages, they scroll window as one would expect,
          * but for example wishlist scrolls #StoreTemplate.
          * There's also #CommunityTemplate on community side of things, which I assume can scroll too.
+         * On Year in review page (https://store.steampowered.com/yearinreview/) the scrollable element is .responsive_page_frame.
          *
          * So I'm adding listeners to everything, assuming only one element will be scrollable, and hoping for the best.
          */
@@ -35,16 +36,10 @@
             target = window;
         });
 
-        const storeTemplate = document.querySelector<HTMLElement>("#StoreTemplate");
-        storeTemplate?.addEventListener("scroll", () => {
-            scrollTop = storeTemplate.scrollTop;
-            target = storeTemplate;
-        });
-
-        const communityTemplate = document.querySelector<HTMLElement>("#CommunityTemplate");
-        communityTemplate?.addEventListener("scroll", () => {
-            scrollTop = communityTemplate.scrollTop;
-            target = communityTemplate;
+        const page = document.querySelector<HTMLElement>("#StoreTemplate,#CommunityTemplate,.responsive_page_frame");
+        page?.addEventListener("scroll", () => {
+            scrollTop = page.scrollTop;
+            target = page;
         });
     });
 </script>
