@@ -1,5 +1,6 @@
 {
     "include": ["src/**/*", "config/**/*"],
+    "exclude": ["src/scriptlets/**/*", "src/js/Core/Protobufs/Compiled/**/*"],
     "compilerOptions": {
         "target": "ES2021",
         "resolveJsonModule": true,
@@ -30,9 +31,6 @@
         enable source maps by default.
         */
         "sourceMap": true,
-
-        // JavaScript Support
-        "allowJs": true, // TODO Remove once fully migrated
 
         // Interop Constraints
         "esModuleInterop": true,
