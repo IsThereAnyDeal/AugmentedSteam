@@ -1,7 +1,8 @@
 import Context from "@Content/Modules/Context/Context";
-import {bootstrapLegacy, features} from "@Content/bootstrap";
+import {bootstrapLegacy, bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import communityFeatures from "@Content/Features/Community/communityFeatures";
+import SelectorMap from "@Content/SelectorMap";
 
 export class CCommunityBase extends Context {}
 
@@ -26,7 +27,10 @@ export class CCommunityBase extends Context {}
  * @exclude *://steamcommunity.com/tradingcards/boostercreator
  */
 export async function run(): Promise<void> {
-    const params = await bootstrapLegacy();
+    const isReact = document.querySelector(SelectorMap.global.isReact) !== null;
+    const params = isReact
+        ? await bootstrapReact()
+        : await bootstrapLegacy();
     const context = new CCommunityBase(params);
 
     await features(context, [

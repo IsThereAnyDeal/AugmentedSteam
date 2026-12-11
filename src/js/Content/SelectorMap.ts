@@ -1,5 +1,14 @@
 
 const map = {
+    global: {
+        isReact: "#StoreTemplate,#CommunityTemplate",
+        header: "#global_header" // legacy
+            + ",#StoreTemplate header" // react store
+            + ",#CommunityTemplate header" // react community
+            + ",header._7urhuKLYiUk-", // workshop
+        menuTarget: "header nav + div" // react
+            + ",#global_action_menu"   // legacy
+    },
     quicksearch: {
         container:
             ".O2jUvAs3OiU- ._6udfJIcyaRc-" // generic store

@@ -1,7 +1,8 @@
 import Context from "@Content/Modules/Context/Context";
-import {bootstrapLegacy, features} from "@Content/bootstrap";
+import {bootstrapLegacy, bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import storeFeatures from "@Content/Features/Store/storeFeatures";
+import SelectorMap from "@Content/SelectorMap";
 
 export default class CStoreBase extends Context {}
 
@@ -37,7 +38,10 @@ export default class CStoreBase extends Context {}
  * @exclude *://*.steampowered.com/cart[/*]
  */
 export async function run(): Promise<void> {
-    const params = await bootstrapLegacy();
+    const isReact = document.querySelector(SelectorMap.global.isReact) !== null;
+    const params = isReact
+        ? await bootstrapReact()
+        : await bootstrapLegacy();
     const context = new CStoreBase(params);
 
     await features(context, [

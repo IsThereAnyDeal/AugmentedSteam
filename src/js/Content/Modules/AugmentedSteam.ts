@@ -1,45 +1,41 @@
 import AugmentedSteamMenu from "@Content/Modules/Widgets/AugmentedSteam/AugmentedSteamMenu.svelte";
 import CacheApiFacade from "@Content/Facades/CacheApiFacade";
-import Language from "@Core/Localization/Language";
 import type UserInterface from "@Core/User/UserInterface";
 import DynamicStore from "@Content/Modules/Data/DynamicStore";
 import LocalStorage from "@Core/Storage/LocalStorage";
 import {mount} from "svelte";
+import SelectorMap from "@Content/SelectorMap";
 
 export default class AugmentedSteam {
 
-    private readonly language: Language;
-    private readonly user: UserInterface;
-    private readonly react: boolean;
+    readonly #user: UserInterface;
 
     constructor(
-        language: Language|null,
-        user: UserInterface,
-        react: boolean
+        user: UserInterface
     ) {
-        this.language = language ?? new Language("english");
-        this.user = user;
-        this.react = react;
+        this.#user = user;
     }
 
-    private addMenu(): void {
-        const target = document.querySelector(this.react
-            ? "header nav + div"
-            : "#global_action_menu"
-        )!;
+    #addMenu(): void {
+        const target = document.querySelector(SelectorMap.global.menuTarget);
+
+        if (!target) {
+            console.error("Failed to mount menu");
+            return;
+        }
 
         mount(AugmentedSteamMenu, {
             target,
             anchor: target.firstElementChild!,
             props: {
-                user: this.user
+                user: this.#user
             }
         });
     }
 
     async build(): Promise<void> {
 
-        const userId = this.user.steamId ?? "0";
+        const userId = this.#user.steamId ?? "0";
         const cachedUser = await LocalStorage.get("cachedUser");
 
         if (cachedUser !== userId) {
@@ -48,9 +44,9 @@ export default class AugmentedSteam {
             await LocalStorage.set("cachedUser", userId);
         }
 
-        this.addMenu();
+        this.#addMenu();
 
-        if (this.user.isSignedIn) {
+        if (this.#user.isSignedIn) {
             // TODO probably doesn't used on React pages?
             DynamicStore.invalidateCacheHandler();
         }
