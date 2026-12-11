@@ -159,6 +159,7 @@ export default async function(options) {
         outbase: srcDir,
         entryNames: "[ext]/[dir]/[name]",
         assetNames: "[dir]/[name]",
+        keepNames: true, // needed so we have proper feature names in overview modal
         bundle: true,
         minify: !options.dev,
         sourcemap: true,
