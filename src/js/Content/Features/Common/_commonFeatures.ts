@@ -5,16 +5,15 @@ import FAddRedeemLink from "@Content/Features/Common/FAddRedeemLink";
 import type Feature from "@Content/Modules/Context/Feature";
 import type Context from "@Content/Modules/Context/Context";
 import FDefaultCommunityTab from "@Content/Features/Common/FDefaultCommunityTab";
+import FLanguageRedirect from "@Content/Features/Common/FLanguageRedirect";
 
 export default function commonFeatures(): Array<typeof Feature<Context>> {
     return [
+        FLanguageRedirect,
         FBackToTop,
         FInstallSteamButton,
         FFocusSearchBox,
         FAddRedeemLink,
-        FDefaultCommunityTab,
-        // FIXME FEarlyAccess,
-        // FIXME FDisableLinkFilter,
-        // FIXME FKeepSSACheckboxState,
+        FDefaultCommunityTab
     ];
 }

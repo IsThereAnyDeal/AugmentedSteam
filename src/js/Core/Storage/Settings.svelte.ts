@@ -102,8 +102,7 @@ export interface SettingsSchema {
     showwishliststats: boolean,
     oneclickremovewl: boolean,
     user_notes_adapter: "synced_storage" | "idb",
-    showlanguagewarning: boolean,
-    showlanguagewarninglanguage: string,
+    auto_redirect_language: boolean,
     homepage_tab_selection:
         "remember"
         | "tab_newreleases_content_trigger"
@@ -303,8 +302,7 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     showwishliststats: true,
     oneclickremovewl: false,
     user_notes_adapter: "synced_storage",
-    showlanguagewarning: true,
-    showlanguagewarninglanguage: "english",
+    auto_redirect_language: false,
     homepage_tab_selection: "remember",
     send_age_info: true,
     removebroadcasts: false,

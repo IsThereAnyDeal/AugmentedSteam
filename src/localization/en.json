@@ -475,7 +475,7 @@
         "group": "Group",
         "friend_activity": "Friend Activity Feed",
         "group_links": "Options for links to 3rd party sites",
-        "show_languagewarning": "Show warning if browsing in a language other than",
+        "auto_redirect_language": "Automatically redirect Steam to native language (removes ?l= parameter from URL)",
         "homepage": "Homepage",
         "homepage_default_tab": "Default homepage tab",
         "homepage_default_tab_remember": "Remember Previous",

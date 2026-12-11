@@ -117,6 +117,8 @@ export default class SettingsMigration {
 
         if (oldVersion.isSameOrBefore("6.0.0")) {
             await storage.remove("profile_pinned_bg");
+            await storage.remove("showlanguagewarning");
+            await storage.remove("showlanguagewarninglanguage");
         }
     }
 }

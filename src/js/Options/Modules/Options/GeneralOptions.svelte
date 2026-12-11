@@ -1,7 +1,7 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
     import {
-        __hide,
+        __hide, __options_autoRedirectLanguage,
         __options_contextMenu,
         __options_disablelinkfilter,
         __options_general,
@@ -19,7 +19,6 @@
     import Select from "./Components/Select.svelte";
     import OptionGroup from "./Components/OptionGroup.svelte";
     import Settings from "@Core/Storage/Settings.svelte";
-    import LanguageWarningSetting from "@Options/Modules/Options/Settings/LanguageWarningSetting.svelte";
     import ContextMenuOptions from "@Options/Modules/Options/Settings/ContextMenuOptions.svelte";
 
     interface Props {
@@ -45,7 +44,7 @@
     </OptionGroup>
 
     <OptionGroup>
-        <LanguageWarningSetting />
+        <Toggle bind:value={Settings.auto_redirect_language}>{L(__options_autoRedirectLanguage)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>
