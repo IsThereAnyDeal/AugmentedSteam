@@ -24,7 +24,10 @@ export default class FStorefrontEarlyAccess extends Feature<CStoreFront> {
         const appids: Set<number> = new Set();
         for (const group of nodes) {
             for (const node of group) {
-                appids.add(Number(node.dataset.dsAppid));
+                const appidNum = Number(node.dataset.dsAppid);
+                if (!Number.isNaN(appidNum)) {
+                    appids.add(appidNum);
+                }
             }
         }
         if (appids.size === 0) {

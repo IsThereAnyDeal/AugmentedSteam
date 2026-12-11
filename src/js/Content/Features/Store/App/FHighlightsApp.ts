@@ -7,7 +7,6 @@ import HighlightsTagsUtils2, {
 import type CApp from "@Content/Features/Store/App/CApp";
 import GameId from "@Core/GameId/GameId";
 import AppId from "@Core/GameId/AppId";
-import {tick} from "svelte";
 
 export default class FHighlightsApp extends Feature<CApp> {
 
@@ -64,9 +63,9 @@ export default class FHighlightsApp extends Feature<CApp> {
             return;
         }
 
-        const {h, t} = setup.get(appid.string)!;
-        this.#highlighter.highlight(h, EHighlightStyle.Color, appHubName!);
-        this.#highlighter.tags(t, appHubName!);
+        const state = setup.get(appid.string)!;
+        this.#highlighter.highlight(state?.h, EHighlightStyle.Color, appHubName!);
+        this.#highlighter.tags(state?.t, appHubName!);
     }
 
     #highlightDlcs(setup: HighlightMap, dlcNodeMap: Array<[GameId, HTMLElement]>) {
