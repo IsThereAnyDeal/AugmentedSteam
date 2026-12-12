@@ -652,7 +652,12 @@
         "total_time": "total time",
         "in_collection": "in collection",
         "played": "played",
-        "never_played": "never played"
+        "never_played": "never played",
+        "coming_soon": "Coming soon",
+        "release": "Release: __date__",
+        "demo": "Demo",
+        "free": "Free",
+        "reviews_summary": "__percent__% of __count__"
     },
     "user_note": {
         "add": "Add a note",
