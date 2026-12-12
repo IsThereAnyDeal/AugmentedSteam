@@ -133,6 +133,7 @@ export interface SettingsSchema {
         | "guides"
         | "reviews",
     showallstats: boolean,
+    followed_games_info: boolean,
     replacecommunityhublinks: boolean,
     hideannouncementcomments: boolean | null,
     showachinstore: boolean,
@@ -317,6 +318,7 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     quickinv_diff: -0.01,
     community_default_tab: "",
     showallstats: true,
+    followed_games_info: true,
     replacecommunityhublinks: false,
     hideannouncementcomments: null,
     showachinstore: true,
