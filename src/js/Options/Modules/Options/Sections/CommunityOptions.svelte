@@ -35,6 +35,7 @@
         __options_screenshots,
         __options_show1clickgoo,
         __options_showallstats,
+        __options_followedGamesInfo,
         __options_showCustomThemes,
         __options_showlowestmarketprice,
         __options_showWishlistCount,
@@ -92,6 +93,7 @@
 
     <OptionGroup>
         <Toggle bind:value={Settings.showallstats}>{L(__options_showallstats)}</Toggle>
+        <Toggle bind:value={Settings.followed_games_info}>{L(__options_followedGamesInfo)}</Toggle>
         <Toggle bind:value={Settings.steamcardexchange}>{L(__options_steamcardexchange)}</Toggle>
         <Toggle bind:value={Settings.wlbuttoncommunityapp}>{L(__options_wlbuttoncommunityapp)}</Toggle>
         <Toggle bind:value={Settings.confirmdeletecomment}>{L(__options_confirmdeletecomment)}</Toggle>

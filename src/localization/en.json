@@ -441,6 +441,7 @@
         "waitlist": "Items in your ITAD Waitlist",
         "show_players_info": "Show player count information",
         "showallstats": "Show playtime stats on \"All Games\" page",
+        "followed_games_info": "Show price, reviews and release date on \"Followed\" games page",
         "lowestprice_onwishlist": "Show when hovering over wishlist items",
         "profile_steamid": "Show a link to view SteamIDs",
         "lowestprice": "Show on app pages",
