@@ -22,9 +22,11 @@ export default class FBrowseWorkshops extends Feature<CWorkshop> {
             const tab = a.closest<HTMLElement>(".browseOption")!;
             tab.onclick = null;
 
-            tab.addEventListener("click", () => {
+            tab.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
                 this.#changeTab(tab, a);
-            });
+            }, true);
         }
     }
 
