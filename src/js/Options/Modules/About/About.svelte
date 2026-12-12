@@ -3,9 +3,11 @@
         __about,
         __acknowledgements,
         __helpTranslate,
+        __options_about_andEveryoneWho,
+        __options_about_contributed,
+        __options_about_specialThanks,
         __options_aboutDesc,
         __options_aboutDescLinks,
-        __options_contributors,
         __options_lang_brazilian,
         __options_lang_bulgarian,
         __options_lang_czech,
@@ -35,7 +37,6 @@
         __options_lang_ukrainian,
         __options_lang_vietnamese,
         __options_maintainers,
-        __options_withHelpOf,
         __originalAuthors,
         __translation,
         __viewAll,
@@ -46,8 +47,17 @@
     import DOMPurify from "dompurify";
     import Config from "config";
     import untypedContributors from "@Strings/../_contributors.json";
+    import Section from "@Options/Modules/Options/Components/Section.svelte";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     const Contributors: Record<string, string[]> = untypedContributors;
+
+    interface Props {
+        observer: IntersectionObserver,
+        selected: string
+    }
+
+    let { observer, selected }: Props = $props();
 
     let localeMap: Array<[string, string]> = $state([
         ["bg", __options_lang_bulgarian],
@@ -93,30 +103,42 @@
 </script>
 
 
+<Sidebar setup={[
+    ["about", L(__about)],
+    ["maintainers", L(__options_maintainers)],
+    ["thanks", L(__options_about_specialThanks)],
+    ["translations", L(__translation)],
+    ["ack", L(__acknowledgements)],
+    ["original", L(__originalAuthors)]
+]} {selected} />
+
 <div>
-    <div class="section">
-        <h1>{L(__about)}</h1>
+    <Section title={L(__about)} {observer} id="about">
         <p>{L(__options_aboutDesc)}</p>
         <p>{@html DOMPurify.sanitize(L(__options_aboutDescLinks, {
-                "website": `<a href="${Config.PublicHost}">${L(__website).toLowerCase()}</a>`,
-                "discord": `<a href="${Config.ITADDiscord}">Discord</a>`
+                website: `<a href="${Config.PublicHost}">${L(__website).toLowerCase()}</a>`,
+                discord: `<a href="${Config.ITADDiscord}">Discord</a>`
             }))}</p>
-    </div>
+    </Section>
 
-    <div class="section">
-        <h1>{L(__options_maintainers)}</h1>
-        <div>
-            <a href="https://github.com/tfedor">Tomáš Fedor</a>,
-            <a href="https://steamcommunity.com/id/candela97/">Candela97</a>,
-            <a href="https://steamcommunity.com/id/makko2305/">MxtOUT</a>,
-            {@html DOMPurify.sanitize(L(__options_withHelpOf, {
-                "contributors": `<a href="https://github.com/IsThereAnyDeal/AugmentedSteam/graphs/contributors">${L(__options_contributors)}</a>`
-            }))}
-        </div>
-    </div>
+    <Section title={L(__options_maintainers)} {observer} id="maintainers">
+        <a href="https://github.com/tfedor">Tomáš Fedor</a>
+    </Section>
 
-    <div class="section">
-        <h1 class="translation">{L(__translation)}</h1>
+    <Section title={L(__options_about_specialThanks)} {observer} id="thanks">
+        <ul>
+            <li>przemo20</li>
+            <li><a href="https://steamcommunity.com/id/candela97/">Candela97</a></li>
+            <li><a href="https://steamcommunity.com/id/makko2305/">MxtOUT</a></li>
+            <li>
+                {@html DOMPurify.sanitize(L(__options_about_andEveryoneWho, {
+                    contributed: `<a href="https://github.com/IsThereAnyDeal/AugmentedSteam/graphs/contributors">${L(__options_about_contributed)}</a>`
+                }))}
+            </li>
+        </ul>
+    </Section>
+
+    <Section title={L(__translation)} {observer} id="translations">
         <a target="blank" href="https://poeditor.com/join/project/yGk0CFH2Uu">{L(__helpTranslate)}</a>
 
         {#each localeMap as [lang, locale]}
@@ -134,20 +156,18 @@
                 {/if}
             </div>
         {/each}
-    </div>
+    </Section>
 
-    <div class="section">
-        <h1>{L(__acknowledgements)}</h1>
+    <Section title={L(__acknowledgements)} {observer} id="ack">
         <ul>
             <li>gekkedev <a href="https://github.com/gekkedev/SteamSupportInfoLeaker">SteamSupportInfoLeaker</a></li>
             <li><a href="https://www.svgrepo.com/svg/5133/save">Save SVG Vector</a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
             <li><a href="https://www.flaticon.com/free-icon/linux_121147">Icon</a> made by <a href="https://www.flaticon.com/authors/freepik" title="Freepik">Freepik</a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com</a></li>
             <li><a href="https://fontawesome.com">FontAwesome</a></li>
         </ul>
-    </div>
+    </Section>
 
-    <div class="section">
-        <h1>{L(__originalAuthors)}</h1>
+    <Section title={L(__originalAuthors)} {observer} id="original">
         <ul>
             <li>Jason Shackles <a href="https://steamcommunity.com/profiles/76561198040672342" id="jshackles_steam">jshackles</a></li>
             <li>Dan C. <a href="https://steamcommunity.com/profiles/76561198012785113" id="JoiNNN_steam">JoiNNN</a></li>
@@ -158,16 +178,11 @@
                 </div>
             </li>
         </ul>
-    </div>
+    </Section>
 </div>
 
 
 <style>
-    .section {
-        margin-bottom: 50px;
-    }
-
-
     ul {
         margin: 0;
         padding: 0;
@@ -180,11 +195,6 @@
         margin: 0;
         padding: 0;
     }
-
-    .translation {
-        margin-bottom: 0;
-    }
-
 
     .lang {
         margin-top: 30px;

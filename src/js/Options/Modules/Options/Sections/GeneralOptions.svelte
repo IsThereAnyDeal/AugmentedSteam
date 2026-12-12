@@ -14,11 +14,11 @@
         __show,
         __showProgressbar,
     } from "@Strings/_strings";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import Select from "./Components/Select.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
-    import Settings from "@Core/Storage/Settings.svelte";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import Select from "../Components/Select.svelte";
+    import OptionGroup from "../Components/OptionGroup.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
     import ContextMenuOptions from "@Options/Modules/Options/Settings/ContextMenuOptions.svelte";
 
     interface Props {

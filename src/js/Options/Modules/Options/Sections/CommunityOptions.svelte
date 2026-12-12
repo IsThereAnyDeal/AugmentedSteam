@@ -45,15 +45,15 @@
         __reviews,
         __workshop_workshop,
     } from "@Strings/_strings";
-    import Settings from "@Core/Storage/Settings.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import CustomLinks from "./Settings/CustomLinks.svelte";
-    import Select from "./Components/Select.svelte";
-    import HideSpamCommentsSettings from "./Settings/HideSpamCommentsSettings.svelte";
-    import SubOptions from "./Components/SubOptions.svelte";
-    import QuickSellSettings from "./Settings/QuickSellSettings.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
+    import OptionGroup from "../Components/OptionGroup.svelte";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import CustomLinks from "../Settings/CustomLinks.svelte";
+    import Select from "../Components/Select.svelte";
+    import HideSpamCommentsSettings from "../Settings/HideSpamCommentsSettings.svelte";
+    import SubOptions from "../Components/SubOptions.svelte";
+    import QuickSellSettings from "../Settings/QuickSellSettings.svelte";
     import ProfileLink from "@Options/Modules/Options/Components/ProfileLink.svelte";
 
     interface Props {

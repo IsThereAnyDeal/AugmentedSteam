@@ -14,11 +14,11 @@
         __userNote_syncInfo_3,
         __userNote_syncOption,
     } from "@Strings/_strings";
-    import Settings from "@Core/Storage/Settings.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import ITADConnection from "./Settings/ITADConnection.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
+    import OptionGroup from "../Components/OptionGroup.svelte";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import ITADConnection from "../Settings/ITADConnection.svelte";
     import NotesSyncControls from "@Options/Modules/Options/Settings/NotesSyncControls.svelte";
     import ITADApiFacade from "@Content/Facades/ITADApiFacade";
     import SyncEvents from "@Options/Modules/Options/Settings/SyncEvents.svelte";

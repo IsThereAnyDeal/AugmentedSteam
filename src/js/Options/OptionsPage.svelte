@@ -8,19 +8,12 @@
     import "./options.css";
     import Changelog from "./Modules/Changelog/Changelog.svelte";
     import About from "./Modules/About/About.svelte";
-    import Sidebar from "./Modules/Sidebar.svelte";
-    import GeneralOptions from "./Modules/Options/GeneralOptions.svelte";
-    import StoreOptions from "./Modules/Options/StoreOptions.svelte";
-    import CommunityOptions from "./Modules/Options/CommunityOptions.svelte";
-    import PriceOptions from "./Modules/Options/PriceOptions.svelte";
-    import ITADOptions from "./Modules/Options/ITADOptions.svelte";
-    import AppPageOptions from "./Modules/Options/AppPageOptions.svelte";
-    import LLMOptions from "@Options/Modules/Options/LLMOptions.svelte";
+    import SettingsPage from "@Options/Modules/Options/SettingsPage.svelte";
 
     let initialLoad: Promise<void>|null = $state(null);
 
-    let page = $state("options");
-    let section: string = $state("");
+    let page = $state("");
+    let selected: string = $state("");
 
     // svelte-ignore non_reactive_update
     let observer: IntersectionObserver;
@@ -37,8 +30,7 @@
             for (const entry of entries) {
                 if (entry.isIntersecting && entry.intersectionRatio > ratio) {
                     ratio = entry.intersectionRatio;
-                    section = entry.target.id;
-
+                    selected = entry.target.id;
                 }
             }
         }, {
@@ -59,7 +51,7 @@
 
 {#if initialLoad}
     {#await initialLoad then _}
-        <Header bind:selected={page} />
+        <Header bind:page />
 
         <main>
             {#if page === "changelog"}
@@ -67,20 +59,9 @@
                     <Changelog />
                 </div>
             {:else if page === "about"}
-                <div>
-                    <About />
-                </div>
+                <About {observer} {selected} />
             {:else}
-                <div>
-                    <GeneralOptions {observer} id="general" />
-                    <StoreOptions {observer} id="store" />
-                    <AppPageOptions {observer} id="app" />
-                    <PriceOptions {observer} id="price" />
-                    <CommunityOptions {observer} id="community" />
-                    <ITADOptions {observer} id="itad" />
-                    <LLMOptions {observer} id="llm" />
-                </div>
-                <Sidebar selected={section} />
+                <SettingsPage {observer} {selected} />
             {/if}
         </main>
 
@@ -99,6 +80,7 @@
         padding-bottom: 200px;
         display: grid;
         grid-template-columns: 1fr 220px;
+        grid-template-areas: "main menu";
         gap: var(--spacing-4);
         align-items: flex-start;
     }

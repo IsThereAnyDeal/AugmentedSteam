@@ -9,13 +9,13 @@
         __options_regionalPrice,
         __price,
     } from "@Strings/_strings";
-    import Settings from "@Core/Storage/Settings.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import RegionSelect from "./Settings/RegionSelect.svelte";
-    import StoreList from "./Settings/StoreListSetting.svelte";
-    import OverridePriceSetting from "./Settings/OverridePriceSetting.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import RegionSelect from "../Settings/RegionSelect.svelte";
+    import StoreList from "../Settings/StoreListSetting.svelte";
+    import OverridePriceSetting from "../Settings/OverridePriceSetting.svelte";
+    import OptionGroup from "../Components/OptionGroup.svelte";
 
     interface Props {
         observer: IntersectionObserver,

@@ -36,12 +36,12 @@
         __tagShort,
         __wishlist,
     } from "@Strings/_strings";
-    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
-    import ColorToggle from "./Components/ColorToggle.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import Select from "./Components/Select.svelte";
+    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte.js";
+    import ColorToggle from "../Components/ColorToggle.svelte";
+    import OptionGroup from "../Components/OptionGroup.svelte";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import Select from "../Components/Select.svelte";
     import UserNotesAdapter from "@Content/Modules/UserNotes/UserNotesAdapter";
 
     interface Props {

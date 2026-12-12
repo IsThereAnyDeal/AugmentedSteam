@@ -6,10 +6,10 @@
         __options_ai_title,
         __options_showVaporlensSummary,
     } from "@Strings/_strings";
-    import Settings from "@Core/Storage/Settings.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import OptionGroup from "../Components/OptionGroup.svelte";
     import {slide} from "svelte/transition";
 
     interface Props {

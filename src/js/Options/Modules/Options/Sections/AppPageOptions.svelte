@@ -30,11 +30,11 @@
         __options_wsgf,
         __options_youtube,
     } from "@Strings/_strings";
-    import Settings from "@Core/Storage/Settings.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import CustomLinks from "./Settings/CustomLinks.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
+    import OptionGroup from "../Components/OptionGroup.svelte";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import CustomLinks from "../Settings/CustomLinks.svelte";
 
     interface Props {
         observer: IntersectionObserver,

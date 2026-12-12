@@ -534,8 +534,11 @@
         "add_to_waitlist": "Show \"Add to Waitlist\" dropdown on app pages",
         "collection_banner_not_owned": "Only show In Collection banner when I don't own the game on Steam",
         "maintainers": "Project Maintainers",
-        "with_help_of": "with a lot of help by our __contributors__",
-        "contributors": "wonderful contributors",
+        "about": {
+            "special_thanks": "Special Thanks",
+            "and_everyone_who": "and everyone who __contributed__",
+            "contributed": "contributed"
+        },
         "about_desc": "Augmented Steam is a fork of the Enhanced Steam extension.",
         "about_desc_links": "Visit the extension's __website__ or our __discord__ for more info.",
         "footer_fork": "a fork by IsThereAnyDeal",
