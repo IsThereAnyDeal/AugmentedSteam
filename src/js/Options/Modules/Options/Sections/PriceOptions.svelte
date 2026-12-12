@@ -16,17 +16,18 @@
     import StoreList from "../Settings/StoreListSetting.svelte";
     import OverridePriceSetting from "../Settings/OverridePriceSetting.svelte";
     import OptionGroup from "../Components/OptionGroup.svelte";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 </script>
 
 
-<Section title={L(__price)} {observer} {id}>
+<Section id="price" title={L(__price)} {sidebar} {observer}>
     <OptionGroup>
         <Toggle bind:value={Settings.restore_price_cut}>{L(__options_price_restorePriceCut)}</Toggle>
     </OptionGroup>

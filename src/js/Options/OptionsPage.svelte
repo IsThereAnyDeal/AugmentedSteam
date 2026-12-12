@@ -55,9 +55,7 @@
 
         <main>
             {#if page === "changelog"}
-                <div>
-                    <Changelog />
-                </div>
+                <Changelog {observer} {selected} />
             {:else if page === "about"}
                 <About {observer} {selected} />
             {:else}

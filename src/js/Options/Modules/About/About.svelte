@@ -59,6 +59,8 @@
 
     let { observer, selected }: Props = $props();
 
+    let sidebar = $state() as Sidebar;
+
     let localeMap: Array<[string, string]> = $state([
         ["bg", __options_lang_bulgarian],
         ["cs", __options_lang_czech],
@@ -103,17 +105,10 @@
 </script>
 
 
-<Sidebar setup={[
-    ["about", L(__about)],
-    ["maintainers", L(__options_maintainers)],
-    ["thanks", L(__options_about_specialThanks)],
-    ["translations", L(__translation)],
-    ["ack", L(__acknowledgements)],
-    ["original", L(__originalAuthors)]
-]} {selected} />
+<Sidebar bind:this={sidebar} {selected} />
 
 <div>
-    <Section title={L(__about)} {observer} id="about">
+    <Section title={L(__about)} {sidebar} {observer} id="about">
         <p>{L(__options_aboutDesc)}</p>
         <p>{@html DOMPurify.sanitize(L(__options_aboutDescLinks, {
                 website: `<a href="${Config.PublicHost}">${L(__website).toLowerCase()}</a>`,
@@ -121,11 +116,11 @@
             }))}</p>
     </Section>
 
-    <Section title={L(__options_maintainers)} {observer} id="maintainers">
+    <Section title={L(__options_maintainers)} {sidebar} {observer} id="maintainers">
         <a href="https://github.com/tfedor">Tomáš Fedor</a>
     </Section>
 
-    <Section title={L(__options_about_specialThanks)} {observer} id="thanks">
+    <Section title={L(__options_about_specialThanks)} {sidebar} {observer} id="thanks">
         <ul>
             <li>przemo20</li>
             <li><a href="https://steamcommunity.com/id/candela97/">Candela97</a></li>
@@ -138,7 +133,7 @@
         </ul>
     </Section>
 
-    <Section title={L(__translation)} {observer} id="translations">
+    <Section title={L(__translation)} {sidebar} {observer} id="translations">
         <a target="blank" href="https://poeditor.com/join/project/yGk0CFH2Uu">{L(__helpTranslate)}</a>
 
         {#each localeMap as [lang, locale]}
@@ -158,7 +153,7 @@
         {/each}
     </Section>
 
-    <Section title={L(__acknowledgements)} {observer} id="ack">
+    <Section title={L(__acknowledgements)} {sidebar} {observer} id="ack">
         <ul>
             <li>gekkedev <a href="https://github.com/gekkedev/SteamSupportInfoLeaker">SteamSupportInfoLeaker</a></li>
             <li><a href="https://www.svgrepo.com/svg/5133/save">Save SVG Vector</a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
@@ -167,7 +162,7 @@
         </ul>
     </Section>
 
-    <Section title={L(__originalAuthors)} {observer} id="original">
+    <Section title={L(__originalAuthors)} {sidebar} {observer} id="original">
         <ul>
             <li>Jason Shackles <a href="https://steamcommunity.com/profiles/76561198040672342" id="jshackles_steam">jshackles</a></li>
             <li>Dan C. <a href="https://steamcommunity.com/profiles/76561198012785113" id="JoiNNN_steam">JoiNNN</a></li>

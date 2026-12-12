@@ -20,17 +20,18 @@
     import OptionGroup from "../Components/OptionGroup.svelte";
     import Settings from "@Core/Storage/Settings.svelte.js";
     import ContextMenuOptions from "@Options/Modules/Options/Settings/ContextMenuOptions.svelte";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 </script>
 
 
-<Section title={L(__options_general)} {observer} {id}>
+<Section id="general" title={L(__options_general)} {sidebar} {observer}>
     <OptionGroup>
         <Toggle bind:value={Settings.show_progressbar}>{L(__showProgressbar)}</Toggle>
         <Toggle bind:value={Settings.version_show}>{L(__options_versionShow)}</Toggle>

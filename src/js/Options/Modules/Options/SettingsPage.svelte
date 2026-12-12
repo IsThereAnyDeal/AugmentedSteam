@@ -7,15 +7,6 @@
     import AppPageOptions from "@Options/Modules/Options/Sections/AppPageOptions.svelte";
     import StoreOptions from "@Options/Modules/Options/Sections/StoreOptions.svelte";
     import GeneralOptions from "@Options/Modules/Options/Sections/GeneralOptions.svelte";
-    import {
-        __community,
-        __options_ai_title,
-        __options_apppage,
-        __options_general,
-        __price,
-        __store
-    } from "@Strings/_strings";
-    import {L} from "@Core/Localization/Localization";
 
     interface Props {
         observer: IntersectionObserver,
@@ -23,24 +14,19 @@
     }
 
     let {observer, selected}: Props = $props();
+
+    let sidebar = $state() as Sidebar;
 </script>
 
-<div>
-    <GeneralOptions {observer} id="general" />
-    <StoreOptions {observer} id="store" />
-    <AppPageOptions {observer} id="app" />
-    <PriceOptions {observer} id="price" />
-    <CommunityOptions {observer} id="community" />
-    <ITADOptions {observer} id="itad" />
-    <LLMOptions {observer} id="llm" />
-</div>
 
-<Sidebar {selected} setup={[
-    ["general", L(__options_general)],
-    ["store", L(__store)],
-    ["app", L(__options_apppage)],
-    ["price", L(__price)],
-    ["community", L(__community)],
-    ["itad", "IsThereAnyDeal"],
-    ["llm", L(__options_ai_title)]
-]} />
+<Sidebar bind:this={sidebar} {selected} />
+
+<div>
+    <GeneralOptions {sidebar} {observer} />
+    <StoreOptions {sidebar} {observer} />
+    <AppPageOptions {sidebar} {observer} />
+    <PriceOptions {sidebar} {observer} />
+    <CommunityOptions {sidebar} {observer} />
+    <ITADOptions {sidebar} {observer} />
+    <LLMOptions {sidebar} {observer} />
+</div>

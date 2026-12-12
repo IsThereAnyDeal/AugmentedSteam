@@ -1,19 +1,24 @@
 <script lang="ts">
     import {onMount, type Snippet} from "svelte";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
         title?: string,
         children?: Snippet,
+        sidebar?: Sidebar,
         observer?: IntersectionObserver,
         id?: string
     }
 
-    let { title, children, observer, id }: Props = $props();
+    let { title, children, sidebar, observer, id }: Props = $props();
 
     let node = $state() as HTMLElement;
 
     onMount(() => {
-        observer?.observe(node);
+        if (id && title && sidebar && observer) {
+            sidebar.add(id, title);
+            observer?.observe(node);
+        }
     });
 </script>
 

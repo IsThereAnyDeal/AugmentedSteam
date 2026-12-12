@@ -35,17 +35,18 @@
     import Section from "../Components/Section.svelte";
     import Toggle from "../Components/Toggle.svelte";
     import CustomLinks from "../Settings/CustomLinks.svelte";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 </script>
 
 
-<Section title={L(__options_apppage)} {observer} {id}>
+<Section id="app" title={L(__options_apppage)} {sidebar} {observer}>
     <OptionGroup>
         <Toggle bind:value={Settings.showsupportinfo}>{L(__options_supportinfo)}</Toggle>
         <Toggle bind:value={Settings.showdrm}>{L(__options_drm)}</Toggle>

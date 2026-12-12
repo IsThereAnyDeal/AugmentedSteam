@@ -55,17 +55,18 @@
     import SubOptions from "../Components/SubOptions.svelte";
     import QuickSellSettings from "../Settings/QuickSellSettings.svelte";
     import ProfileLink from "@Options/Modules/Options/Components/ProfileLink.svelte";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 </script>
 
 
-<Section title={L(__community)} {observer} {id}>
+<Section id="community" title={L(__community)} {sidebar} {observer}>
     <OptionGroup>
         <Select bind:value={Settings.community_default_tab} label={L(__options_communityDefaultTab)} options={[
             ["", L(__all)],

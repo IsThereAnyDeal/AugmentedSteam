@@ -43,13 +43,14 @@
     import Toggle from "../Components/Toggle.svelte";
     import Select from "../Components/Select.svelte";
     import UserNotesAdapter from "@Content/Modules/UserNotes/UserNotesAdapter";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 
     function handleUserNotesAdapterChange(newType: string) {
         UserNotesAdapter.changeAdapter(newType as SettingsSchema['user_notes_adapter']);
@@ -57,7 +58,7 @@
 </script>
 
 
-<Section title={L(__store)} {observer} {id}>
+<Section id="store" title={L(__store)} {sidebar} {observer}>
     <h3>{L(__highlight)}</h3>
     <OptionGroup>
         <ColorToggle bind:enabled={Settings.highlight_owned}

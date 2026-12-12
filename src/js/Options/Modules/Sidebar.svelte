@@ -1,10 +1,15 @@
 <script lang="ts">
     interface Props {
-        setup: Array<[string, string]>,
-        selected: string;
+        selected: string
     }
 
-    let { setup, selected }: Props = $props();
+    let { selected }: Props = $props();
+
+    let setup: Array<[string, string]> = $state([])
+
+    export function add(id: string, title: string) {
+        setup.push([id, title]);
+    }
 
     function select(value: string) {
         const target = document.getElementById(value);
@@ -35,11 +40,11 @@
         margin: 53px 0 0 0;
         position: sticky;
         top: var(--spacing-5);
-        bottom: 30px;
-        max-height: 100vh;
+        max-height: calc(100vh - 200px);
         scrollbar-width: thin;
         box-sizing: border-box;
         padding: var(--spacing-3);
+        overflow: auto;
     }
 
     li {
