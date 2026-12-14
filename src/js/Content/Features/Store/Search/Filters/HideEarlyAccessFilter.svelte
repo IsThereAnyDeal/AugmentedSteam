@@ -13,7 +13,7 @@
     let active = $state(false);
 
     function keepRow(row: HTMLElement): boolean {
-        return !active || (Boolean(row.dataset.asChecked) && !row.dataset.asEa);
+        return !active || (Boolean(row.dataset.asChecked) && row.dataset.asEa !== "1");
     }
 
     function onchange(value: boolean) {

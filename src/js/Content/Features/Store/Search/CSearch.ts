@@ -9,6 +9,7 @@ import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import FIFeelLucky from "@Content/Features/Store/Search/FIFeelLucky";
 import FEarlyAccessSearch from "@Content/Features/Store/Search/FEarlyAccessSearch";
 import FDeckCompatibilityFix from "@Content/Features/Store/Search/FDeckCompatibilityFix";
+import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 
 type MutationListener = () => void;
 
@@ -17,7 +18,7 @@ export default class CSearch extends Context {
     #eaChecked: Set<number> = new Set();
     #eaAppids: Set<number> = new Set();
 
-    #onMutation: MutationListener[] = [];
+    onMutation: ASEventHandler<void> = new ASEventHandler();
 
     constructor(params: ContextParams) {
         super(params);
@@ -26,19 +27,18 @@ export default class CSearch extends Context {
         if (!searchResultsParent) {
             console.error("Did not find search results")
         } else {
+            this.#handleEarlyAccess()
+                .then(() => this.onMutation.dispatch());
+
             const observer = new MutationObserver(async () => {
                 await this.#handleEarlyAccess();
-                for (const fn of this.#onMutation) { fn(); }
+                this.onMutation.dispatch();
             });
             observer.observe(searchResultsParent, {
                 childList: true,
                 subtree: true
             });
         }
-    }
-
-    onMutation(listener: MutationListener): void {
-        this.#onMutation.push(listener);
     }
 
     async #handleEarlyAccess(): Promise<void> {
