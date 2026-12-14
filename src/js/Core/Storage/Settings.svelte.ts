@@ -103,13 +103,6 @@ export interface SettingsSchema {
     oneclickremovewl: boolean,
     user_notes_adapter: "synced_storage" | "idb",
     auto_redirect_language: boolean,
-    homepage_tab_selection:
-        "remember"
-        | "tab_newreleases_content_trigger"
-        | "tab_topsellers_content_trigger"
-        | "tab_upcoming_content_trigger"
-        | "tab_specials_content_trigger"
-        | "tab_trendingfree_content_trigger",
     send_age_info: boolean,
     removebroadcasts: boolean,
     prevent_video_pause: boolean,
@@ -303,7 +296,6 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     oneclickremovewl: false,
     user_notes_adapter: "synced_storage",
     auto_redirect_language: false,
-    homepage_tab_selection: "remember",
     send_age_info: true,
     removebroadcasts: false,
     prevent_video_pause: false,

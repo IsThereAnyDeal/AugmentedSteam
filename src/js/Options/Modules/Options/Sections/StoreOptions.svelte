@@ -196,15 +196,4 @@
     <OptionGroup>
         <Toggle bind:value={Settings.skip_got_steam}>{L(__options_skipGotSteam)}</Toggle>
     </OptionGroup>
-
-    <OptionGroup>
-        <Select bind:value={Settings.homepage_tab_selection} label={L(__options_homepageDefaultTab)} options={[
-            ["remember", L(__options_homepageDefaultTabRemember)],
-            ["tab_newreleases_content_trigger", L(__options_homepageDefaultTabNewreleases)],
-            ["tab_topsellers_content_trigger", L(__options_homepageDefaultTabTopsellers)],
-            ["tab_upcoming_content_trigger", L(__options_homepageDefaultTabUpcoming)],
-            ["tab_specials_content_trigger", L(__options_homepageDefaultTabSpecials)],
-            ["tab_trendingfree_content_trigger", L(__options_homepageDefaultTabFree)]
-        ]} />
-    </OptionGroup>
 </Section>

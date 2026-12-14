@@ -119,6 +119,7 @@ export default class SettingsMigration {
             await storage.remove("profile_pinned_bg");
             await storage.remove("showlanguagewarning");
             await storage.remove("showlanguagewarninglanguage");
+            await storage.remove("homepage_tab_selection");
         }
     }
 }
