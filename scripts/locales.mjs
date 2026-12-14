@@ -3,7 +3,6 @@ import {Command} from "commander";
 import {readdir} from "node:fs/promises";
 import path from "node:path";
 import Compiler from "./tools/locale/compiler.mjs";
-import Downloader from "./tools/locale/downloader.mjs";
 
 const __dirname = import.meta.dirname;
 const LocalizationsPath = `${__dirname}/../src/localization`;
@@ -15,6 +14,8 @@ program
     .command("download")
     .description("Download locales from POEditor")
     .action(async () => {
+        const {default: Downloader} = await import("./tools/locale/downloader.mjs");
+
         const downloader = new Downloader(LocalizationsPath);
         await downloader.download();
     });
