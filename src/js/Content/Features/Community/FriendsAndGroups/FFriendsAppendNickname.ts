@@ -59,7 +59,7 @@ export default class FFriendsAppendNickname extends Feature<CFriendsAndGroups> {
 
                     const nickname = node.previousSibling!.textContent!.trim();
 
-                    node.querySelector("br")?.remove();
+                    node.parentElement!.querySelector("br")?.remove();
                     node.after(...node.children); // Fix last online text styles
                     node.previousSibling!.textContent = personaName;
                     node.textContent = nickname;
