@@ -22,8 +22,6 @@ export default class CSearch extends Context {
     constructor(params: ContextParams) {
         super(params);
 
-        DOMHelper.insertScript("scriptlets/Store/Search/executeSearchOverride.js");
-
         const searchResultsParent = document.querySelector("#search_results");
         if (!searchResultsParent) {
             console.error("Did not find search results")
