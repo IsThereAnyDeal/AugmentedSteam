@@ -4,6 +4,7 @@ import type {TReactQueryData} from "@Content/Features/_types";
 import {bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import FGamesStats from "@Content/Features/Community/Games/FGamesStats";
+import FFollowedGamesInfo from "@Content/Features/Community/Games/FFollowedGamesInfo";
 
 export interface TGame {
     playtime_forever: number
@@ -40,6 +41,7 @@ export async function run(): Promise<void> {
 
     await features(context, [
         ...commonFeatures(),
-        FGamesStats
+        FGamesStats,
+        FFollowedGamesInfo
     ]);
 }
