@@ -24,6 +24,8 @@ export default class CStoreBase extends Context {}
  * @exclude *://store.steampowered.com/[?*]
  * @exclude *://*.steampowered.com/wishlist/id/*
  * @exclude *://*.steampowered.com/wishlist/profiles/*
+ * @exclude *://*.steampowered.com//wishlist/id/*
+ * @exclude *://*.steampowered.com//wishlist/profiles/*
  * @exclude *://*.steampowered.com/search[/*]
  * @exclude *://*.steampowered.com/steamaccount/addfunds
  * @exclude *://*.steampowered.com/digitalgiftcards/selectgiftcard
