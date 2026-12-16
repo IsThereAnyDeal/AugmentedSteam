@@ -1,5 +1,4 @@
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
-import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import storeFeatures from "@Content/Features/Store/storeFeatures";
@@ -10,8 +9,6 @@ import FIFeelLucky from "@Content/Features/Store/Search/FIFeelLucky";
 import FEarlyAccessSearch from "@Content/Features/Store/Search/FEarlyAccessSearch";
 import FDeckCompatibilityFix from "@Content/Features/Store/Search/FDeckCompatibilityFix";
 import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
-
-type MutationListener = () => void;
 
 export default class CSearch extends Context {
 
@@ -47,8 +44,8 @@ export default class CSearch extends Context {
 
         const rows = document.querySelectorAll<HTMLElement>(".search_result_row[data-ds-appid]:not([data-as-checked])");
         for(const row of rows) {
-            const appid = Number(row.dataset.dsAppid);
-            if (!this.#eaChecked.has(appid)) {
+            const appid = Number.parseInt(row.dataset.dsAppid!);
+            if (Number.isInteger(appid) && !this.#eaChecked.has(appid)) {
                 appids.push(appid);
             }
         }
@@ -68,8 +65,8 @@ export default class CSearch extends Context {
 
         for(const row of rows) {
             row.dataset.asChecked = "checked";
-            const appid = Number(row.dataset.dsAppid);
-            if (this.#eaAppids.has(appid)) {
+            const appid = Number.parseInt(row.dataset.dsAppid!);
+            if (Number.isInteger(appid) && this.#eaAppids.has(appid)) {
                 row.dataset.asEa = "1";
             }
         }
