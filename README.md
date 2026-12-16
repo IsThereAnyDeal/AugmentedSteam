@@ -38,6 +38,13 @@ This is the repository for the extension, not the [server repository](https://gi
 
 Run `npm install` to install the required packages.
 
+If you need to add new locales, only update English, since the rest of the languages are handled via POEditor.
+Your changes would be overwritten.
+
+After new locale strings are added, they need to be compiled with `npm run compile-locales`.
+If you will be sending a PR, only send English files so that the PR is not flooded with language files.
+You can use `npm run compile-english` to compile English only.
+
 ### Building
 
 **Development build:**

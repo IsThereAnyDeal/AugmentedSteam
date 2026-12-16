@@ -23,7 +23,8 @@ program
 program
     .command("compile")
     .description("Compile locales")
-    .action(async () => {
+    .option("-e, --english", "Only compile english", false)
+    .action(async (options) => {
         const compiler = new Compiler(LocalizationsPath, CompiledPath);
 
         const en = await compiler.compile("en");
@@ -35,18 +36,20 @@ program
         await compiler.save("en", en);
         console.log(`${chalk.green("OK")} en`);
 
-        const files = await readdir(LocalizationsPath, {recursive: false});
-        for (const file of files) {
-            if (/^_/.test(file) || path.extname(file) !== ".json") {
-                continue;
+        if (!options.english) {
+            const files = await readdir(LocalizationsPath, {recursive: false});
+            for (const file of files) {
+                if (/^_/.test(file) || path.extname(file) !== ".json") {
+                    continue;
+                }
+
+                const lang = path.basename(file, ".json");
+                if (lang === "en") { continue; }
+
+                const compiled = await compiler.compile(lang, en.strings, keys);
+                await compiler.save(lang, compiled);
+                console.log(`${chalk.green("OK")} ${lang}`);
             }
-
-            const lang = path.basename(file, ".json");
-            if (lang === "en") { continue; }
-
-            const compiled = await compiler.compile(lang, en.strings, keys);
-            await compiler.save(lang, compiled);
-            console.log(`${chalk.green("OK")} ${lang}`);
         }
     });
 
