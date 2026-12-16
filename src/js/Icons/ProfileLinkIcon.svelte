@@ -1,49 +1,34 @@
 <script lang="ts">
+    import CustomLinkImg from "@Core/CustomLinkImg.svelte";
+
     interface Props {
-        id: string;
         gray?: boolean;
-        iconUrl?: string|undefined;
+        iconUrl?: string;
     }
 
-    let { id, gray = false, iconUrl = undefined }: Props = $props();
+    let { gray = false, iconUrl }: Props = $props();
 </script>
 
-
-{#if id === "custom" && iconUrl}
-    <i class:as-gray={gray} style="background-image:url({iconUrl})"></i>
-{:else}
-    <i class="asi-{id}" class:as-gray={gray}></i>
-{/if}
-
+<span class={{"as-gray": gray}}>
+    {#if iconUrl}
+        <CustomLinkImg src={iconUrl} />
+    {:else}
+        <i></i>
+    {/if}
+</span>
 
 <style>
-    i {
-        display: inline-block;
+    span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         width: 20px;
         height: 20px;
         margin: 0 5px 0 0;
-        background-repeat: no-repeat;
-        background-size: 16px !important;
-        background-position: center;
         border-radius: 2px;
-    }
-    .as-gray {
-        filter: grayscale(100%);
-    }
 
-    .asi-steamrepcn {
-        background-image: url("extension://img/ico/srcn.png");
-    }
-    .asi-steamdbcalc {
-        background-image: url("extension://img/ico/steamdb.png");
-    }
-    .asi-steamgifts {
-        background-image: url("extension://img/ico/steamgifts.png");
-    }
-    .asi-steamtrades {
-        background-image: url("extension://img/ico/steamtrades.png");
-    }
-    .asi-backpacktf {
-        background-image: url("extension://img/ico/backpacktf.png");
+        &.as-gray {
+            filter: grayscale(100%);
+        }
     }
 </style>

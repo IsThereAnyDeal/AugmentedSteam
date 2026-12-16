@@ -15,13 +15,13 @@
 
 
 {#if Settings.showitadlinks}
-    <ExtraLink href="https://isthereanydeal.com/steam/{type}/{gameid}/" icon="itad_ico" {isCommunity}>
+    <ExtraLink href="https://isthereanydeal.com/steam/{type}/{gameid}/" icon="itad_ico">
         {isCommunity ? "ITAD" : L(__viewOnWebsite, {"website": "IsThereAnyDeal"})}
     </ExtraLink>
 {/if}
 
 {#if Settings.showsteamdb}
-    <ExtraLink href="https://steamdb.info/{type}/{gameid}/" icon="steamdb_ico" {isCommunity}>
+    <ExtraLink href="https://steamdb.info/{type}/{gameid}/" icon="steamdb_ico">
         {isCommunity ? "SteamDB" : L(__viewOnWebsite, {"website": "SteamDB"})}
     </ExtraLink>
 {/if}

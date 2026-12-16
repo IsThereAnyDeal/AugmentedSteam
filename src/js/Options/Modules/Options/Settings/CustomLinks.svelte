@@ -13,11 +13,12 @@
     import CustomLinkImg from "@Core/CustomLinkImg.svelte";
 
     interface Props {
+        type: "store"|"community",
         links: TCustomLink[],
         onsave: (links: TCustomLink[]) => void
     }
 
-    let { links, onsave }: Props = $props();
+    let { type, links, onsave }: Props = $props();
 
     async function ondelete(index: number): Promise<void> {
         if (!await ConfirmDialog({
@@ -33,9 +34,8 @@
         const modal = mount(CustomLinkDialog, {
             target: document.body,
             props: {
-                name: link.name,
-                url: link.url,
-                icon: link.icon,
+                type,
+                link,
                 onsave: (name: string, url: string, icon: string) => {
                     link.name = name;
                     link.url = url;
@@ -59,9 +59,12 @@
         const modal = mount(CustomLinkDialog, {
             target: document.body,
             props: {
-                name: "",
-                url: "",
-                icon: "",
+                type,
+                link: {
+                    name: "",
+                    url: "",
+                    icon: ""
+                },
                 onsave: (name: string, url: string, icon: string) => {
                     links.push({ name, url, icon });
                     save();
@@ -98,9 +101,13 @@
                 </div>
 
                 <div class="main">
-                    {#if link.icon !== ""}
-                        <CustomLinkImg src={link.icon} />
-                    {/if}
+                    <span class="ico"> <!-- for icon options in community links -->
+                        {#if link.icon !== ""}
+                            <CustomLinkImg src={link.icon} />
+                        {:else}
+                            <i></i>
+                        {/if}
+                    </span>
                     <div>
                         {link.name}
                         <div class="url">{link.url}</div>
@@ -154,11 +161,19 @@
         display: flex;
         align-items: center;
         line-height: var(--text-size);
-        gap: var(--spacing-1);
+        gap: var(--spacing-2);
+        border-left: 1px solid var(--body-bg-color);
+        padding-left: var(--spacing-3);
 
         & .url {
             color: var(--text-sub);
             font-size: 0.85em;
+        }
+
+        & i {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
         }
     }
 

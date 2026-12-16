@@ -12,7 +12,7 @@
 <div class="rightbox_header"></div>
 <div class="rightbox">
     <div class="content">
-        <ProfileLink id="steamgifts" href="https://www.steamgifts.com/go/group/{groupId}">SteamGifts</ProfileLink>
+        <ProfileLink iconUrl="extension://img/links/steamgifts.png" href="https://www.steamgifts.com/go/group/{groupId}">SteamGifts</ProfileLink>
     </div>
 </div>
 <div class="rightbox_footer"></div>

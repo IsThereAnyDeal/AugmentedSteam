@@ -10,13 +10,13 @@
 </script>
 
 
-<div transition:slide={{axis: "y", duration: 200}}>
+<div class="box" transition:slide={{axis: "y", duration: 200}}>
     {@render children()}
 </div>
 
 
 <style>
     div {
-        margin: 10px 0 10px 40px;
+        margin: var(--spacing-2) 0 var(--spacing-2) var(--spacing-4);
     }
 </style>

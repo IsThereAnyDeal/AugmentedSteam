@@ -7,8 +7,6 @@ import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FExtraLinksSub extends Feature<CSub> {
 
-    // FIXME refactor links to be fully dynamic, without predefined ones
-
     override async isEnabled(): Promise<boolean> {
         return Settings.showitadlinks
             || Settings.showsteamdb;

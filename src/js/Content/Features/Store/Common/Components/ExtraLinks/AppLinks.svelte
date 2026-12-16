@@ -20,6 +20,30 @@
         data,
         appPage = false
     }: Props = $props();
+
+    const patterns: Record<string, string> = $derived(Object.fromEntries([
+        ["ID", data.storeid],
+        ["APPID", String(data.appid)],
+        ["COMMUNITY-APPID", String(data.communityAppid)],
+        ...(data.appName
+            ? [
+                ["NAME", data.appName],
+                ["SLUG-", slugify(data.appName, "-")],
+                ["SLUG_", slugify(data.appName, "_")]
+            ]
+            : [])
+    ]));
+
+    function slugify(value: string, separator: string): string {
+        return value.replaceAll(/\W+/g, separator);
+    }
+
+    function getUrl(url: string): string|null {
+        if (!data.appName && /\[(NAME|SLUG-|SLUG_)]/g.test(url)) {
+            return null;
+        }
+        return UrlUtils.escapeUserUrl(url, patterns);
+    }
 </script>
 
 
@@ -27,7 +51,7 @@
     <CommonExtraLinks type="app" gameid={data.appid} />
 
     {#each Settings.app_custom_link as link}
-        {@const href = UrlUtils.escapeUserUrl(link.url, data)}
+        {@const href = getUrl(link.url)}
         {#if href}
             <ExtraLink {href} iconUrl={link.icon ? HTML.formatUrl(link.icon) : null}>
                 {link.name}

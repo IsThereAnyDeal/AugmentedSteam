@@ -8,13 +8,8 @@ import {MountTargetError} from "@Core/Errors/Errors";
 export default class FCommunityProfileLinks extends Feature<CProfileHome> {
 
     override async isEnabled(): Promise<boolean> {
-        // TODO refactor entire custom profiles
-        return Settings.profile_steamdbcalc
-            || Settings.profile_steamgifts
-            || Settings.profile_steamtrades
-            || Settings.profile_backpacktf
-            || Settings.profile_custom_link.some(link => link.enabled)
-            || Settings.profile_steamrepcn && (["schinese", "tchinese"].includes(this.context.language?.name ?? ""));
+        return Settings.profile_custom_link
+            && Settings.profile_custom_link.length > 0;
     }
 
     override async apply(): Promise<void> {
@@ -38,7 +33,6 @@ export default class FCommunityProfileLinks extends Feature<CProfileHome> {
             props: {
                 steamId: this.context.steamId,
                 clear: true,
-                language: this.context.language?.name,
                 wrap
             }
         });

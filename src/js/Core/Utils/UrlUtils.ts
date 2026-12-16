@@ -1,16 +1,7 @@
 
 export default class UrlUtils {
 
-    static slugify(value: string, separator: string): string {
-        return value.replaceAll(/\W+/g, separator);
-    }
-
-    static escapeUserUrl(url: string, data: {
-        storeid: string,
-        appid: number,
-        communityAppid: number,
-        appName?: string
-    }): string|null {
+    static escapeUserUrl(url: string, data: Record<string, string>): string|null {
         if (!data.appName && /\[(NAME|SLUG-|SLUG_)]/g.test(url)) {
             return null;
         }
@@ -19,18 +10,7 @@ export default class UrlUtils {
             url = `https://${url}`;
         }
 
-        for (const [pattern, replacement] of [
-            ["ID", data.storeid],
-            ["APPID", String(data.appid)],
-            ["COMMUNITY-APPID", String(data.communityAppid)],
-            ...(data.appName
-                ? [
-                    ["NAME", data.appName!],
-                    ["SLUG-", this.slugify(data.appName!, "-")],
-                    ["SLUG_", this.slugify(data.appName!, "_")]
-                ]
-                : [])
-        ] as Array<[string, string]>) {
+        for (const [pattern, replacement] of Object.entries(data)) {
             url = url.replace(`[${pattern}]`, encodeURIComponent(replacement));
         }
 

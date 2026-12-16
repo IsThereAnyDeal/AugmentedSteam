@@ -9,16 +9,21 @@
     } from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import Modal from "@Core/Modals/Contained/Modal.svelte";
+    import {CustomLinkPreset, getCustomLinkPreset} from "@Core/CustomLinkPresets";
+    import type {TCustomLink} from "@Core/Storage/Settings.svelte";
 
     interface Props {
-        name: string,
-        url: string,
-        icon: string,
+        type: "store"|"community"
+        link: TCustomLink,
         onsave: (name: string, url: string, icon: string) => void,
         oncancel: () => void,
     }
 
-    let { name, url, icon, onsave: onsave_, oncancel }: Props = $props();
+    let { type, link, onsave: onsave_, oncancel }: Props = $props();
+
+    let name = $derived(link.name);
+    let url = $derived(link.url);
+    let icon = $derived(link.icon);
 
     let form = $state() as HTMLFormElement;
 
@@ -29,58 +34,15 @@
         onsave_(name, url, icon);
     }
 
-    function useCommon(key: string) {
-        switch(key) {
-            case "steamcardexchange":
-                name = "Steam Card Exchange";
-                url = "https://www.steamcardexchange.net/index.php?gamepage-appid-[COMMUNITY-APPID]/";
-                icon = "extension://img/links/steamcardexchange.png";
-                break;
-            case "protondb":
-                name = "ProtonDB";
-                url = "https://www.protondb.com/app/[APPID]/";
-                icon = "extension://img/links/protondb.png";
-                break;
-            case "completionist.me":
-                name = "Completionist.me";
-                url = "https://completionist.me/steam/app/[APPID]/";
-                icon = "extension://img/links/completionistme.png";
-                break;
-            case "pcgw":
-                name = "PCGamingWiki";
-                url = "https://pcgamingwiki.com/api/appid.php?appid=[APPID]";
-                icon = "extension://img/links/pcgw.png";
-                break;
-            case "twitch":
-                name = "Twitch";
-                url = "https://www.twitch.tv/directory/game/[NAME]";
-                icon = "extension://img/links/twitch.png";
-                break;
-            case "youtube":
-                name = "YouTube";
-                url = "https://www.youtube.com/results?search_query=[NAME]";
-                icon = "extension://img/links/youtube.png";
-                break;
-            case "youtube-gameplay":
-                name = "YouTube Gameplay";
-                url = "https://www.youtube.com/results?search_query=[NAME] \"PC\" Gameplay";
-                icon = "extension://img/links/youtube.png";
-                break;
-            case "youtube-reviews":
-                name = "YouTube Reviews";
-                url = "https://www.youtube.com/results?search_query=[NAME] \"PC\" Review";
-                icon = "extension://img/links/youtube.png";
-                break;
-            case "barter.vg":
-                name = "Barter.vg";
-                url = "https://barter.vg/steam/[ID]/";
-                icon = "extension://img/links/bartervg.png";
-                break;
-            case "google":
-                name = "Google";
-                url = "https://www.google.com/search?q=[ID]+[NAME]";
-                icon = "https://www.google.com/images/branding/product/ico/googleg_lodp.ico";
+    function usePreset(preset: CustomLinkPreset): void {
+        const link = getCustomLinkPreset(preset);
+        if (!link) {
+            return;
         }
+
+        name = link.name;
+        url = link.url;
+        icon = link.icon;
     }
 </script>
 
@@ -99,12 +61,16 @@
             <div class="title">{__options_links_url}</div>
             <input type="url" class="inpt" placeholder="https://" required bind:value={url}>
             <ul>
-                <li>[ID]</li>
-                <li>[APPID]</li>
-                <li>[COMMUNITY-APPID]</li>
-                <li>[NAME]</li>
-                <li>[SLUG-]</li>
-                <li>[SLUG_]</li>
+                {#if type === "store"}
+                    <li>[ID]</li>
+                    <li>[APPID]</li>
+                    <li>[COMMUNITY-APPID]</li>
+                    <li>[NAME]</li>
+                    <li>[SLUG-]</li>
+                    <li>[SLUG_]</li>
+                {:else if type === "community"}
+                    <li>[USER_ID]</li>
+                {/if}
             </ul>
 
             <div class="note">{L(__options_links_note)}</div>
@@ -118,16 +84,24 @@
         <div class="field">
             <div class="title">{L(__options_links_common)}</div>
             <div class="common">
-                <button type="button" onclick={() => useCommon("steamcardexchange")}>Steam Card Exchange</button>
-                <button type="button" onclick={() => useCommon("protondb")}>Proton.db</button>
-                <button type="button" onclick={() => useCommon("completionist.me")}>Completionist.me</button>
-                <button type="button" onclick={() => useCommon("pcgw")}>PCGW</button>
-                <button type="button" onclick={() => useCommon("twitch")}>Twitch</button>
-                <button type="button" onclick={() => useCommon("youtube")}>YouTube</button>
-                <button type="button" onclick={() => useCommon("youtube-gameplay")}>YouTube Gameplay</button>
-                <button type="button" onclick={() => useCommon("youtube-reviews")}>YouTube Reviews</button>
-                <button type="button" onclick={() => useCommon("barter.vg")}>Barter.vg</button>
-                <button type="button" onclick={() => useCommon("google")}>Google</button>
+                {#if type === "store"}
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.SteamCardExchange)}>Steam Card Exchange</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.ProtonDb)}>Proton.db</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.CompletionistMe)}>Completionist.me</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.PCGW)}>PCGW</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.Twitch)}>Twitch</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.YouTube)}>YouTube</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.YouTubeGameplay)}>YouTube Gameplay</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.YouTubeReviews)}>YouTube Reviews</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.BarterVg)}>Barter.vg</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.Google)}>Google</button>
+                {:else if type === "community"}
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.SteamDbCalc)}>SteamDB</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.SteamGiftsUser)}>SteamGifts</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.SteamTradesUser)}>SteamTrades</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.BackpackTFProfile)}>Backpack.tf</button>
+                    <button type="button" onclick={() => usePreset(CustomLinkPreset.SteamRepCn)}>SteamRep CN</button>
+                {/if}
             </div>
         </div>
     </form>

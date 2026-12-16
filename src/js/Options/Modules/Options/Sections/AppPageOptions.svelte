@@ -82,6 +82,6 @@
     </OptionGroup>
 
     <OptionGroup>
-        <CustomLinks links={Settings.app_custom_link} onsave={links => Settings.app_custom_link = links} />
+        <CustomLinks type="store" links={Settings.app_custom_link} onsave={links => Settings.app_custom_link = links} />
     </OptionGroup>
 </Section>

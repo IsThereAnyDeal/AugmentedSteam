@@ -7,8 +7,6 @@ import {MountTargetError} from "@Core/Errors/Errors";
 
 export default class FExtraLinksBundle extends Feature<CBundle> {
 
-    // FIXME refactor links to be fully dynamic, without predefined ones
-
     override async isEnabled(): Promise<boolean> {
         return Settings.showitadlinks
             || Settings.showsteamdb;
