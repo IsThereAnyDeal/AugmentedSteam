@@ -8,22 +8,10 @@ import {MountTargetError} from "@Core/Errors/Errors";
 
 export default class FExtraLinksApp extends Feature<CApp> {
 
-    // FIXME refactor links to be fully dynamic, without predefined ones
-
     override async isEnabled(): Promise<boolean> {
         return Settings.showitadlinks
             || Settings.showsteamdb
-            || Settings.showsteamcardexchange
-            || Settings.showprotondb
-            || Settings.showcompletionistme
-            || Settings.showpcgw
-            || this.context.appName && (
-                Settings.showtwitch
-                || Settings.showyoutube
-                || Settings.showyoutubegameplay
-                || Settings.showyoutubereviews
-            )
-            || Settings.app_custom_link.some(link => link.enabled)
+            || (Settings.app_custom_link && Settings.app_custom_link.length > 0)
     }
 
     // Even if the user disabled extra links, the position of the share/embed links is changed
@@ -37,9 +25,12 @@ export default class FExtraLinksApp extends Feature<CApp> {
             target,
             anchor: target.firstElementChild ?? undefined,
             props: {
-                appid: this.context.appid,
-                communityAppid: this.context.communityAppid,
-                appName: StringUtils.clearSpecialSymbols(this.context.appName),
+                data: {
+                    storeid: this.context.storeid,
+                    appid: this.context.appid,
+                    communityAppid: this.context.communityAppid,
+                    appName: StringUtils.clearSpecialSymbols(this.context.appName),
+                },
                 appPage: true
             }
         });

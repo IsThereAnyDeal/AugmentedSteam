@@ -21,6 +21,7 @@
 
 <style>
     img {
+        display: inline-block;
         width: 16px;
         height: 16px;
     }

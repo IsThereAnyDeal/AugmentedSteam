@@ -160,11 +160,6 @@
             color: var(--text-sub);
             font-size: 0.85em;
         }
-
-        & img {
-            width: 16px;
-            height: 16px;
-        }
     }
 
     .handle:hover :global(i) {

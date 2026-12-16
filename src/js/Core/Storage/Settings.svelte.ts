@@ -65,17 +65,9 @@ export interface SettingsSchema {
     showmcus: boolean,
     showoc: boolean,
     showhltb: boolean,
-    showyoutube: boolean,
-    showtwitch: boolean,
-    showpcgw: boolean,
-    showcompletionistme: boolean,
-    showprotondb: boolean,
     showviewinlibrary: boolean,
-    showsteamcardexchange: boolean,
     showitadlinks: boolean,
     showsteamdb: boolean,
-    showyoutubegameplay: boolean,
-    showyoutubereviews: boolean,
     showwsgf: boolean,
     exfgls: boolean,
     app_custom_link: Array<TCustomLink>,
@@ -266,7 +258,6 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     exfgls: true,
     app_custom_link: [
         {
-            enabled: true,
             name: "Google",
             url: "https://www.google.com/search?q=[ID]+[NAME]",
             icon: "https://www.google.com/images/branding/product/ico/googleg_lodp.ico"
@@ -330,7 +321,6 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     profile_steamid: true,
     profile_custom_link: [
         {
-            enabled: true,
             name: "Google",
             url: "https://www.google.com/search?q=[ID]",
             icon: "https://www.google.com/images/branding/product/ico/googleg_lodp.ico"

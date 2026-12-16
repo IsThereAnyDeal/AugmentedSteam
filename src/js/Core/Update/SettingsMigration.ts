@@ -2,6 +2,7 @@ import Version from "@Core/Version";
 import {SyncedStorage} from "@Core/Storage/SyncedStorage";
 import {SettingsStore} from "@Core/Storage/Settings.svelte";
 import AccessToken from "@Background/Modules/IsThereAnyDeal/AccessToken";
+import migrate_v600 from "@Core/Update/Migrations/migrate_v600";
 
 export default class SettingsMigration {
 
@@ -116,10 +117,7 @@ export default class SettingsMigration {
         }
 
         if (oldVersion.isSameOrBefore("6.0.0")) {
-            await storage.remove("profile_pinned_bg");
-            await storage.remove("showlanguagewarning");
-            await storage.remove("showlanguagewarninglanguage");
-            await storage.remove("homepage_tab_selection");
+            await migrate_v600(storage);
         }
     }
 }

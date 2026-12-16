@@ -79,14 +79,6 @@
     <OptionGroup>
         <Toggle bind:value={Settings.showitadlinks}>{L(__options_itadlinks)}</Toggle>
         <Toggle bind:value={Settings.showsteamdb}>{L(__options_steamdb)}</Toggle>
-        <Toggle bind:value={Settings.showsteamcardexchange}>{L(__options_storeSteamcards)}</Toggle>
-        <Toggle bind:value={Settings.showprotondb}>{L(__options_protondb)}</Toggle>
-        <Toggle bind:value={Settings.showcompletionistme}>{L(__options_completionistme)}</Toggle>
-        <Toggle bind:value={Settings.showpcgw}>{L(__options_pcgw)}</Toggle>
-        <Toggle bind:value={Settings.showtwitch}>{L(__options_twitch)}</Toggle>
-        <Toggle bind:value={Settings.showyoutube}>{L(__options_youtube)}</Toggle>
-        <Toggle bind:value={Settings.showyoutubegameplay}>{L(__options_showYoutubegameplay)}</Toggle>
-        <Toggle bind:value={Settings.showyoutubereviews}>{L(__options_showYoutubereviews)}</Toggle>
     </OptionGroup>
 
     <OptionGroup>

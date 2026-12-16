@@ -33,12 +33,12 @@
         switch(key) {
             case "steamcardexchange":
                 name = "Steam Card Exchange";
-                url = "https://www.steamcardexchange.net/index.php?gamepage-appid-[APPID]/"
+                url = "https://www.steamcardexchange.net/index.php?gamepage-appid-[COMMUNITY-APPID]/";
                 icon = "extension://img/links/steamcardexchange.png";
                 break;
             case "protondb":
                 name = "ProtonDB";
-                url = "https://www.protondb.com/app/[APPID]/"
+                url = "https://www.protondb.com/app/[APPID]/";
                 icon = "extension://img/links/protondb.png";
                 break;
             case "completionist.me":
@@ -48,27 +48,27 @@
                 break;
             case "pcgw":
                 name = "PCGamingWiki";
-                url = "https://pcgamingwiki.com/api/appid.php?appid=[APPID]"
+                url = "https://pcgamingwiki.com/api/appid.php?appid=[APPID]";
                 icon = "extension://img/links/pcgw.png";
                 break;
             case "twitch":
                 name = "Twitch";
-                url = "https://www.twitch.tv/directory/game/[NAME]"
+                url = "https://www.twitch.tv/directory/game/[NAME]";
                 icon = "extension://img/links/twitch.png";
                 break;
             case "youtube":
                 name = "YouTube";
-                url = "https://www.youtube.com/results?search_query=[NAME]"
+                url = "https://www.youtube.com/results?search_query=[NAME]";
                 icon = "extension://img/links/youtube.png";
                 break;
             case "youtube-gameplay":
                 name = "YouTube Gameplay";
-                url = "https://www.youtube.com/results?search_query=[NAME] \"PC\" Gameplay"
+                url = "https://www.youtube.com/results?search_query=[NAME] \"PC\" Gameplay";
                 icon = "extension://img/links/youtube.png";
                 break;
             case "youtube-reviews":
                 name = "YouTube Reviews";
-                url = "https://www.youtube.com/results?search_query=[NAME] \"PC\" Review"
+                url = "https://www.youtube.com/results?search_query=[NAME] \"PC\" Review";
                 icon = "extension://img/links/youtube.png";
                 break;
             case "barter.vg":
@@ -101,6 +101,7 @@
             <ul>
                 <li>[ID]</li>
                 <li>[APPID]</li>
+                <li>[COMMUNITY-APPID]</li>
                 <li>[NAME]</li>
                 <li>[SLUG-]</li>
                 <li>[SLUG_]</li>
