@@ -5,6 +5,7 @@ import Settings from "@Core/Storage/Settings.svelte";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 import ServiceFactory, {EOrigin} from "@Protobufs/ServiceFactory";
+import Long from "long";
 
 export default class FWishlistProfileLink extends Feature<CProfileHome> {
 
@@ -23,7 +24,7 @@ export default class FWishlistProfileLink extends Feature<CProfileHome> {
             throw new MountTargetError();
         }
 
-        const steamid = this.context.user.steamIdLong;
+        const steamid = Long.fromString(this.context.steamId);
 
         let count: Promise<string|null> = Promise.resolve(null);
         if (Settings.show_wishlist_count) {
