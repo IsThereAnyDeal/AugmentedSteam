@@ -216,12 +216,12 @@
             </li>
 
             <li class={{
-                    profit: buyTotal <= sellTotal,
-                    deficit: buyTotal > sellTotal
+                    profit: buyTotal >= sellTotal,
+                    deficit: buyTotal < sellTotal
                 }}>
-                {#if buyTotal <= sellTotal}+{:else}-{/if}<!--
+                {#if buyTotal >= sellTotal}+{:else}-{/if}<!--
                 -->{getPrice(sellTotal - buyTotal)}
-                <div>{L(buyTotal <= sellTotal ? __market_netGain : __market_netSpent)}</div>
+                <div>{L(buyTotal >= sellTotal ? __market_netGain : __market_netSpent)}</div>
             </li>
         </ul>
     {/if}
