@@ -82,9 +82,7 @@ export default class CWishlist extends Context {
 /**
  * @contentScripts
  * @match *://*.steampowered.com/wishlist
- * @match *://*.steampowered.com/wishlist/(id|profiles)/*
  * @match *://*.steampowered.com//wishlist
- * @match *://*.steampowered.com//wishlist/(id|profiles)/*
  */
 export async function run(): Promise<void> {
     const params = await bootstrapReact();
