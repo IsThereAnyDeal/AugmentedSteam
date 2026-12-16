@@ -199,7 +199,7 @@
     }
     .lang__perc {
         font-size: 0.8em;
-        color: var(--sub-color);
+        color: var(--text-sub);
         margin-bottom: 5px;
     }
     .lang__credits {

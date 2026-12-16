@@ -122,7 +122,7 @@
     }
 
     .author {
-        color: var(--sub-color);
+        color: var(--text-sub);
     }
 
     .buttons {

@@ -163,7 +163,7 @@
     </OptionGroup>
 
     <OptionGroup>
-        <CustomLinks type="profile" />
+        <!-- <CustomLinks type="profile" /> -->
     </OptionGroup>
 
     <h3>{L(__options_group)}</h3>

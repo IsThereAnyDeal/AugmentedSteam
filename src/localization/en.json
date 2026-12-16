@@ -529,7 +529,13 @@
             "ukrainian": "Ukrainian",
             "vietnamese": "Vietnamese"
         },
-        "add_custom_link": "Add custom link",
+        "links": {
+            "custom": "Custom Link",
+            "add": "Add custom link",
+            "url": "URL",
+            "common": "Common links",
+            "note": "Links will only show up if the required URL replacement can be satisfied"
+        },
         "auto_detect": "Auto-detect",
         "add_to_waitlist": "Show \"Add to Waitlist\" dropdown on app pages",
         "collection_banner_not_owned": "Only show In Collection banner when I don't own the game on Steam",

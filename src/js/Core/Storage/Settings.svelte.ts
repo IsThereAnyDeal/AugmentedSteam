@@ -5,7 +5,6 @@ import {SyncedStorage} from "@Core/Storage/SyncedStorage";
 type TColor = string;
 type TShopId = number;
 export type TCustomLink = {
-    enabled: boolean,
     name: string,
     url: string,
     icon: string

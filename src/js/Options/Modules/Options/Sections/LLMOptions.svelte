@@ -83,7 +83,7 @@
 
 <style>
     .note {
-        color: var(--sub-color);
+        color: var(--text-sub);
         font-size: 12px;
     }
 
