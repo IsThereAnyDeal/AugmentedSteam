@@ -198,8 +198,8 @@
                 {getPrice(buyTotal)}
                 <div>
                     {L(__market_earned)}
-                    {#if sellEvents > 0}
-                        <span>({L(__market_inEvents, {count: sellEvents})})</span>
+                    {#if buyEvents > 0}
+                        <span>({L(__market_inEvents, {count: buyEvents})})</span>
                     {/if}
                 </div>
             </li>
@@ -209,8 +209,8 @@
 
                 <div>
                     {L(__market_spent)}
-                    {#if buyEvents > 0}
-                        <span>({L(__market_inEvents, {count: buyEvents})})</span>
+                    {#if sellEvents > 0}
+                        <span>({L(__market_inEvents, {count: sellEvents})})</span>
                     {/if}
                 </div>
             </li>
