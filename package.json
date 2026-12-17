@@ -4,7 +4,7 @@
     "build": "node scripts/build.mjs",
     "download-locales": "node scripts/locales.mjs download",
     "compile-locales": "node scripts/locales.mjs compile",
-    "compile-english": "node scripts/locales.mjs compile",
+    "compile-english": "node scripts/locales.mjs compile -e",
     "locales": "npm run download-locales || npm run compile-locales",
     "check": "npx tsc --noEmit && svelte-check",
     "release": "npm run check && node scripts/make-release.mjs",
