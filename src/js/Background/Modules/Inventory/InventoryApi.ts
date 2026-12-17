@@ -103,21 +103,20 @@ export default class InventoryApi extends Api implements MessageHandlerInterface
     }
 
     private async getItemCounts(hashes: string[]): Promise<ItemCountsResponse> {
-        const isExpired = await IndexedDB.isStoreExpired("items");
+        const isExpired = await IndexedDB.isStoreExpired("inv");
         if (isExpired) {
             let data = await this.fetchItems();
             if (data === null) {
-                await IndexedDB.clear("items");
+                await IndexedDB.clear("inv");
             } else {
-                await IndexedDB.replaceAll("items", Array.from(data.entries()));
-                await IndexedDB.setStoreExpiry("items", 60*60);
+                await IndexedDB.replaceAll("inv", Array.from(data.entries()));
+                await IndexedDB.setStoreExpiry("inv", 60*60);
             }
         }
 
         return Object.fromEntries(await Promise.all(hashes.map(async hash => {
-            const value = await IndexedDB.get("items", hash);
-            // entries cached by a previous version only mark that the item is owned
-            return [hash, typeof value === "number" ? value : (value === undefined ? 0 : 1)];
+            const value = await IndexedDB.get("inv", hash);
+            return [hash, value ?? 0];
         })));
     }
 

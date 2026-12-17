@@ -106,17 +106,19 @@ export default class FHighlightMarketItems extends Feature<CMarket> {
                 position: relative;
             }
             [data-as-owned-count]::after {
-                content: "x" attr(data-as-owned-count);
+                content: "×" attr(data-as-owned-count);
                 position: absolute;
-                top: 4px;
-                right: 6px;
+                top: -1px;
+                right: -1px;
                 z-index: 2;
                 padding: 1px 5px;
-                border-radius: 4px;
+                border-radius: 0 0 0 2px;
                 background: ${Settings.highlight_owned_color};
-                color: #fff;
-                font: bold 11px Arial, sans-serif;
+                color: var(--color-text-body-title, #fff);
                 pointer-events: none;
+                font-weight: var(--font-weight-heavy, bold);
+                font-size: 12px;
+                text-shadow: 0 0 4px #1f242c;
             }
         `);
     }
