@@ -45,6 +45,6 @@ export interface InventoryData {
     descriptions: Description[]
 }
 
-export interface HasItemResponse {
-    [hash: string]: boolean
+export interface ItemCountsResponse {
+    [hash: string]: number
 }

@@ -3,7 +3,7 @@ import Api from "@Background/Modules/Api";
 import type MessageHandlerInterface from "@Background/MessageHandlerInterface";
 import {
     ContextId,
-    type HasItemResponse,
+    type ItemCountsResponse,
     type InventoryData,
     type InventoryResponse
 } from "@Background/Modules/Inventory/_types";
@@ -86,29 +86,46 @@ export default class InventoryApi extends Api implements MessageHandlerInterface
             return null;
         }
 
-        return data.descriptions.map(item => item.market_hash_name);
+        const hashByClass: Map<string, string> = new Map();
+        for (const item of data.descriptions) {
+            hashByClass.set(`${item.classid}_${item.instanceid}`, item.market_hash_name);
+        }
+
+        const counts: Map<string, number> = new Map();
+        for (const asset of data.assets) {
+            const hash = hashByClass.get(`${asset.classid}_${asset.instanceid}`);
+            if (hash) {
+                counts.set(hash, (counts.get(hash) ?? 0) + (Number(asset.amount) || 1));
+            }
+        }
+
+        return counts;
     }
 
-    private async hasItem(hashes: string[]): Promise<HasItemResponse> {
+    private async getItemCounts(hashes: string[]): Promise<ItemCountsResponse> {
         const isExpired = await IndexedDB.isStoreExpired("items");
         if (isExpired) {
             let data = await this.fetchItems();
             if (data === null) {
                 await IndexedDB.clear("items");
             } else {
-                await IndexedDB.replaceAll("items", data.map(hash => [hash, hash]));
+                await IndexedDB.replaceAll("items", Array.from(data.entries()));
                 await IndexedDB.setStoreExpiry("items", 60*60);
             }
         }
 
-        return await IndexedDB.contains("items", hashes);
+        return Object.fromEntries(await Promise.all(hashes.map(async hash => {
+            const value = await IndexedDB.get("items", hash);
+            // entries cached by a previous version only mark that the item is owned
+            return [hash, typeof value === "number" ? value : (value === undefined ? 0 : 1)];
+        })));
     }
 
     handle(message: any): typeof Unrecognized|Promise<any> {
 
         switch(message.action) {
-            case EAction.Inventory_HasItem:
-                return this.hasItem(message.params.hashes);
+            case EAction.Inventory_GetItemCounts:
+                return this.getItemCounts(message.params.hashes);
         }
 
         return Unrecognized;
