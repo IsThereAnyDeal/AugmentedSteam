@@ -106,4 +106,13 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
         "profile_steamdbcalc",
         "profile_backpacktf"
     );
+
+    /*
+     * We're switching default user_notes_adapter to idb, for users that were using default settings,
+     * store synced_storage explicitly so they don't lose their notes
+     */
+    const userNotesAdapter = await storage.get("user_notes_adapter");
+    if (typeof userNotesAdapter === "undefined") {
+        await storage.set("user_notes_adapter", "synced_storage");
+    }
 }

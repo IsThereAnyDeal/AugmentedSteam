@@ -274,7 +274,7 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     user_notes_simple: true,
     showwishliststats: true,
     oneclickremovewl: false,
-    user_notes_adapter: "synced_storage",
+    user_notes_adapter: "idb",
     auto_redirect_language: false,
     send_age_info: true,
     removebroadcasts: false,
