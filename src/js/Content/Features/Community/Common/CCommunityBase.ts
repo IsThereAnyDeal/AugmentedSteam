@@ -24,8 +24,7 @@ export class CCommunityBase extends Context {}
  * @exclude *://steamcommunity.com/(sharedfiles|workshop)/browse
  * @exclude *://steamcommunity.com/(sharedfiles|workshop)/filedetails[/*]
  * @exclude *://steamcommunity.com/(sharedfiles|workshop)/editguide[/]?*
- * @exclude *://steamcommunity.com/tradingcards/boostercreator
- * @exclude *://steamcommunity.com//tradingcards/boostercreator
+ * @exclude *://steamcommunity.com(/|//)tradingcards/boostercreator
  */
 export async function run(): Promise<void> {
     const isReact = document.querySelector(SelectorMap.global.isReact) !== null;
