@@ -4,21 +4,34 @@ import {CustomLinkPreset, getCustomLinkPreset} from "@Core/CustomLinkPresets";
 import {ContextMenuPreset, getContextMenuPreset, type TContextMenuItem} from "@Core/ContextMenuPresets";
 import ContextMenu from "@Background/Modules/ContextMenu/ContextMenu";
 
-export default async function(storage: SyncedStorage<any>): Promise<void> {
-    await storage.remove("profile_pinned_bg");
-    await storage.remove("showlanguagewarning");
-    await storage.remove("showlanguagewarninglanguage");
-    await storage.remove("homepage_tab_selection");
-
-    /*
-     * Custom App links
-     */
+async function migrateAppLinks(storage: SyncedStorage<any>): Promise<void> {
     let customApp = await storage.get("app_custom_link");
+    let hasNonDefault: boolean = typeof customApp !== "undefined";
+
     if (!Array.isArray(customApp)) {
         customApp = [];
     }
 
     let newCustomApp = [];
+    for (const [setting, preset] of [
+        ["showsteamcardexchange", CustomLinkPreset.SteamCardExchange],
+        ["showprotondb",          CustomLinkPreset.ProtonDb],
+        ["showcompletionistme",   CustomLinkPreset.CompletionistMe],
+        ["showpcgw",              CustomLinkPreset.PCGW],
+        ["showtwitch",            CustomLinkPreset.Twitch],
+        ["showyoutube",           CustomLinkPreset.YouTube],
+        ["showyoutubegameplay",   CustomLinkPreset.YouTubeGameplay],
+        ["showyoutubereviews",    CustomLinkPreset.YouTubeReviews]
+    ] as Array<[string, CustomLinkPreset]>) {
+        const enabled = await storage.get(setting);
+        if (enabled) {
+            newCustomApp.push(getCustomLinkPreset(preset));
+        }
+
+        if (typeof enabled !== "undefined") {
+            hasNonDefault = true;
+        }
+    }
 
     // remove "enabled" field from existing custom links
     for (const link of customApp) {
@@ -29,31 +42,9 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
         });
     }
 
-    if (await storage.get("showsteamcardexchange")) {
-        newCustomApp.push(getCustomLinkPreset(CustomLinkPreset.SteamCardExchange));
+    if (hasNonDefault) {
+        await SettingsStore.set("app_custom_link", newCustomApp.filter(link => link !== null));
     }
-    if (await storage.get("showprotondb")) {
-        newCustomApp.push(getCustomLinkPreset(CustomLinkPreset.ProtonDb));
-    }
-    if (await storage.get("showcompletionistme")) {
-        newCustomApp.push(getCustomLinkPreset(CustomLinkPreset.CompletionistMe));
-    }
-    if (await storage.get("showpcgw")) {
-        newCustomApp.push(getCustomLinkPreset(CustomLinkPreset.PCGW));
-    }
-    if (await storage.get("showtwitch")) {
-        newCustomApp.push(getCustomLinkPreset(CustomLinkPreset.Twitch));
-    }
-    if (await storage.get("showyoutube")) {
-        newCustomApp.push(getCustomLinkPreset(CustomLinkPreset.YouTube));
-    }
-    if (await storage.get("showyoutubegameplay")) {
-        newCustomApp.push(getCustomLinkPreset(CustomLinkPreset.YouTubeGameplay));
-    }
-    if (await storage.get("showyoutubereviews")) {
-        newCustomApp.push(getCustomLinkPreset(CustomLinkPreset.YouTubeReviews));
-    }
-    await SettingsStore.set("app_custom_link", newCustomApp.filter(link => link !== null));
     await storage.remove(
         "showsteamcardexchange",
         "showprotondb",
@@ -64,17 +55,33 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
         "showyoutubegameplay",
         "showyoutubereviews"
     );
+}
 
-
-    /*
-     * Custom Profile links
-     */
+async function migrateProfileLinks(storage: SyncedStorage<any>): Promise<void> {
     let customProfile = await storage.get("profile_custom_link");
+    let hasNonDefault: boolean = typeof customProfile !== "undefined";
+
     if (!Array.isArray(customProfile)) {
         customProfile = [];
     }
 
     let newCustomProfile = [];
+    for (const [setting, preset] of [
+        ["profile_steamrepcn",  CustomLinkPreset.SteamRepCn],
+        ["profile_steamgifts",  CustomLinkPreset.SteamGiftsUser],
+        ["profile_steamtrades", CustomLinkPreset.SteamTradesUser],
+        ["profile_steamdbcalc", CustomLinkPreset.SteamDbCalc],
+        ["profile_backpacktf",  CustomLinkPreset.BackpackTFProfile],
+    ] as Array<[string, CustomLinkPreset]>) {
+        const enabled = await storage.get(setting);
+        if (enabled) {
+            newCustomProfile.push(getCustomLinkPreset(preset));
+        }
+
+        if (typeof enabled !== "undefined") {
+            hasNonDefault = true;
+        }
+    }
 
     // remove "enabled" field from existing custom links
     for (const link of customProfile) {
@@ -85,22 +92,10 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
         });
     }
 
-    if (await storage.get("profile_steamrepcn")) {
-        newCustomProfile.push(getCustomLinkPreset(CustomLinkPreset.SteamRepCn));
+    if (hasNonDefault) {
+        await SettingsStore.set("profile_custom_link", newCustomProfile.filter(link => link !== null));
     }
-    if (await storage.get("profile_steamgifts")) {
-        newCustomProfile.push(getCustomLinkPreset(CustomLinkPreset.SteamGiftsUser));
-    }
-    if (await storage.get("profile_steamtrades")) {
-        newCustomProfile.push(getCustomLinkPreset(CustomLinkPreset.SteamTradesUser));
-    }
-    if (await storage.get("profile_steamdbcalc")) {
-        newCustomProfile.push(getCustomLinkPreset(CustomLinkPreset.SteamDbCalc));
-    }
-    if (await storage.get("profile_backpacktf")) {
-        newCustomProfile.push(getCustomLinkPreset(CustomLinkPreset.BackpackTFProfile));
-    }
-    await SettingsStore.set("profile_custom_link", newCustomProfile.filter(link => link !== null));
+
     await storage.remove(
         "profile_steamrepcn",
         "profile_steamgifts",
@@ -108,19 +103,9 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
         "profile_steamdbcalc",
         "profile_backpacktf"
     );
+}
 
-    /*
-     * We're switching default user_notes_adapter to idb, for users that were using default settings,
-     * store synced_storage explicitly so they don't lose their notes
-     */
-    const userNotesAdapter = await storage.get("user_notes_adapter");
-    if (typeof userNotesAdapter === "undefined") {
-        await storage.set("user_notes_adapter", "synced_storage");
-    }
-
-    /*
-     * Migrate context menu
-     */
+async function migrateContextMenu(storage: SyncedStorage<any>): Promise<void> {
     let menu: TContextMenuItem[] = [];
     for (const [setting, preset] of [
         ["context_steam_store", ContextMenuPreset.SteamStore],
@@ -152,4 +137,24 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
         "context_protondb",
         "context_steam_keys",
     );
+}
+
+export default async function(storage: SyncedStorage<any>): Promise<void> {
+    await storage.remove("profile_pinned_bg");
+    await storage.remove("showlanguagewarning");
+    await storage.remove("showlanguagewarninglanguage");
+    await storage.remove("homepage_tab_selection");
+
+    /*
+     * We're switching default user_notes_adapter to idb, for users that were using default settings,
+     * store synced_storage explicitly so they don't lose their notes
+     */
+    const userNotesAdapter = await storage.get("user_notes_adapter");
+    if (typeof userNotesAdapter === "undefined") {
+        await storage.set("user_notes_adapter", "synced_storage");
+    }
+
+    await migrateAppLinks(storage);
+    await migrateProfileLinks(storage);
+    await migrateContextMenu(storage);
 }
