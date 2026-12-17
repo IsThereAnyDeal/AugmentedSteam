@@ -71,7 +71,8 @@ export async function process(path) {
 
         return {
             matches: [...(new Set([...matches].map(m => processPath(m[1])).flat()))],
-            excludes: [...(new Set([...excludes].map(m => processPath(m[1])).flat()))]
+            excludes: [...(new Set([...excludes].map(m => processPath(m[1])).flat()))],
+            run_at: "document_end"
         };
     }
     return null;

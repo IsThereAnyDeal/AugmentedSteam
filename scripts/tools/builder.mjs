@@ -29,14 +29,15 @@ function* contentScripts(srcDir, distDir, metafile, contentScriptsMap) {
             continue;
         }
 
-        let {matches, excludes} = settings;
+        let {matches, excludes, run_at} = settings;
         let {js, css} = outputMap.get(srcfilePath);
 
         yield {
             matches,
             excludes,
             js: [...js],
-            css: ["css/augmentedsteam.css", ...css]
+            css: ["css/augmentedsteam.css", ...css],
+            run_at
         };
     }
 }
