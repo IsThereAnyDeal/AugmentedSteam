@@ -383,7 +383,7 @@
         "context_protondb": "Search ProtonDB for '__query__'",
         "context_steam_keys": "Activate steam product keys within selection",
         "context": {
-            "item": "Context menu item",
+            "item": "Context Menu Item",
             "url": "URL",
             "common": "Common items",
             "add": "Add context menu item"
