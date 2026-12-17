@@ -8,8 +8,8 @@ export default class CWorkshop extends Context {}
 
 /**
  * @contentScript
- * @match *://steamcommunity.com/sharedfiles
- * @match *://steamcommunity.com/workshop
+ * @match *://steamcommunity.com/sharedfiles[/][?*]$
+ * @match *://steamcommunity.com/workshop[/][?*]$
  */
 export async function run(): Promise<void> {
     const params = await bootstrapLegacy();
