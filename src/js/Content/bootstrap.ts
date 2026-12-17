@@ -90,16 +90,11 @@ export async function bootstrap(config: {
         await hydration();
     }
 
-    if (document.querySelector("#as-menu")) {
+    if (document.body.dataset.augmented === "steam") {
         // already loaded
         throw new Error("Already loaded");
     }
-
-    // TODO headless mode
-    // TODO do we need this?
-    if (document.querySelector(SelectorMap.global.header) === null) {
-        throw new Error();
-    }
+    document.body.dataset.augmented = "steam";
 
     let language: Language|null;
     let user: UserInterface;
