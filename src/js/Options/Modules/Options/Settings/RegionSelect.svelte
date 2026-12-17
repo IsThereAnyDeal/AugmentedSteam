@@ -1,14 +1,17 @@
 <script lang="ts">
     import {
-        __always, __never,
+        __always,
+        __never,
         __options_addAnotherRegion,
-        __options_regionalHideworld, __options_regionalPriceMouse, __options_regionalPriceOn,
+        __options_regionalHideworld,
+        __options_regionalPriceMouse,
+        __options_regionalPriceOn,
         __thewordclear,
         __theworddefault
     } from "@Strings/_strings";
     import Toggle from "../Components/Toggle.svelte";
     import {onMount} from "svelte";
-    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
+    import Settings, {SettingsStore} from "@Core/Storage/Settings.svelte";
     import LocalizedCountryList from "../Components/LocalizedCountryList";
     import Select from "../Components/Select.svelte";
     import {L} from "@Core/Localization/Localization";
@@ -22,8 +25,7 @@
 
     function add() {
         selection.push("us");
-        selection = selection;
-        Settings.regional_countries = selection;
+        Settings.regional_countries = $state.snapshot(selection);
     }
 
     function reset() {
@@ -36,12 +38,12 @@
 
     function handleRemove(index: number) {
         selection.splice(index, 1);
-        Settings.regional_countries = selection;
+        Settings.regional_countries = $state.snapshot(selection);
     }
 
     function onchange(index: number, country: string) {
         selection.splice(index, 1, country);
-        Settings.regional_countries = selection;
+        Settings.regional_countries = $state.snapshot(selection);
     }
 
     onMount(() => {

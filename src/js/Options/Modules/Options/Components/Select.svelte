@@ -25,7 +25,7 @@
 
 <style>
     .option {
-        padding: var(--spacing-2) var(--spacing-3);
+        padding: var(--spacing-1) var(--spacing-3);
     }
 
     .label {
