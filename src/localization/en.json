@@ -382,6 +382,12 @@
         "context_steamdb_instant": "Instant Search SteamDB for '__query__'",
         "context_protondb": "Search ProtonDB for '__query__'",
         "context_steam_keys": "Activate steam product keys within selection",
+        "context": {
+            "item": "Context menu item",
+            "url": "URL",
+            "common": "Common items",
+            "add": "Add context menu item"
+        },
         "wsgf": "Show WSGF (Widescreen) information",
         "version_show": "Show change log when Augmented Steam updates",
         "steamcardexchange": "Show SteamCardExchange links on badges",

@@ -2,6 +2,7 @@ import Info from "@Core/Info";
 import type {SchemaKeys, SchemaValue, StorageInterface} from "@Core/Storage/Storage";
 import {SyncedStorage} from "@Core/Storage/SyncedStorage";
 import {CustomLinkPreset, getCustomLinkPreset} from "@Core/CustomLinkPresets";
+import type {TContextMenuItem, TContextMenuPreset} from "@Core/ContextMenuPresets";
 
 type TColor = string;
 type TShopId = number;
@@ -173,14 +174,7 @@ export interface SettingsSchema {
     ai_enabled: boolean,
     show_vaporlens_summary: boolean,
 
-    context_steam_store: boolean,
-    context_steam_lucky: boolean,
-    context_steam_market: boolean,
-    context_itad: boolean,
-    context_steamdb: boolean,
-    context_steamdb_instant: boolean,
-    context_protondb: boolean,
-    context_steam_keys: boolean,
+    context_menu: TContextMenuItem[]
 }
 
 export const DefaultSettings: Readonly<SettingsSchema> = {
@@ -337,14 +331,7 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     ai_enabled: true,
     show_vaporlens_summary: true,
 
-    context_steam_store: false,
-    context_steam_lucky: false,
-    context_steam_market: false,
-    context_itad: false,
-    context_steamdb: false,
-    context_steamdb_instant: false,
-    context_protondb: false,
-    context_steam_keys: false,
+    context_menu: []
 };
 
 

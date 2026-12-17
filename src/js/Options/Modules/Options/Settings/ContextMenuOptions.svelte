@@ -1,60 +1,189 @@
 <script lang="ts">
-    import {
-        __options_contextItad,
-        __options_contextProtondb,
-        __options_contextSteamdb,
-        __options_contextSteamdbInstant,
-        __options_contextSteamKeys,
-        __options_contextSteamLucky,
-        __options_contextSteamMarket,
-        __options_contextSteamStore
-    } from "@Strings/_strings";
+    import {__options_context_add, __remove} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
-    import Toggle from "../Components/Toggle.svelte";
-    import ContextMenu, {type ContextMenuKeys} from "@Background/Modules/ContextMenu/ContextMenu";
+    import ContextMenu from "@Background/Modules/ContextMenu/ContextMenu";
     import Settings from "@Core/Storage/Settings.svelte";
+    import ConfirmDialog from "@Core/Modals/ConfirmDialog";
+    import type {TContextMenuItem} from "@Core/ContextMenuPresets";
+    import {mount, unmount} from "svelte";
+    import ContextMenuDialog from "@Options/Modules/Options/Settings/ContextMenuDialog.svelte";
+    import AddIcon from "@Options/Modules/Icons/AddIcon.svelte";
+    import DeleteIcon from "@Options/Modules/Icons/DeleteIcon.svelte";
+    import SettingsIcon from "@Content/Icons/SettingsIcon.svelte";
+    import MoveHandleIcon from "@Content/Icons/MoveHandleIcon.svelte";
+    import {draggableItem, draggableList, dragHandle} from "@Options/Modules/Options/Settings/DraggableList.svelte";
 
-    async function onchange(key: ContextMenuKeys, value: boolean): Promise<void> {
-        Settings[key] = value;
-        ContextMenu.update(key);
+    let menu: TContextMenuItem[] = $derived(Settings.context_menu);
+
+    async function ondelete(index: number): Promise<void> {
+        if (!await ConfirmDialog({
+            title: L(__remove)
+        })) {
+            return;
+        }
+
+        await ContextMenu.delete(menu[index]!);
+        menu.splice(index, 1);
+        save();
+    }
+
+    function onedit(item: TContextMenuItem): void {
+        const modal = mount(ContextMenuDialog, {
+            target: document.body,
+            props: {
+                item,
+                onsave: (name: string, url: string) => {
+                    item.name = name;
+                    item.url = url;
+                    save();
+                    ContextMenu.update(item);
+                    unmount(modal);
+                },
+                oncancel: () => {
+                    unmount(modal);
+                }
+            }
+        });
+    }
+
+    function ondragend(result: TContextMenuItem[]): void {
+        menu = result;
+        save();
+        ContextMenu.build();
+    }
+
+    function addLink(): void {
+        const modal = mount(ContextMenuDialog, {
+            target: document.body,
+            props: {
+                item: {
+                    name: "",
+                    url: ""
+                },
+                onsave: (name: string, url: string) => {
+                    const item = {
+                        id: `menu-${Date.now()}`,
+                        name,
+                        url
+                    };
+                    menu.push(item);
+                    save();
+                    ContextMenu.add(item);
+                    unmount(modal);
+                },
+                oncancel: () => {
+                    unmount(modal);
+                }
+            }
+        });
+        save();
+    }
+
+    function save() {
+        Settings.context_menu = $state.snapshot(menu);
     }
 </script>
 
-<Toggle value={Settings.context_steam_store} ontoggle={value => onchange("context_steam_store", value)}>
-    {L(__options_contextSteamStore, {query: "..."})}
-</Toggle>
+<div>
+    <ul {@attach draggableList}>
+        {#each menu as item, index (item)}
+            <li {@attach draggableItem<TContextMenuItem>(item)}>
+                <div>
+                    <button type="button" class="handle" {@attach dragHandle<TContextMenuItem>({ondragend})}>
+                        <MoveHandleIcon />
+                    </button>
+                </div>
 
-<Toggle value={Settings.context_steam_lucky}
-        ontoggle={value => onchange("context_steam_lucky", value)}>
-    {L(__options_contextSteamLucky, {query: "..."})}
-</Toggle>
+                <div>
+                    <button type="button" class="edit" onclick={() => onedit(item)}>
+                        <SettingsIcon />
+                    </button>
+                </div>
 
-<Toggle value={Settings.context_steam_market}
-        ontoggle={value => onchange("context_steam_market", value)}>
-    {L(__options_contextSteamMarket, {query: "..."})}
-</Toggle>
+                <div class="main">
+                    <div>
+                        {item.name}
+                        <div class="url">{item.url}</div>
+                    </div>
+                </div>
 
-<Toggle value={Settings.context_itad}
-        ontoggle={value => onchange("context_itad", value)}>
-    {L(__options_contextItad, {query: "..."})}
-</Toggle>
+                <div>
+                    <button type="button" class="delete" onclick={() => ondelete(index)}>
+                        <DeleteIcon />
+                    </button>
+                </div>
+            </li>
+        {/each}
+    </ul>
+</div>
 
-<Toggle value={Settings.context_steamdb}
-        ontoggle={value => onchange("context_steamdb", value)}>
-    {L(__options_contextSteamdb, {query: "..."})}
-</Toggle>
+<button type="button" class="add" onclick={addLink}>
+    <AddIcon />
+    {L(__options_context_add)}
+</button>
 
-<Toggle value={Settings.context_steamdb_instant}
-        ontoggle={value => onchange("context_steamdb_instant", value)}>
-    {L(__options_contextSteamdbInstant, {query: "..."})}
-</Toggle>
 
-<Toggle value={Settings.context_protondb}
-        ontoggle={value => onchange("context_protondb", value)}>
-    {L(__options_contextProtondb, {query: "..."})}
-</Toggle>
+<style>
+    ul, li {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
 
-<Toggle value={Settings.context_steam_keys}
-        ontoggle={value => onchange("context_steam_keys", value)}>
-    {L(__options_contextSteamKeys)}
-</Toggle>
+    li {
+        min-height: 52px;
+        box-sizing: border-box;
+        border-radius: var(--r2);
+        padding: var(--spacing-3);
+        display: grid;
+        grid-template-columns: auto auto 1fr auto;
+        gap: var(--spacing-4);
+        align-items: center;
+        background: hsla(from var(--secondary) h s l / 0.4);
+
+        &:global(.is-dragged) {
+            background: hsla(from var(--accent) h s l / 0.4);
+        }
+
+        & + li {
+            margin-top: var(--spacing-1);
+        }
+    }
+
+    .main {
+        display: flex;
+        align-items: center;
+        line-height: var(--text-size);
+        gap: var(--spacing-2);
+        border-left: 1px solid var(--body-bg-color);
+        padding-left: var(--spacing-3);
+
+        & .url {
+            color: var(--text-sub);
+            font-size: 0.85em;
+        }
+    }
+
+    .handle:hover :global(i) {
+        color: var(--text-bright);
+        cursor: move;
+    }
+
+    .edit:hover :global(i) {
+        color: var(--highlight-color);
+    }
+
+    .delete:hover :global(i) {
+        color: var(--color-error);
+    }
+
+    .add {
+        color: var(--text-color);
+        margin-top: var(--spacing-3);
+        padding: var(--spacing-1) var(--spacing-3);
+
+        &:hover {
+            color: var(--text-bright);
+        }
+    }
+</style>

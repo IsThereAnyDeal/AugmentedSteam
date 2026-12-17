@@ -1,6 +1,8 @@
 import type {SyncedStorage} from "@Core/Storage/SyncedStorage";
 import {SettingsStore} from "@Core/Storage/Settings.svelte";
 import {CustomLinkPreset, getCustomLinkPreset} from "@Core/CustomLinkPresets";
+import {ContextMenuPreset, getContextMenuPreset, type TContextMenuItem} from "@Core/ContextMenuPresets";
+import ContextMenu from "@Background/Modules/ContextMenu/ContextMenu";
 
 export default async function(storage: SyncedStorage<any>): Promise<void> {
     await storage.remove("profile_pinned_bg");
@@ -115,4 +117,39 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
     if (typeof userNotesAdapter === "undefined") {
         await storage.set("user_notes_adapter", "synced_storage");
     }
+
+    /*
+     * Migrate context menu
+     */
+    let menu: TContextMenuItem[] = [];
+    for (const [setting, preset] of [
+        ["context_steam_store", ContextMenuPreset.SteamStore],
+        ["context_steam_lucky", ContextMenuPreset.SteamLucky],
+        ["context_steam_market", ContextMenuPreset.SteamMarket],
+        ["context_itad", ContextMenuPreset.ITAD],
+        ["context_steamdb", ContextMenuPreset.SteamDb],
+        ["context_steamdb_instant", ContextMenuPreset.SteamDbInstant],
+        ["context_protondb", ContextMenuPreset.ProtonDb],
+        ["context_steam_keys", ContextMenuPreset.SteamKeys],
+    ] as Array<[string, ContextMenuPreset]>) {
+        if (await storage.get(setting)) {
+            menu.push(Object.assign({id: setting}, getContextMenuPreset(preset)));
+        }
+    }
+
+    if (menu.length > 0) {
+        await SettingsStore.set("context_menu", menu);
+    }
+    await ContextMenu.build();
+
+    await storage.remove(
+        "context_steam_store",
+        "context_steam_lucky",
+        "context_steam_market",
+        "context_itad",
+        "context_steamdb",
+        "context_steamdb_instant",
+        "context_protondb",
+        "context_steam_keys",
+    );
 }
