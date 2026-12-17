@@ -58,7 +58,7 @@
         </div>
 
         <div class="field">
-            <div class="title">{__options_links_url}</div>
+            <div class="title">{L(__options_links_url)}</div>
             <input type="url" class="inpt" placeholder="https://" required bind:value={url}>
             <ul>
                 {#if type === "store"}
