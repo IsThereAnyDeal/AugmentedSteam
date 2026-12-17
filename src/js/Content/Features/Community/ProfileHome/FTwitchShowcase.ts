@@ -17,9 +17,9 @@ export default class FTwitchShowcase extends Feature<CProfileHome> {
             return;
         }
 
-        let selector = ".profile_summary a[href*='twitch.tv/']";
+        let selector = ".profile_summary a[href*='twitch.tv']";
         if (!Settings.profile_showcase_twitch_profileonly) {
-            selector += ", .customtext_showcase a[href*='twitch.tv/']";
+            selector += ", .customtext_showcase a[href*='twitch.tv']";
         }
         const search = document.querySelector<HTMLAnchorElement>(selector);
         if (!search) {
@@ -27,7 +27,7 @@ export default class FTwitchShowcase extends Feature<CProfileHome> {
             return;
         }
 
-        const m = search.href.match(/twitch\.tv\/(.+)/);
+        const m = search.href.match(/twitch\.tv(?:\/|%2F)(.+)/);
         if (!m) {
             this.message("No twitch link found");
             return;

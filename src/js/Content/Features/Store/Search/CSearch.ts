@@ -1,5 +1,4 @@
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
-import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import {bootstrapLegacy, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import storeFeatures from "@Content/Features/Store/storeFeatures";
@@ -9,28 +8,28 @@ import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import FIFeelLucky from "@Content/Features/Store/Search/FIFeelLucky";
 import FEarlyAccessSearch from "@Content/Features/Store/Search/FEarlyAccessSearch";
 import FDeckCompatibilityFix from "@Content/Features/Store/Search/FDeckCompatibilityFix";
-
-type MutationListener = () => void;
+import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 
 export default class CSearch extends Context {
 
     #eaChecked: Set<number> = new Set();
     #eaAppids: Set<number> = new Set();
 
-    #onMutation: MutationListener[] = [];
+    onMutation: ASEventHandler<void> = new ASEventHandler();
 
     constructor(params: ContextParams) {
         super(params);
-
-        DOMHelper.insertScript("scriptlets/Store/Search/executeSearchOverride.js");
 
         const searchResultsParent = document.querySelector("#search_results");
         if (!searchResultsParent) {
             console.error("Did not find search results")
         } else {
+            this.#handleEarlyAccess()
+                .then(() => this.onMutation.dispatch());
+
             const observer = new MutationObserver(async () => {
                 await this.#handleEarlyAccess();
-                for (const fn of this.#onMutation) { fn(); }
+                this.onMutation.dispatch();
             });
             observer.observe(searchResultsParent, {
                 childList: true,
@@ -39,18 +38,14 @@ export default class CSearch extends Context {
         }
     }
 
-    onMutation(listener: MutationListener): void {
-        this.#onMutation.push(listener);
-    }
-
     async #handleEarlyAccess(): Promise<void> {
         // TODO required only when early access or search features are enabled
         let appids: number[] = [];
 
         const rows = document.querySelectorAll<HTMLElement>(".search_result_row[data-ds-appid]:not([data-as-checked])");
         for(const row of rows) {
-            const appid = Number(row.dataset.dsAppid);
-            if (!this.#eaChecked.has(appid)) {
+            const appid = Number.parseInt(row.dataset.dsAppid!);
+            if (Number.isInteger(appid) && !this.#eaChecked.has(appid)) {
                 appids.push(appid);
             }
         }
@@ -70,8 +65,8 @@ export default class CSearch extends Context {
 
         for(const row of rows) {
             row.dataset.asChecked = "checked";
-            const appid = Number(row.dataset.dsAppid);
-            if (this.#eaAppids.has(appid)) {
+            const appid = Number.parseInt(row.dataset.dsAppid!);
+            if (Number.isInteger(appid) && this.#eaAppids.has(appid)) {
                 row.dataset.asEa = "1";
             }
         }

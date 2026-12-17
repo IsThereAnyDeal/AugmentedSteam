@@ -6,7 +6,7 @@ import fs from "node:fs/promises";
 import {sveltePreprocess} from "svelte-preprocess";
 import YAML from "yaml";
 import ManifestBuilder from "./manifestBuilder.mjs";
-import {process} from "./manifestPreprocess2.mjs";
+import {process} from "./manifestPreprocess.mjs";
 
 const __dirname = import.meta.dirname;
 

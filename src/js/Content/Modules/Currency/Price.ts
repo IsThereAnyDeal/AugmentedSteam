@@ -11,7 +11,8 @@ export default class Price {
 
         // remove separators
         let _price = price.trim()
-            .replace(format.thousand, "");
+            .replace(format.symbolFormat, "") // try to remove symbol, Peruvian S/. would break parsing due to .
+            .replaceAll(format.thousand, "");
 
         if (format.decimal !== ".") {
             // as expected by parseFloat()

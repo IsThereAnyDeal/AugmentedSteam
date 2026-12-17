@@ -14,23 +14,24 @@
         __userNote_syncInfo_3,
         __userNote_syncOption,
     } from "@Strings/_strings";
-    import Settings from "@Core/Storage/Settings.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import ITADConnection from "./Settings/ITADConnection.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
+    import OptionGroup from "../Components/OptionGroup.svelte";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import ITADConnection from "../Settings/ITADConnection.svelte";
     import NotesSyncControls from "@Options/Modules/Options/Settings/NotesSyncControls.svelte";
     import ITADApiFacade from "@Content/Facades/ITADApiFacade";
     import SyncEvents from "@Options/Modules/Options/Settings/SyncEvents.svelte";
     import {onMount} from "svelte";
     import type {TSyncEvent} from "@Background/Modules/IsThereAnyDeal/_types";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 
     let isConnected: boolean = $state(false);
     let events: TSyncEvent[] = $state([]);
@@ -45,7 +46,7 @@
 </script>
 
 
-<Section title="IsThereAnyDeal" {observer} {id}>
+<Section id="itad" title="IsThereAnyDeal" {sidebar} {observer}>
     <OptionGroup>
         <ITADConnection bind:isConnected
                         onsync={loadSyncEvents}

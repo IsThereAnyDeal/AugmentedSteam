@@ -15,13 +15,12 @@ import Context, {ContextParams} from "@Content/Modules/Context/Context";
 import AugmentedSteam from "@Content/Modules/AugmentedSteam";
 import ChangelogHandler from "@Core/Update/ChangelogHandler";
 import ITAD from "@Content/Modules/ITAD";
-import ReactDOM from "@Content/Steam/ReactDOM";
 import TimeUtils from "@Core/Utils/TimeUtils";
 import SteamFacade from "@Content/Facades/SteamFacade";
 import {mount} from "svelte";
 import FeatureStatus from "@Content/Modules/Widgets/AugmentedSteam/Components/FeatureStatus.svelte";
 import FeatureReport from "@Content/Modules/Context/FeatureReport.svelte.js";
-import {FeatureState} from "@Content/Modules/Context/FeatureState.svelte.js";
+import SelectorMap from "@Content/SelectorMap";
 
 Environment.CurrentContext = ContextType.ContentScript;
 
@@ -97,14 +96,9 @@ export async function bootstrap(config: {
     }
 
     // TODO headless mode
-    if (config.mode === EBootstrapMode.Legacy) {
-        if (document.getElementById("global_header") === null) {
-            throw new Error();
-        }
-    } else if (config.mode === EBootstrapMode.React) {
-        if (!ReactDOM.globalHeader()) {
-            throw new Error();
-        }
+    // TODO do we need this?
+    if (document.querySelector(SelectorMap.global.header) === null) {
+        throw new Error();
     }
 
     let language: Language|null;
@@ -152,7 +146,7 @@ export async function bootstrap(config: {
     );
 
     if (config.mode !== EBootstrapMode.LegacyHeadless) {
-        await (new AugmentedSteam(language, user, config.mode === EBootstrapMode.React)).build();
+        await (new AugmentedSteam(user)).build();
         await ChangelogHandler.checkVersion();
         await ITAD.init(user);
 

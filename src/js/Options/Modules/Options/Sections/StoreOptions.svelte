@@ -8,13 +8,6 @@
         __options_excludef2p,
         __options_followed,
         __options_general,
-        __options_homepageDefaultTab,
-        __options_homepageDefaultTabFree,
-        __options_homepageDefaultTabNewreleases,
-        __options_homepageDefaultTabRemember,
-        __options_homepageDefaultTabSpecials,
-        __options_homepageDefaultTabTopsellers,
-        __options_homepageDefaultTabUpcoming,
         __options_horizontalscrolling,
         __options_oneclickremovewl,
         __options_owned,
@@ -32,24 +25,26 @@
         __options_userNotes_userNotes,
         __options_userNotes_wishlist,
         __options_waitlist,
-        __options_wishlist, __store,
+        __options_wishlist,
+        __store,
         __tagShort,
         __wishlist,
     } from "@Strings/_strings";
-    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
-    import ColorToggle from "./Components/ColorToggle.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import Select from "./Components/Select.svelte";
+    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte.js";
+    import ColorToggle from "../Components/ColorToggle.svelte";
+    import OptionGroup from "../Components/OptionGroup.svelte";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import Select from "../Components/Select.svelte";
     import UserNotesAdapter from "@Content/Modules/UserNotes/UserNotesAdapter";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 
     function handleUserNotesAdapterChange(newType: string) {
         UserNotesAdapter.changeAdapter(newType as SettingsSchema['user_notes_adapter']);
@@ -57,7 +52,7 @@
 </script>
 
 
-<Section title={L(__store)} {observer} {id}>
+<Section id="store" title={L(__store)} {sidebar} {observer}>
     <h3>{L(__highlight)}</h3>
     <OptionGroup>
         <ColorToggle bind:enabled={Settings.highlight_owned}
@@ -194,16 +189,5 @@
 
     <OptionGroup>
         <Toggle bind:value={Settings.skip_got_steam}>{L(__options_skipGotSteam)}</Toggle>
-    </OptionGroup>
-
-    <OptionGroup>
-        <Select bind:value={Settings.homepage_tab_selection} label={L(__options_homepageDefaultTab)} options={[
-            ["remember", L(__options_homepageDefaultTabRemember)],
-            ["tab_newreleases_content_trigger", L(__options_homepageDefaultTabNewreleases)],
-            ["tab_topsellers_content_trigger", L(__options_homepageDefaultTabTopsellers)],
-            ["tab_upcoming_content_trigger", L(__options_homepageDefaultTabUpcoming)],
-            ["tab_specials_content_trigger", L(__options_homepageDefaultTabSpecials)],
-            ["tab_trendingfree_content_trigger", L(__options_homepageDefaultTabFree)]
-        ]} />
     </OptionGroup>
 </Section>

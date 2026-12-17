@@ -11,8 +11,7 @@ export default class FEarlyAccessSearch extends Feature<CSearch> {
     }
 
     override async apply(): Promise<void> {
-        this.#addSashes();
-        this.context.onMutation(() => this.#addSashes());
+        this.context.onMutation.subscribe(() => this.#addSashes(), true);
     }
 
     #addSashes(): void {

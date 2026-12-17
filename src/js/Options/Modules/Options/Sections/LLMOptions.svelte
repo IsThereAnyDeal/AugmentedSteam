@@ -6,22 +6,23 @@
         __options_ai_title,
         __options_showVaporlensSummary,
     } from "@Strings/_strings";
-    import Settings from "@Core/Storage/Settings.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import OptionGroup from "../Components/OptionGroup.svelte";
     import {slide} from "svelte/transition";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 </script>
 
 
-<Section title={L(__options_ai_title)} {observer} {id}>
+<Section id="llm" title={L(__options_ai_title)} {sidebar} {observer}>
     <OptionGroup>
         <Toggle bind:value={Settings.ai_enabled}>{L(__options_ai_killswitch)}
             <div class="note">{L(__options_ai_killswitchInfo)}</div>
@@ -82,7 +83,7 @@
 
 <style>
     .note {
-        color: var(--sub-color);
+        color: var(--text-sub);
         font-size: 12px;
     }
 

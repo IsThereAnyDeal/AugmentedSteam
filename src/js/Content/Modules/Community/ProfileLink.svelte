@@ -2,18 +2,17 @@
     import Settings from "@Core/Storage/Settings.svelte";
     import external from "@Content/externalLink";
     import ProfileLinkIcon from "@Icons/ProfileLinkIcon.svelte";
+    import type {Snippet} from "svelte";
 
     interface Props {
-        id: string;
         href: string;
-        iconUrl?: string|undefined;
-        children?: import('svelte').Snippet;
+        iconUrl?: string;
+        children: Snippet;
     }
 
     let {
-        id,
         href,
-        iconUrl = undefined,
+        iconUrl,
         children
     }: Props = $props();
 
@@ -24,9 +23,9 @@
 <div class="profile_count_link">
     <a class="link" {href} {@attach external}>
         {#if iconType !== "none"}
-            <ProfileLinkIcon {id} {iconUrl} gray={iconType === "gray"} />
+            <ProfileLinkIcon {iconUrl} gray={iconType === "gray"} />
         {/if}
-        <span class="count_link_label">{@render children?.()}</span>
+        <span class="count_link_label">{@render children()}</span>
         <span class="profile_count_link_total">&nbsp;</span> <!-- Steam spacing -->
     </a>
 </div>

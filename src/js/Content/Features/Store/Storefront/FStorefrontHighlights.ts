@@ -27,8 +27,11 @@ export default class FStorefrontHighlights extends Feature<CStoreFront> {
     #getAppids(nodes: NodeListOf<HTMLElement>): AppId[] {
         const appids: Set<AppId> = new Set();
         for (const node of nodes) {
-            const appid = new AppId(Number(node.dataset.dsAppid));
-            appids.add(appid);
+            const appidNum = Number(node.dataset.dsAppid);
+            if (!Number.isNaN(appidNum)) {
+                const appid = new AppId(appidNum);
+                appids.add(appid);
+            }
         }
         return [...appids];
     }

@@ -1,149 +1,193 @@
 <script lang="ts">
-    import {__options_addCustomLink, __options_icon, __options_name} from "@Strings/_strings";
-    import {onMount} from "svelte";
+    import {__options_links_add, __remove} from "@Strings/_strings";
+    import {mount, unmount} from "svelte";
     import {L} from "@Core/Localization/Localization";
-    import Settings, {DefaultSettings, type TCustomLink} from "@Core/Storage/Settings.svelte";
-    import ToggleIcon from "../../Icons/ToggleIcon.svelte";
-    import {slide} from "svelte/transition";
+    import {type TCustomLink} from "@Core/Storage/Settings.svelte";
     import DeleteIcon from "../../Icons/DeleteIcon.svelte";
     import AddIcon from "../../Icons/AddIcon.svelte";
+    import CustomLinkDialog from "@Options/Modules/Options/Settings/CustomLinkDialog.svelte";
+    import MoveHandleIcon from "@Content/Icons/MoveHandleIcon.svelte";
+    import ConfirmDialog from "@Core/Modals/ConfirmDialog";
+    import {draggableItem, draggableList, dragHandle} from "@Options/Modules/Options/Settings/DraggableList.svelte";
+    import SettingsIcon from "@Content/Icons/SettingsIcon.svelte";
+    import CustomLinkImg from "@Core/CustomLinkImg.svelte";
 
     interface Props {
-        type: "app"|"profile";
+        type: "store"|"community",
+        links: TCustomLink[],
+        onsave: (links: TCustomLink[]) => void
     }
 
-    let { type }: Props = $props();
+    let { type, links, onsave }: Props = $props();
 
-    let customLinks: TCustomLink[] = $state([]);
+    async function ondelete(index: number): Promise<void> {
+        if (!await ConfirmDialog({
+            title: L(__remove)
+        })) {
+            return;
+        }
+        links.splice(index, 1);
+        save();
+    }
 
-    function removeLink(index: number): void {
-        customLinks.splice(index, 1);
+    function onedit(link: TCustomLink): void {
+        const modal = mount(CustomLinkDialog, {
+            target: document.body,
+            props: {
+                type,
+                link,
+                onsave: (name: string, url: string, icon: string) => {
+                    link.name = name;
+                    link.url = url;
+                    link.icon = icon;
+                    save();
+                    unmount(modal);
+                },
+                oncancel: () => {
+                    unmount(modal);
+                }
+            }
+        });
+    }
+
+    function ondragend(result: TCustomLink[]): void {
+        links = result;
         save();
     }
 
     function addLink(): void {
-        const defaultLink: TCustomLink = type === "app"
-            ? DefaultSettings.app_custom_link[0]!
-            : DefaultSettings.profile_custom_link[0]!
-
-        customLinks.push({
-            enabled: defaultLink.enabled,
-            name: defaultLink.name,
-            url: defaultLink.url,
-            icon: defaultLink.icon
+        const modal = mount(CustomLinkDialog, {
+            target: document.body,
+            props: {
+                type,
+                link: {
+                    name: "",
+                    url: "",
+                    icon: ""
+                },
+                onsave: (name: string, url: string, icon: string) => {
+                    links.push({ name, url, icon });
+                    save();
+                    unmount(modal);
+                },
+                oncancel: () => {
+                    unmount(modal);
+                }
+            }
         });
         save();
     }
 
-    function toggleLink(link: TCustomLink): void {
-        link.enabled = !link.enabled;
-        save();
+    function save() {
+        onsave($state.snapshot(links));
     }
-
-    function save(): void {
-        customLinks = customLinks;
-
-        if (type === "app") {
-            Settings.app_custom_link = customLinks;
-        } else {
-            Settings.profile_custom_link = customLinks;
-        }
-    }
-
-    onMount(() => {
-        customLinks = (type === "app"
-            ? Settings.app_custom_link
-            : Settings.profile_custom_link
-        ) ?? [];
-    });
 </script>
 
 
 <div>
-    {#each customLinks as link, index (link)}
-        <div class="box" onchange={save} transition:slide={{axis: "y", duration: 200}}>
-            <div class="controls">
-                <button type="button" class="toggle" onclick={() => toggleLink(link)}>
-                    <ToggleIcon on={link.enabled} />
-                </button>
+    <ul {@attach draggableList}>
+        {#each links as link, index (link)}
+            <li {@attach draggableItem<TCustomLink>(link)}>
+                <div>
+                    <button type="button" class="handle" {@attach dragHandle<TCustomLink>({ondragend})}>
+                        <MoveHandleIcon />
+                    </button>
+                </div>
 
-                <button type="button" class="delete" onclick={() => removeLink(index)}>
-                    <DeleteIcon />
-                </button>
-            </div>
+                <div>
+                    <button type="button" class="edit" onclick={() => onedit(link)}>
+                        <SettingsIcon />
+                    </button>
+                </div>
 
-            <div>
-                <label>
-                    <span>{L(__options_name)}</span>
-                    <input type="text" class="inpt" size="30" maxlength="30" placeholder="Name"
-                           bind:value={link.name}>
-                </label>
+                <div class="main">
+                    <span class="ico"> <!-- for icon options in community links -->
+                        {#if link.icon !== ""}
+                            <CustomLinkImg src={link.icon} />
+                        {:else}
+                            <i></i>
+                        {/if}
+                    </span>
+                    <div>
+                        {link.name}
+                        <div class="url">{link.url}</div>
+                    </div>
+                </div>
 
-                <label>
-                    <span>URL</span>
-                    <input type="url" class="inpt" placeholder="URL"
-                           bind:value={link.url}>
-                    <span class="options">[ID], [NAME], [SLUG-], [SLUG_]</span>
-                </label>
-
-                <label>
-                    <span>{L(__options_icon)}</span>
-                    <input type="url" class="inpt" placeholder="Icon url"
-                           bind:value={link.icon}>
-                </label>
-            </div>
-        </div>
-    {/each}
-
-    <button type="button" class="add" onclick={addLink}>
-        <AddIcon />
-        {L(__options_addCustomLink)}
-    </button>
+                <div>
+                    <button type="button" class="delete" onclick={() => ondelete(index)}>
+                        <DeleteIcon />
+                    </button>
+                </div>
+            </li>
+        {/each}
+    </ul>
 </div>
+
+<button type="button" class="add" onclick={addLink}>
+    <AddIcon />
+    {L(__options_links_add)}
+</button>
 
 
 <style>
-    .box + .box {
-        margin-top: var(--spacing-4);
+    ul, li {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
     }
 
-
-    .controls {
-        display: flex;
-        justify-content: space-between;
+    li {
+        min-height: 52px;
+        box-sizing: border-box;
+        border-radius: var(--r2);
+        padding: var(--spacing-3);
+        display: grid;
+        grid-template-columns: auto auto 1fr auto;
+        gap: var(--spacing-4);
         align-items: center;
-        margin-bottom: 10px;
+        background: hsla(from var(--secondary) h s l / 0.4);
+
+        &:global(.is-dragged) {
+            background: hsla(from var(--accent) h s l / 0.4);
+        }
+
+        & + li {
+            margin-top: var(--spacing-1);
+        }
     }
 
-    .toggle:hover :global(i) {
+    .main {
+        display: flex;
+        align-items: center;
+        line-height: var(--text-size);
+        gap: var(--spacing-2);
+        border-left: 1px solid var(--body-bg-color);
+        padding-left: var(--spacing-3);
+
+        & .url {
+            color: var(--text-sub);
+            font-size: 0.85em;
+        }
+
+        & i {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    .handle:hover :global(i) {
         color: var(--text-bright);
+        cursor: move;
+    }
+
+    .edit:hover :global(i) {
+        color: var(--highlight-color);
     }
 
     .delete:hover :global(i) {
         color: var(--color-error);
-    }
-
-
-    label {
-        display: block;
-
-        & + label {
-            margin-top: 10px;
-        }
-    }
-
-    label span {
-        display: block;
-        font-size: 0.85em;
-        margin-bottom: 2px;
-
-        &.options {
-            margin: 2px 5px;
-        }
-    }
-
-    input[type=url] {
-        width: 100%;
     }
 
     .add {

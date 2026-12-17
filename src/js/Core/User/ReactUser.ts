@@ -3,36 +3,31 @@ import Long from "long";
 
 export default class ReactUser implements UserInterface {
 
-    private _signedIn: boolean = false;
-    private _steamId: string|undefined;
-    private _storeCountry: string|undefined;
-    private _profileUrl: string|undefined;
-    private _profilePath: string|undefined;
-    private _sessionId: string|null|undefined;
-    private _webApiToken: string|undefined;
+    #steamId: string|undefined;
+    #storeCountry: string|undefined;
 
     get isSignedIn(): boolean {
-        return !!this._steamId;
+        return !!this.#steamId;
     }
 
     set steamId(value: string) {
-        this._steamId = value;
+        this.#steamId = value;
     }
 
     get steamId(): string {
-        return this._steamId!;
+        return this.#steamId!;
     }
 
     get steamIdLong(): Long {
-        return Long.fromString(this._steamId!);
+        return Long.fromString(this.#steamId!);
     }
 
     set storeCountry(value: string) {
-        this._storeCountry = value;
+        this.#storeCountry = value;
     }
 
     get storeCountry(): string {
-        return this._storeCountry!;
+        return this.#storeCountry!;
     }
 
     get profileUrl(): string {
@@ -45,14 +40,6 @@ export default class ReactUser implements UserInterface {
 
     get sessionId(): string|null {
         throw new Error("Not supported");
-    }
-
-    set webApiToken(value: string | undefined) {
-        this._webApiToken = value;
-    }
-
-    async getWebApiToken(): Promise<string> {
-        return this._webApiToken!;
     }
 }
 

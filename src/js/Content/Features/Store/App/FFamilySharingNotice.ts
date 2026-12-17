@@ -17,6 +17,13 @@ export default class FFamilySharingNotice extends Feature<CApp> {
             return;
         }
 
+        // Steam's own feature list is always current, while our data can be cached for a few hours,
+        // e.g. for games released within the last few hours (#2417)
+        if (document.querySelector("a[href*='category2=62']")) { // "Family Sharing" feature
+            this.message("Family Sharing is listed on the store page");
+            return;
+        }
+
         const familySharing = (await this.context.data)?.family_sharing;
         if (familySharing) {
             return;

@@ -2,6 +2,7 @@
     import {L} from "@Core/Localization/Localization";
     import {
         __all,
+        __community,
         __discussions,
         __guides,
         __news,
@@ -12,7 +13,6 @@
         __options_friendActivity,
         __options_friendsAndGroups,
         __options_friendsAppendNickname,
-        __options_general,
         __options_group,
         __options_groupLinks,
         __options_hideannouncementcomments,
@@ -25,7 +25,6 @@
         __options_profileLinkImagesColor,
         __options_profileLinkImagesGray,
         __options_profileLinkImagesNone,
-        __options_profileLinks,
         __options_profileShowcaseOwnTwitch,
         __options_profileShowcaseTwitch,
         __options_profileShowcaseTwitchProfileonly,
@@ -45,27 +44,27 @@
         __reviews,
         __workshop_workshop,
     } from "@Strings/_strings";
-    import Settings from "@Core/Storage/Settings.svelte";
-    import OptionGroup from "./Components/OptionGroup.svelte";
-    import Section from "./Components/Section.svelte";
-    import Toggle from "./Components/Toggle.svelte";
-    import CustomLinks from "./Settings/CustomLinks.svelte";
-    import Select from "./Components/Select.svelte";
-    import HideSpamCommentsSettings from "./Settings/HideSpamCommentsSettings.svelte";
-    import SubOptions from "./Components/SubOptions.svelte";
-    import QuickSellSettings from "./Settings/QuickSellSettings.svelte";
-    import ProfileLink from "@Options/Modules/Options/Components/ProfileLink.svelte";
+    import Settings from "@Core/Storage/Settings.svelte.js";
+    import OptionGroup from "../Components/OptionGroup.svelte";
+    import Section from "../Components/Section.svelte";
+    import Toggle from "../Components/Toggle.svelte";
+    import CustomLinks from "../Settings/CustomLinks.svelte";
+    import Select from "../Components/Select.svelte";
+    import HideSpamCommentsSettings from "../Settings/HideSpamCommentsSettings.svelte";
+    import SubOptions from "../Components/SubOptions.svelte";
+    import QuickSellSettings from "../Settings/QuickSellSettings.svelte";
+    import Sidebar from "@Options/Modules/Sidebar.svelte";
 
     interface Props {
-        observer: IntersectionObserver,
-        id: string
+        sidebar: Sidebar,
+        observer: IntersectionObserver
     }
 
-    let { observer, id }: Props = $props();
+    let { sidebar, observer }: Props = $props();
 </script>
 
 
-<Section title={L(__options_general)} {observer} {id}>
+<Section id="community" title={L(__community)} {sidebar} {observer}>
     <OptionGroup>
         <Select bind:value={Settings.community_default_tab} label={L(__options_communityDefaultTab)} options={[
             ["", L(__all)],
@@ -78,14 +77,6 @@
             ["allnews", L(__news)],
             ["guides", L(__guides)],
             ["reviews", L(__reviews)],
-        ]} />
-    </OptionGroup>
-
-    <OptionGroup>
-        <Select bind:value={Settings.show_profile_link_images} label={L(__options_profileLinkImages)} options={[
-            ["gray", L(__options_profileLinkImagesGray)],
-            ["color", L(__options_profileLinkImagesColor)],
-            ["none", L(__options_profileLinkImagesNone)]
         ]} />
     </OptionGroup>
 
@@ -104,6 +95,14 @@
         <HideSpamCommentsSettings />
     </OptionGroup>
 
+    <OptionGroup>
+        <Select bind:value={Settings.show_profile_link_images} label={L(__options_profileLinkImages)} options={[
+            ["gray", L(__options_profileLinkImagesGray)],
+            ["color", L(__options_profileLinkImagesColor)],
+            ["none", L(__options_profileLinkImagesNone)]
+        ]} />
+    </OptionGroup>
+
     <h3>{L(__options_market)}</h3>
     <Toggle bind:value={Settings.showmarkettotal}>{L(__options_marketTotal)}</Toggle>
     <Toggle bind:value={Settings.showlowestmarketprice}>{L(__options_showlowestmarketprice)}</Toggle>
@@ -118,7 +117,26 @@
         <Toggle bind:value={Settings.show1clickgoo}>{L(__options_show1clickgoo)}</Toggle>
     </OptionGroup>
 
-    <h3>{L(__options_profile)}</h3>
+    <h3>{L(__options_friendsAndGroups)}</h3>
+    <OptionGroup>
+        <Toggle bind:value={Settings.friends_append_nickname}>{L(__options_friendsAppendNickname)}</Toggle>
+    </OptionGroup>
+
+    <h3>{L(__options_friendActivity)}</h3>
+    <OptionGroup>
+        <Toggle bind:value={Settings.replacecommunityhublinks}>{L(__options_replacecommunityhublinks)}</Toggle>
+        <Toggle value={Settings.hideannouncementcomments ?? false}
+                ontoggle={(value) => Settings.hideannouncementcomments = value}>{L(__options_hideannouncementcomments)}</Toggle>
+    </OptionGroup>
+
+    <h3>{L(__options_group)}</h3>
+    <OptionGroup>
+        <h3>{L(__options_groupLinks)}</h3>
+        <Toggle bind:value={Settings.group_steamgifts}>SteamGifts</Toggle>
+    </OptionGroup>
+</Section>
+
+<Section id="profile" title={L(__options_profile)} {sidebar} {observer}>
     <OptionGroup>
         <Toggle bind:value={Settings.show_custom_themes}>{L(__options_showCustomThemes)}</Toggle>
         <Toggle bind:value={Settings.show_wishlist_link}>{L(__options_showWishlistLink)}</Toggle>
@@ -141,41 +159,24 @@
     </OptionGroup>
 
     <OptionGroup>
-        <h3>{L(__options_profileLinks)}</h3>
-        {#if Settings.language === "schinese" || Settings.language === "tchinese"}
-            <Toggle bind:value={Settings.profile_steamrepcn}>
-                <ProfileLink id="steamrepcn" type={Settings.show_profile_link_images}>SteamrepCN</ProfileLink>
-            </Toggle>
-        {/if}
-        <Toggle bind:value={Settings.profile_steamdbcalc}>
-            <ProfileLink id="steamdbcalc" type={Settings.show_profile_link_images}>SteamDB</ProfileLink>
-        </Toggle>
-        <Toggle bind:value={Settings.profile_steamgifts}>
-            <ProfileLink id="steamgifts" type={Settings.show_profile_link_images}>SteamGifts</ProfileLink>
-        </Toggle>
-        <Toggle bind:value={Settings.profile_steamtrades}>
-            <ProfileLink id="steamtrades" type={Settings.show_profile_link_images}>SteamTrades</ProfileLink>
-        </Toggle>
-        <Toggle bind:value={Settings.profile_backpacktf}>
-            <ProfileLink id="backpacktf" type={Settings.show_profile_link_images}>Backpack.tf</ProfileLink>
-        </Toggle>
+        <div class={["custom-links", {
+            "ico-grayscale": Settings.show_profile_link_images === "gray",
+            "ico-none": Settings.show_profile_link_images === "none"
+        }]}>
+            <CustomLinks type="community" links={Settings.profile_custom_link} onsave={links => Settings.profile_custom_link = links} />
+        </div>
     </OptionGroup>
-
-    <OptionGroup>
-        <CustomLinks type="profile" />
-    </OptionGroup>
-
-    <h3>{L(__options_group)}</h3>
-    <h3>{L(__options_groupLinks)}</h3>
-    <Toggle bind:value={Settings.group_steamgifts}>
-        <ProfileLink id="steamgifts" type={Settings.show_profile_link_images}>SteamGifts</ProfileLink>
-    </Toggle>
-
-    <h3>{L(__options_friendsAndGroups)}</h3>
-    <Toggle bind:value={Settings.friends_append_nickname}>{L(__options_friendsAppendNickname)}</Toggle>
-
-    <h3>{L(__options_friendActivity)}</h3>
-    <Toggle bind:value={Settings.replacecommunityhublinks}>{L(__options_replacecommunityhublinks)}</Toggle>
-    <Toggle value={Settings.hideannouncementcomments ?? false}
-            ontoggle={(value) => Settings.hideannouncementcomments = value}>{L(__options_hideannouncementcomments)}</Toggle>
 </Section>
+
+
+<style>
+    .custom-links {
+        &.ico-grayscale :global(span.ico) {
+            filter: grayscale(100%);
+        }
+
+        &.ico-none :global(span.ico) {
+            display: none;
+        }
+    }
+</style>

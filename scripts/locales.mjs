@@ -3,7 +3,6 @@ import {Command} from "commander";
 import {readdir} from "node:fs/promises";
 import path from "node:path";
 import Compiler from "./tools/locale/compiler.mjs";
-import Downloader from "./tools/locale/downloader.mjs";
 
 const __dirname = import.meta.dirname;
 const LocalizationsPath = `${__dirname}/../src/localization`;
@@ -15,6 +14,8 @@ program
     .command("download")
     .description("Download locales from POEditor")
     .action(async () => {
+        const {default: Downloader} = await import("./tools/locale/downloader.mjs");
+
         const downloader = new Downloader(LocalizationsPath);
         await downloader.download();
     });
@@ -22,7 +23,8 @@ program
 program
     .command("compile")
     .description("Compile locales")
-    .action(async () => {
+    .option("-e, --english", "Only compile english", false)
+    .action(async (options) => {
         const compiler = new Compiler(LocalizationsPath, CompiledPath);
 
         const en = await compiler.compile("en");
@@ -34,18 +36,20 @@ program
         await compiler.save("en", en);
         console.log(`${chalk.green("OK")} en`);
 
-        const files = await readdir(LocalizationsPath, {recursive: false});
-        for (const file of files) {
-            if (/^_/.test(file) || path.extname(file) !== ".json") {
-                continue;
+        if (!options.english) {
+            const files = await readdir(LocalizationsPath, {recursive: false});
+            for (const file of files) {
+                if (/^_/.test(file) || path.extname(file) !== ".json") {
+                    continue;
+                }
+
+                const lang = path.basename(file, ".json");
+                if (lang === "en") { continue; }
+
+                const compiled = await compiler.compile(lang, en.strings, keys);
+                await compiler.save(lang, compiled);
+                console.log(`${chalk.green("OK")} ${lang}`);
             }
-
-            const lang = path.basename(file, ".json");
-            if (lang === "en") { continue; }
-
-            const compiled = await compiler.compile(lang, en.strings, keys);
-            await compiler.save(lang, compiled);
-            console.log(`${chalk.green("OK")} ${lang}`);
         }
     });
 

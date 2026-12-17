@@ -4,11 +4,11 @@
     import {__about, __news, __thewordoptions} from "@Strings/_strings";
 
     interface Props {
-        selected: string;
+        page: string;
     }
 
     let {
-        selected = $bindable()
+        page = $bindable()
     }: Props = $props();
 
     const options = [
@@ -29,8 +29,8 @@
             {#each options as [value, label]}
                 <li>
                     <button type="button"
-                            class={{selected: selected === value}}
-                            onclick={() => selected = value!}>{label}</button>
+                            class={{selected: page === value}}
+                            onclick={() => page = value!}>{label}</button>
                 </li>
             {/each}
         </menu>

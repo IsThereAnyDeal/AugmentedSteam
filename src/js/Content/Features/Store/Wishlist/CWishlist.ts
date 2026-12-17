@@ -4,7 +4,6 @@ import FWishlistUserNotes from "./FWishlistUserNotes";
 import FWishlistStats from "./FWishlistStats";
 import FEmptyWishlist from "./FEmptyWishlist";
 import FExportWishlist from "./FExportWishlist";
-import ContextType from "@Content/Modules/Context/ContextType";
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import SteamFacade from "@Content/Facades/SteamFacade";
 import {WishlistDOM} from "@Content/Features/Store/Wishlist/Utils/WishlistDOM";
@@ -15,7 +14,6 @@ import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 import FWishlistRestorePriceCut from "@Content/Features/Store/Wishlist/FWishlistRestorePriceCut";
 import {bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
-import FAlternativeLinuxIcon from "@Content/Features/Store/Common/FAlternativeLinuxIcon";
 import storeFeatures from "@Content/Features/Store/storeFeatures";
 
 export interface WishlistEntry {
@@ -84,9 +82,7 @@ export default class CWishlist extends Context {
 /**
  * @contentScripts
  * @match *://*.steampowered.com/wishlist
- * @match *://*.steampowered.com/wishlist/(id|profiles)/*
  * @match *://*.steampowered.com//wishlist
- * @match *://*.steampowered.com//wishlist/(id|profiles)/*
  */
 export async function run(): Promise<void> {
     const params = await bootstrapReact();

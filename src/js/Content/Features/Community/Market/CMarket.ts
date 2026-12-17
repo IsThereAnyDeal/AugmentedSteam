@@ -3,7 +3,6 @@ import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import {bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import FMarketStats from "@Content/Features/Community/Market/FMarketStats";
-import FMarketLowestPrice from "@Content/Features/Community/Market/FMarketLowestPrice";
 import FHighlightMarketItems from "@Content/Features/Community/Market/FHighlightMarketItems";
 import FSoldAmountLastDay from "@Content/Features/Community/Market/FSoldAmountLastDay";
 import RequestData from "@Content/Modules/Data/RequestData";
@@ -11,6 +10,8 @@ import FBadgePageLink from "@Content/Features/Community/Market/FBadgePageLink";
 import FBackgroundPreviewLink from "@Content/Features/Community/Market/FBackgroundPreviewLink";
 
 export const enum MarketPage {
+    Home,
+    Search,
     Listing,
     Other
 }
@@ -81,8 +82,14 @@ export default class CMarket extends Context {
         this.itemClass = null;
 
         this.#currentUrl = window.location.href;
+        const currentUrl = new URL(this.#currentUrl);
+
         let m;
-        if ((m = this.#currentUrl.match(/\/market\/listings\/(\d+)\/([^\/]+)/))) {
+        if (currentUrl.pathname.match(/\/market\/?$/)) {
+            this.currentPage = MarketPage.Home;
+        } else if (currentUrl.pathname.match(/\/search\/?$/)) {
+            this.currentPage = MarketPage.Search;
+        } else if ((m = currentUrl.pathname.match(/\/market\/listings\/(\d+)\/([^\/]+)/))) {
             this.currentPage = MarketPage.Listing;
             this.appid = Number(m[1]);
             this.marketHash = m[2]!;

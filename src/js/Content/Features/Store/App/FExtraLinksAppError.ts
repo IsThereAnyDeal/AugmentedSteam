@@ -32,18 +32,17 @@ export default class FExtraLinksAppError extends Feature<CApp> {
 
         const hasExtraLinks = Settings.showitadlinks
             || Settings.showsteamdb
-            || Settings.showsteamcardexchange
-            || Settings.showprotondb
-            || Settings.showcompletionistme
-            || Settings.showpcgw
-            || Settings.app_custom_link.some(link => link.enabled);
+            || (Settings.app_custom_link && Settings.app_custom_link.length > 0);
 
         if (hasExtraLinks) {
             mount(AppLinks, {
                 target: document.querySelector("#error_box")!,
                 props: {
-                    appid: this.context.appid,
-                    communityAppid: this.context.appid,
+                    data: {
+                        storeid: this.context.storeid,
+                        appid: this.context.appid,
+                        communityAppid: this.context.appid
+                    },
                     appPage: false
                 }
             });

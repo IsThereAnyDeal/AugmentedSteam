@@ -1,81 +1,85 @@
 <script lang="ts">
     import external from "@Content/externalLink";
+    import type {Snippet} from "svelte";
+    import CustomLinkImg from "@Core/CustomLinkImg.svelte";
 
     interface Props {
-        href: string;
-        icon?: string;
-        iconUrl?: string|null;
-        isCommunity?: boolean;
-        children?: import('svelte').Snippet;
+        href: string,
+        icon?: string,
+        iconUrl?: string|null,
+        children: Snippet
     }
 
     let {
         href,
         icon = "",
         iconUrl = null,
-        isCommunity = false,
         children
     }: Props = $props();
 </script>
 
 
-<a class="btnv6_blue_hoverfade btn_medium {icon}"
-    class:es_community_btn={isCommunity}
-    class:es_app_btn={!isCommunity}
-   {@attach external} {href}
->
-    <span>
-        {#if iconUrl}
-            <i class="ico16" style="background: url({iconUrl}); background-size: contain;"></i>
-        {:else}
-            <i class="ico16"></i>
-        {/if}
-        {@render children?.()}
-    </span>
+<a class={{
+    steamdb_ico: icon === "steamdb_ico",
+    itad_ico: icon === "itad_ico"
+  }} {@attach external} {href}>
+    {#if iconUrl}
+        <CustomLinkImg src={iconUrl} />
+    {:else}
+        <i></i>
+    {/if}
+    {@render children()}
 </a>
 
 
 <style>
-    .es_app_btn {
-        display: block !important;
-        margin-bottom: 6px;
-    }
-    .es_app_btn .ico16 {
-        margin-right: 12px !important;
+    a {
+        border-radius: 2px;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        text-decoration: none;
+        color: #67c1f5;
+        background: rgba(103, 193, 245, 0.2);
+        padding: 1px 16px;
+        font-size: 15px;
+        line-height: 30px;
+
+        &:hover {
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(-60deg, #417a9b 5%, #67c1f5 95%);
+        }
+
+        &:hover :global(img) {
+            filter: drop-shadow(0 2px 2px black);
+        }
+
+        & + :global(a) {
+            margin-top: 6px;
+        }
     }
 
-    .es_community_btn .ico16 {
-        margin-right: 3px !important;
-    }
+    i {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        background-size: contain;
 
-    .steamdb_ico i {
-        background-image: url("extension://img/steamdb_store.png");
-    }
-    .steamdb_ico:hover i {
-        background-image: url("extension://img/steamdb_store_black.png");
-    }
-    .itad_ico i {
-        background-image: url("extension://img/itad_small.png");
-    }
-    .itad_ico:hover i {
-        background-image: url("extension://img/itad_small_black.png");
-    }
-    .as_youtube_btn i {
-        background-image: url("extension://img/icon-youtube.png");
-    }
-    .twitch_btn i {
-        background-image: url("extension://img/icon-twitch.png");
-    }
-    .pcgw_btn i {
-        background-image: url("extension://img/pcgw.png");
-    }
-    .completionistme_btn i {
-        background-image: url("extension://img/icon-completionistme.png");
-    }
-    .protondb_btn i {
-        background-image: url("extension://img/icon-protondb.png");
-    }
-    .cardexchange_btn i {
-        background-image: url("extension://img/steamcardexchange.png");
+        .steamdb_ico & {
+            background-image: url("extension://img/steamdb_store.png");
+        }
+        .steamdb_ico:hover & {
+            background-image: url("extension://img/steamdb_store_black.png");
+        }
+
+        .itad_ico & {
+            background-image: url("extension://img/itad_small.png");
+        }
+        .itad_ico:hover & {
+            background-image: url("extension://img/itad_small_black.png");
+        }
     }
 </style>

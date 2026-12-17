@@ -20,11 +20,7 @@ export default class FSearchHighlights extends Feature<CSearch> {
     
     override async apply(): Promise<void> {
         this.highlighter.insertStyles();
-
-        this.#highlight();
-        this.context.onMutation(() => {
-            this.#highlight();
-        });
+        this.context.onMutation.subscribe(() => this.#highlight(), true);
     }
 
     async #highlight(): Promise<void> {

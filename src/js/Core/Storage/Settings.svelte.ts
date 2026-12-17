@@ -1,11 +1,11 @@
 import Info from "@Core/Info";
 import type {SchemaKeys, SchemaValue, StorageInterface} from "@Core/Storage/Storage";
 import {SyncedStorage} from "@Core/Storage/SyncedStorage";
+import {CustomLinkPreset, getCustomLinkPreset} from "@Core/CustomLinkPresets";
 
 type TColor = string;
 type TShopId = number;
 export type TCustomLink = {
-    enabled: boolean,
     name: string,
     url: string,
     icon: string
@@ -66,17 +66,9 @@ export interface SettingsSchema {
     showmcus: boolean,
     showoc: boolean,
     showhltb: boolean,
-    showyoutube: boolean,
-    showtwitch: boolean,
-    showpcgw: boolean,
-    showcompletionistme: boolean,
-    showprotondb: boolean,
     showviewinlibrary: boolean,
-    showsteamcardexchange: boolean,
     showitadlinks: boolean,
     showsteamdb: boolean,
-    showyoutubegameplay: boolean,
-    showyoutubereviews: boolean,
     showwsgf: boolean,
     exfgls: boolean,
     app_custom_link: Array<TCustomLink>,
@@ -102,15 +94,7 @@ export interface SettingsSchema {
     showwishliststats: boolean,
     oneclickremovewl: boolean,
     user_notes_adapter: "synced_storage" | "idb",
-    showlanguagewarning: boolean,
-    showlanguagewarninglanguage: string,
-    homepage_tab_selection:
-        "remember"
-        | "tab_newreleases_content_trigger"
-        | "tab_topsellers_content_trigger"
-        | "tab_upcoming_content_trigger"
-        | "tab_specials_content_trigger"
-        | "tab_trendingfree_content_trigger",
+    auto_redirect_language: boolean,
     send_age_info: boolean,
     removebroadcasts: boolean,
     prevent_video_pause: boolean,
@@ -148,11 +132,7 @@ export interface SettingsSchema {
     show_profile_link_images: "gray" | "color" | "none",
     show_custom_themes: boolean,
     friends_append_nickname: boolean,
-    profile_steamrepcn: boolean,
-    profile_steamgifts: boolean,
-    profile_steamtrades: boolean,
-    profile_steamdbcalc: boolean,
-    profile_backpacktf: boolean,
+
     profile_steamid: boolean,
     profile_custom_link: Array<TCustomLink>,
     group_steamgifts: boolean,
@@ -260,26 +240,18 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     showmcus: true,
     showoc: true,
     showhltb: true,
-    showyoutube: true,
-    showtwitch: true,
-    showpcgw: true,
-    showcompletionistme: false,
-    showprotondb: false,
     showviewinlibrary: false,
-    showsteamcardexchange: false,
     showitadlinks: true,
     showsteamdb: true,
-    showyoutubegameplay: true,
-    showyoutubereviews: true,
     showwsgf: true,
     exfgls: true,
     app_custom_link: [
-        {
-            enabled: true,
-            name: "Google",
-            url: "https://www.google.com/search?q=[ID]+[NAME]",
-            icon: "https://www.google.com/images/branding/product/ico/googleg_lodp.ico"
-        },
+        getCustomLinkPreset(CustomLinkPreset.PCGW)!,
+        getCustomLinkPreset(CustomLinkPreset.Twitch)!,
+        getCustomLinkPreset(CustomLinkPreset.YouTube)!,
+        getCustomLinkPreset(CustomLinkPreset.YouTubeReviews)!,
+        getCustomLinkPreset(CustomLinkPreset.YouTubeGameplay)!,
+        getCustomLinkPreset(CustomLinkPreset.Google)!,
     ],
 
     customize_apppage: {},
@@ -303,9 +275,7 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     showwishliststats: true,
     oneclickremovewl: false,
     user_notes_adapter: "synced_storage",
-    showlanguagewarning: true,
-    showlanguagewarninglanguage: "english",
-    homepage_tab_selection: "remember",
+    auto_redirect_language: false,
     send_age_info: true,
     removebroadcasts: false,
     prevent_video_pause: false,
@@ -333,19 +303,12 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     show_profile_link_images: "gray",
     show_custom_themes: true,
     friends_append_nickname: false,
-    profile_steamrepcn: true,
-    profile_steamgifts: true,
-    profile_steamtrades: true,
-    profile_steamdbcalc: true,
-    profile_backpacktf: true,
     profile_steamid: true,
     profile_custom_link: [
-        {
-            enabled: true,
-            name: "Google",
-            url: "https://www.google.com/search?q=[ID]",
-            icon: "https://www.google.com/images/branding/product/ico/googleg_lodp.ico"
-        },
+        getCustomLinkPreset(CustomLinkPreset.SteamGiftsUser)!,
+        getCustomLinkPreset(CustomLinkPreset.SteamTradesUser)!,
+        getCustomLinkPreset(CustomLinkPreset.SteamDbCalc)!,
+        getCustomLinkPreset(CustomLinkPreset.BackpackTFProfile)!,
     ],
     group_steamgifts: true,
     steamcardexchange: true,

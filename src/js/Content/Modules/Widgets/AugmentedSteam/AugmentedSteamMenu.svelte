@@ -166,6 +166,7 @@
         &:hover {
             background: #dcdedf;
             color: #171a21;
+            text-decoration: none;
         }
     }
 </style>

@@ -2,14 +2,16 @@
     import type {Snippet} from "svelte";
 
     interface Props {
-        title: string,
+        title?: string,
         children: Snippet
     }
 
     let { title, children }: Props = $props();
 </script>
 
-<div class="block responsive_apppage_details_right heading">{title}</div>
+{#if title}
+    <div class="block responsive_apppage_details_right heading">{title}</div>
+{/if}
 <div class="block underlined_links">
     <div class="block_content">
         <div class="block_content_inner">

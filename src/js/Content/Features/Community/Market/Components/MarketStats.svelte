@@ -195,33 +195,32 @@
     {:else}
         <ul>
             <li>
-                {getPrice(buyTotal)}
+                {getPrice(sellTotal)}
                 <div>
                     {L(__market_earned)}
-                    {#if buyEvents > 0}
-                        <span>({L(__market_inEvents, {count: buyEvents})})</span>
-                    {/if}
-                </div>
-            </li>
-
-            <li>
-                {getPrice(sellTotal)}
-
-                <div>
-                    {L(__market_spent)}
                     {#if sellEvents > 0}
                         <span>({L(__market_inEvents, {count: sellEvents})})</span>
                     {/if}
                 </div>
             </li>
 
+            <li>
+                {getPrice(buyTotal)}
+                <div>
+                    {L(__market_spent)}
+                    {#if buyEvents > 0}
+                        <span>({L(__market_inEvents, {count: buyEvents})})</span>
+                    {/if}
+                </div>
+            </li>
+
             <li class={{
-                    profit: buyTotal <= sellTotal,
-                    deficit: buyTotal > sellTotal
+                    profit: sellTotal >= buyTotal,
+                    deficit: sellTotal < buyTotal
                 }}>
-                {#if buyTotal <= sellTotal}+{:else}-{/if}<!--
-                -->{getPrice(sellTotal - buyTotal)}
-                <div>{L(buyTotal < sellTotal ? __market_netGain : __market_netSpent)}</div>
+                {#if sellTotal >= buyTotal}+{:else}-{/if}<!--
+                -->{getPrice(Math.abs(sellTotal - buyTotal))}
+                <div>{L(sellTotal >= buyTotal ? __market_netGain : __market_netSpent)}</div>
             </li>
         </ul>
     {/if}
