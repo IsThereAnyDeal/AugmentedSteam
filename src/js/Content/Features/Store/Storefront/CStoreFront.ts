@@ -35,7 +35,7 @@ export default class CStoreFront extends Context {
 
 /**
  * @contentScript
- * @match *://store.steampowered.com/[?*]
+ * @match *://store.steampowered.com/[?*]$
  */
 export async function run(): Promise<void> {
     const params = await bootstrapLegacy();

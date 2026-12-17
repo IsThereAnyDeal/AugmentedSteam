@@ -29,24 +29,36 @@ function expandPath(path) {
 function processPath(path) {
     path = path.replaceAll("\\/", "/");
 
-    let result = expandPath(path);
+    const result = new Set();
+    for (const parsed of expandPath(path)) {
 
-    for (let parsed of result) {
-        if (/[*/]$/.test(parsed) || parsed.includes("?")) {
-            continue;
-        }
+        if (parsed.endsWith("$")) { // match exact URL, do not expand
+            result.add(parsed.replace(/\$$/, ""));
+        } else {
+            result.add(parsed);
 
-        result.push(`${parsed}?*`);
+            if (parsed.includes("?")) {
+                // we're matching query string in the URL, don't expand further
+                continue;
+            }
+            if (parsed.endsWith("/*")) {
+                // no other expansion
+                continue;
+            }
 
-        if (!result.includes(`${parsed}/*`)) {
-            result.push(
-                `${parsed}/`,
-                `${parsed}/?*`,
-            );
+            if (parsed.endsWith("/")) {
+                // if the pattern ends with slash, just add * which will also cover query params
+                result.add(`${parsed}*`);
+            } else if (!/[*\/]$/.test(parsed)) {
+                // if the pattern doesn't end with neither * nor /, expand fully to cover all scenarios
+                result.add(`${parsed}?*`);
+                result.add(`${parsed}/`);
+                result.add(`${parsed}/*`);
+            }
         }
     }
 
-    return result.sort();
+    return [...result].sort();
 }
 
 export async function process(path) {
