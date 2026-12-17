@@ -1,11 +1,11 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CSearch from "@Content/Features/Store/Search/CSearch";
-import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FIFeelLucky extends Feature<CSearch> {
 
     override async isEnabled(): Promise<boolean> {
-        return Settings.context_steam_lucky;
+        // enabled by using search param
+        return true;
     }
 
     override async apply(): Promise<void> {
