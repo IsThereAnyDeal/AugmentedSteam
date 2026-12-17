@@ -140,10 +140,16 @@ async function migrateContextMenu(storage: SyncedStorage<any>): Promise<void> {
 }
 
 export default async function(storage: SyncedStorage<any>): Promise<void> {
-    await storage.remove("profile_pinned_bg");
-    await storage.remove("showlanguagewarning");
-    await storage.remove("showlanguagewarninglanguage");
-    await storage.remove("homepage_tab_selection");
+    await storage.remove(
+        "profile_pinned_bg",
+        "showlanguagewarning",
+        "showlanguagewarninglanguage",
+        "homepage_tab_selection",
+        "customize_apppage",
+        "customize_frontpage",
+        "show_es_homepagetabs",
+        "oneclickremovewl"
+    );
 
     /*
      * We're switching default user_notes_adapter to idb, for users that were using default settings,

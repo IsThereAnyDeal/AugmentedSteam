@@ -56,6 +56,7 @@ export default class SettingsMigration {
                 }
             }
 
+            // @ts-expect-error
             await SettingsStore.set("customize_apppage", options);
         }
 

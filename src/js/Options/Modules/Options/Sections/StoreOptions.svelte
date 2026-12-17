@@ -9,7 +9,6 @@
         __options_followed,
         __options_general,
         __options_horizontalscrolling,
-        __options_oneclickremovewl,
         __options_owned,
         __options_removebroadcasts,
         __options_showAlternativeLinuxIcon,
@@ -167,10 +166,6 @@
     <OptionGroup>
         <Toggle bind:value={Settings.showemptywishlist}>{L(__options_showEmptyWishlist)}</Toggle>
         <Toggle bind:value={Settings.showwishliststats}>{L(__options_showWishlistStats)}</Toggle>
-    </OptionGroup>
-
-    <OptionGroup>
-        <Toggle bind:value={Settings.oneclickremovewl}>{L(__options_oneclickremovewl)}</Toggle>
     </OptionGroup>
 
     <h3>{L(__options_general)}</h3>

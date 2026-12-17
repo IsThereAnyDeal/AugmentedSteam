@@ -62,7 +62,6 @@ export interface SettingsSchema {
     regional_countries: string[],
     restore_price_cut: boolean,
 
-    show_es_homepagetabs: boolean,
     showmarkettotal: boolean,
     showmcus: boolean,
     showoc: boolean,
@@ -73,9 +72,6 @@ export interface SettingsSchema {
     showwsgf: boolean,
     exfgls: boolean,
     app_custom_link: Array<TCustomLink>,
-
-    customize_apppage: Record<string, boolean>,
-    customize_frontpage: Record<string, boolean>,
 
     show_package_info: boolean,
     show_players_info: boolean,
@@ -93,7 +89,6 @@ export interface SettingsSchema {
     user_notes_wishlist: boolean,
     user_notes_simple: boolean,
     showwishliststats: boolean,
-    oneclickremovewl: boolean,
     user_notes_adapter: "synced_storage" | "idb",
     auto_redirect_language: boolean,
     send_age_info: boolean,
@@ -229,7 +224,6 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     regional_countries: ["us", "gb", "fr", "br", "au", "jp"],
     restore_price_cut: false,
 
-    show_es_homepagetabs: true,
     showmarkettotal: false,
     showmcus: true,
     showoc: true,
@@ -248,9 +242,6 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
         getCustomLinkPreset(CustomLinkPreset.Google)!,
     ],
 
-    customize_apppage: {},
-    customize_frontpage: {},
-
     show_package_info: false,
     show_players_info: true,
     show_steampeek: true,
@@ -267,7 +258,6 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     user_notes_wishlist: true,
     user_notes_simple: true,
     showwishliststats: true,
-    oneclickremovewl: false,
     user_notes_adapter: "idb",
     auto_redirect_language: false,
     send_age_info: true,
