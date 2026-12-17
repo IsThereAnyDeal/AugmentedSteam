@@ -33,7 +33,6 @@
 
 <Section id="general" title={L(__options_general)} {sidebar} {observer}>
     <OptionGroup>
-        <Toggle bind:value={Settings.show_progressbar}>{L(__showProgressbar)}</Toggle>
         <Toggle bind:value={Settings.version_show}>{L(__options_versionShow)}</Toggle>
         <Toggle bind:value={Settings.show_backtotop}>{L(__options_showBacktotop)}</Toggle>
     </OptionGroup>

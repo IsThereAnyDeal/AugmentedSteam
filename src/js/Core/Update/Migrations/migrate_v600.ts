@@ -148,7 +148,8 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
         "customize_apppage",
         "customize_frontpage",
         "show_es_homepagetabs",
-        "oneclickremovewl"
+        "oneclickremovewl",
+        "show_progressbar"
     );
 
     /*

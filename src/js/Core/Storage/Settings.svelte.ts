@@ -137,7 +137,6 @@ export interface SettingsSchema {
     show_badge_progress: boolean,
     show_wishlist_link: boolean,
     show_wishlist_count: boolean,
-    show_progressbar: boolean, // FIXME removed
     show_backtotop: boolean,
 
     profile_showcase_twitch: boolean,
@@ -300,7 +299,6 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     show_badge_progress: true,
     show_wishlist_link: true,
     show_wishlist_count: true,
-    show_progressbar: true,
     show_backtotop: false,
 
     profile_showcase_twitch: true,
