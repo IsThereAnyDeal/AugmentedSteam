@@ -57,7 +57,7 @@ const map = {
         categoriesNode: ".lZzQoZsDjew-",
         prices: {
             parent: "._5obTMJByPr0-",
-            normal: "._9Rf9BwU0xAQ-",
+            normal: "._9Rf9BwU0xAQ-, .r4XxdUG9Bg0-",
             current: ".-HQzBzl6lqI-",
             cutIconNode: ".rsMD9WnTopA-.OaA5Hz-VGBw-",
             cutIconClass: "OaA5Hz-VGBw-",
