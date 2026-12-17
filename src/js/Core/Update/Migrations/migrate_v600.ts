@@ -11,7 +11,11 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
     /*
      * Custom App links
      */
-    const customApp = await storage.get("app_custom_link");
+    let customApp = await storage.get("app_custom_link");
+    if (!Array.isArray(customApp)) {
+        customApp = [];
+    }
+
     let newCustomApp = [];
 
     // remove "enabled" field from existing custom links
@@ -63,7 +67,11 @@ export default async function(storage: SyncedStorage<any>): Promise<void> {
     /*
      * Custom Profile links
      */
-    const customProfile = await storage.get("profile_custom_link");
+    let customProfile = await storage.get("profile_custom_link");
+    if (!Array.isArray(customProfile)) {
+        customProfile = [];
+    }
+
     let newCustomProfile = [];
 
     // remove "enabled" field from existing custom links
