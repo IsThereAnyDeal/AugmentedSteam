@@ -15,7 +15,7 @@ export default class CacheApi implements MessageHandlerInterface{
         );
 
         await IndexedDB.clear(
-            "items",
+            "inv",
             "earlyAccessAppids",
             "purchases2",
             "dynamicStore",
