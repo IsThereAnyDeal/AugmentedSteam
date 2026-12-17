@@ -91,9 +91,11 @@
         <Toggle bind:value={Settings.removeguideslanguagefilter}>{L(__options_removeguideslanguagefilter)}</Toggle>
     </OptionGroup>
 
+    <!-- TODO currently unused, probably going to be removed in the future
     <OptionGroup>
         <HideSpamCommentsSettings />
     </OptionGroup>
+    -->
 
     <OptionGroup>
         <Select bind:value={Settings.show_profile_link_images} label={L(__options_profileLinkImages)} options={[
