@@ -351,11 +351,6 @@ export class SettingsStore {
         return this.#promise;
     }
 
-    // @deprecated
-    static getDefault<K extends keyof SettingsSchema>(key: K): SettingsSchema[K] {
-        return DefaultSettings[key];
-    }
-
     static get<K extends keyof SettingsSchema>(key: K): SettingsSchema[K] {
         if (!settings) {
             throw new Error("Settings have not been loaded");

@@ -29,7 +29,7 @@
         __tagShort,
         __wishlist,
     } from "@Strings/_strings";
-    import Settings, {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte.js";
+    import Settings, {type SettingsSchema, SettingsStore, DefaultSettings} from "@Core/Storage/Settings.svelte.js";
     import ColorToggle from "../Components/ColorToggle.svelte";
     import OptionGroup from "../Components/OptionGroup.svelte";
     import Section from "../Components/Section.svelte";
@@ -55,44 +55,51 @@
     <h3>{L(__highlight)}</h3>
     <OptionGroup>
         <ColorToggle bind:enabled={Settings.highlight_owned}
-                     bind:color={Settings.highlight_owned_color}
-                     defaultColor={SettingsStore.getDefault("highlight_owned_color")}>
+                     color={Settings.highlight_owned_color}
+                     defaultColor={DefaultSettings.highlight_owned_color}
+                     onchange={color => Settings.highlight_owned_color = color}>
             {L(__options_owned)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.highlight_wishlist}
-                     bind:color={Settings.highlight_wishlist_color}
-                     defaultColor={SettingsStore.getDefault("highlight_wishlist_color")}>
+                     color={Settings.highlight_wishlist_color}
+                     defaultColor={DefaultSettings.highlight_wishlist_color}
+                     onchange={color => Settings.highlight_wishlist_color = color}>
             {L(__options_wishlist)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.highlight_followed}
-                     bind:color={Settings.highlight_followed_color}
-                     defaultColor={SettingsStore.getDefault("highlight_followed_color")}>
+                     color={Settings.highlight_followed_color}
+                     defaultColor={DefaultSettings.highlight_followed_color}
+                     onchange={color => Settings.highlight_followed_color = color}>
             {L(__options_followed)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.highlight_notinterested}
-                     bind:color={Settings.highlight_notinterested_color}
-                     defaultColor={SettingsStore.getDefault("highlight_notinterested_color")}>
+                     color={Settings.highlight_notinterested_color}
+                     defaultColor={DefaultSettings.highlight_notinterested_color}
+                     onchange={color => Settings.highlight_notinterested_color = color}>
             {L(__notinterested)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.highlight_ignored_owned}
-                     bind:color={Settings.highlight_ignored_owned_color}
-                     defaultColor={SettingsStore.getDefault("highlight_ignored_owned_color")}>
+                     color={Settings.highlight_ignored_owned_color}
+                     defaultColor={DefaultSettings.highlight_ignored_owned_color}
+                     onchange={color => Settings.highlight_ignored_owned_color = color}>
             {L(__ignoredOwned)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.highlight_collection}
-                     bind:color={Settings.highlight_collection_color}
-                     defaultColor={SettingsStore.getDefault("highlight_collection_color")}>
+                     color={Settings.highlight_collection_color}
+                     defaultColor={DefaultSettings.highlight_collection_color}
+                     onchange={color => Settings.highlight_collection_color = color}>
             {L(__options_collection)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.highlight_waitlist}
-                     bind:color={Settings.highlight_waitlist_color}
-                     defaultColor={SettingsStore.getDefault("highlight_waitlist_color")}>
+                     color={Settings.highlight_waitlist_color}
+                     defaultColor={DefaultSettings.highlight_waitlist_color}
+                     onchange={color => Settings.highlight_waitlist_color = color}>
             {L(__options_waitlist)}
         </ColorToggle>
     </OptionGroup>
@@ -104,44 +111,51 @@
     <h3>{L(__options_tag)}</h3>
     <OptionGroup>
         <ColorToggle bind:enabled={Settings.tag_owned}
-                     bind:color={Settings.tag_owned_color}
-                     defaultColor={SettingsStore.getDefault("tag_owned_color")}>
+                     color={Settings.tag_owned_color}
+                     defaultColor={DefaultSettings.tag_owned_color}
+                     onchange={color => Settings.tag_owned_color = color}>
             {L(__options_owned)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.tag_wishlist}
-                     bind:color={Settings.tag_wishlist_color}
-                     defaultColor={SettingsStore.getDefault("tag_wishlist_color")}>
+                     color={Settings.tag_wishlist_color}
+                     defaultColor={DefaultSettings.tag_wishlist_color}
+                     onchange={color => Settings.tag_wishlist_color = color}>
             {L(__options_wishlist)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.tag_followed}
-                     bind:color={Settings.tag_followed_color}
-                     defaultColor={SettingsStore.getDefault("tag_followed_color")}>
+                     color={Settings.tag_followed_color}
+                     defaultColor={DefaultSettings.tag_followed_color}
+                     onchange={color => Settings.tag_followed_color = color}>
             {L(__options_followed)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.tag_notinterested}
-                     bind:color={Settings.tag_notinterested_color}
-                     defaultColor={SettingsStore.getDefault("tag_notinterested_color")}>
+                     color={Settings.tag_notinterested_color}
+                     defaultColor={DefaultSettings.tag_notinterested_color}
+                     onchange={color => Settings.tag_notinterested_color = color}>
             {L(__notinterested)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.tag_ignored_owned}
-                     bind:color={Settings.tag_ignored_owned_color}
-                     defaultColor={SettingsStore.getDefault("tag_ignored_owned_color")}>
+                     color={Settings.tag_ignored_owned_color}
+                     defaultColor={DefaultSettings.tag_ignored_owned_color}
+                     onchange={color => Settings.tag_ignored_owned_color = color}>
             {L(__ignoredOwned)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.tag_collection}
-                     bind:color={Settings.tag_collection_color}
-                     defaultColor={SettingsStore.getDefault("tag_collection_color")}>
+                     color={Settings.tag_collection_color}
+                     defaultColor={DefaultSettings.tag_collection_color}
+                     onchange={color => Settings.tag_collection_color = color}>
             {L(__options_collection)}
         </ColorToggle>
 
         <ColorToggle bind:enabled={Settings.tag_waitlist}
-                     bind:color={Settings.tag_waitlist_color}
-                     defaultColor={SettingsStore.getDefault("tag_waitlist_color")}>
+                     color={Settings.tag_waitlist_color}
+                     defaultColor={DefaultSettings.tag_waitlist_color}
+                     onchange={color => Settings.tag_waitlist_color = color}>
             {L(__options_waitlist)}
         </ColorToggle>
     </OptionGroup>
