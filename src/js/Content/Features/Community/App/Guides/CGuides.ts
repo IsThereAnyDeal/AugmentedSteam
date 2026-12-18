@@ -7,7 +7,7 @@ import FCommunityAppPageWishlist from "@Content/Features/Community/App/FCommunit
 import FSkipAgecheck from "@Content/Features/Community/App/FSkipAgecheck";
 import FAppTitleHighlight from "@Content/Features/Community/App/FAppTitleHighlight";
 import Context, {ContextParams} from "@Content/Modules/Context/Context";
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 
 export default class CGuides extends Context {
 

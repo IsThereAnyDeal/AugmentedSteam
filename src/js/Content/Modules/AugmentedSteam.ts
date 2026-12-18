@@ -1,6 +1,6 @@
 import AugmentedSteamMenu from "@Content/Modules/Widgets/AugmentedSteam/AugmentedSteamMenu.svelte";
 import CacheApiFacade from "@Content/Facades/CacheApiFacade";
-import type UserInterface from "@Core/User/UserInterface";
+import type UserInterface from "@Content/Modules/User/UserInterface";
 import DynamicStore from "@Content/Modules/Data/DynamicStore";
 import LocalStorage from "@Core/Storage/LocalStorage";
 import {mount} from "svelte";

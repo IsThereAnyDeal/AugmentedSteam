@@ -1,4 +1,4 @@
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
 import Feature from "@Content/Modules/Context/Feature";
 import type {ASEvent} from "@Content/Modules/Events/ASEventHandler";

@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import HighlightsTagsUtils2, {EHighlightStyle} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import type CStoreFront from "@Content/Features/Store/Storefront/CStoreFront";
 
 export default class FStorefrontHighlights extends Feature<CStoreFront> {

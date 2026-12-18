@@ -1,8 +1,8 @@
 import Feature from "@Content/Modules/Context/Feature";
 import HighlightsTagsUtils2, {EHighlightStyle, type ItemSetup} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
-import AppId from "@Core/GameId/AppId";
-import GameId from "@Core/GameId/GameId";
-import SubId from "@Core/GameId/SubId";
+import AppId from "@Content/Modules/GameId/AppId";
+import GameId from "@Content/Modules/GameId/GameId";
+import SubId from "@Content/Modules/GameId/SubId";
 import type CSearch from "@Content/Features/Store/Search/CSearch";
 
 export default class FSearchHighlights extends Feature<CSearch> {

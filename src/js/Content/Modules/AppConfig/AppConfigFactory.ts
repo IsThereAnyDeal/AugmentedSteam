@@ -1,5 +1,5 @@
 import SteamFacade from "@Content/Facades/SteamFacade";
-import AppConfig, {type AppConfigData} from "@Core/AppConfig/AppConfig";
+import AppConfig, {type AppConfigData} from "@Content/Modules/AppConfig/AppConfig";
 
 export default class AppConfigFactory {
 

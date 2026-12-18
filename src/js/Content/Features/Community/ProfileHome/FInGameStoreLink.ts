@@ -1,4 +1,4 @@
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import {__viewInStore} from "@Strings/_strings";
 import {L} from "@Core/Localization/Localization";
 import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";

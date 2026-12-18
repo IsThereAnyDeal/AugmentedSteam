@@ -1,6 +1,6 @@
 import FCommunityAppPageLinks from "../FCommunityAppPageLinks";
 import FCommunityAppPageWishlist from "../FCommunityAppPageWishlist";
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
 import FSkipAgecheck from "@Content/Features/Community/App/FSkipAgecheck";
 import {bootstrapLegacy, features} from "@Content/bootstrap";

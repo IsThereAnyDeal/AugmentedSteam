@@ -1,8 +1,8 @@
 import HTMLParser from "@Core/Html/HtmlParser";
 import SteamCommunityApiFacade from "@Content/Facades/SteamCommunityApiFacade";
-import LegacyUser from "@Core/User/LegacyUser";
-import type AppConfig from "@Core/AppConfig/AppConfig";
-import ReactUser from "@Core/User/ReactUser";
+import LegacyUser from "@Content/Modules/User/LegacyUser";
+import type AppConfig from "@Content/Modules/AppConfig/AppConfig";
+import ReactUser from "@Content/Modules/User/ReactUser";
 
 export default class UserFactory {
 

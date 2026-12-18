@@ -1,7 +1,7 @@
 import self_ from "./FWaitlistToggle.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CApp from "@Content/Features/Store/App/CApp";
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import {mount} from "svelte";
 import ITADApiFacade from "@Content/Facades/ITADApiFacade";
 import Settings from "@Core/Storage/Settings.svelte";

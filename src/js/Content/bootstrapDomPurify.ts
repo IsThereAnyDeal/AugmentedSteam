@@ -1,4 +1,4 @@
-import Settings, {SettingsStore} from "@Core/Storage/Settings.svelte";
+import Settings, {SettingsStore} from "@Core/Storage/Settings.svelte.js";
 import DOMPurify, {type Config} from "dompurify";
 
 let initialized = false;

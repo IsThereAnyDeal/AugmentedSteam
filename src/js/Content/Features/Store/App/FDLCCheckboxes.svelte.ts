@@ -4,7 +4,7 @@ import Price from "@Content/Modules/Currency/Price";
 import {mount} from "svelte";
 import DLCCheckbox from "@Content/Features/Store/App/Components/DLCCheckboxes/DLCCheckbox.svelte";
 import SelectOptions from "@Content/Features/Store/App/Components/DLCCheckboxes/SelectOptions.svelte";
-import SubId from "@Core/GameId/SubId";
+import SubId from "@Content/Modules/GameId/SubId";
 import {
     allDlcs,
     dlcPriceMap,

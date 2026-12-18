@@ -17,7 +17,7 @@
         __register_wallet
     } from "@Strings/_strings";
     import Modal from "@Core/Modals/Contained/Modal.svelte";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
     import RequestData from "@Content/Modules/Data/RequestData";
 
     interface TActivationResult {

@@ -2,7 +2,7 @@
     import {__activateMultiple} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import MultiProductKeysForm from "@Content/Features/Store/RegisterKey/Components/MultiProductKeysForm.svelte";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
     import {mount, unmount} from "svelte";
     import LargeSteamButton from "@Content/Steam/LargeSteamButton.svelte";
 

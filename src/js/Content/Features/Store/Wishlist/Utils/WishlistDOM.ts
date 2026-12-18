@@ -1,5 +1,5 @@
 import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import SelectorMap from "@Content/SelectorMap";
 
 interface TDOMGame {

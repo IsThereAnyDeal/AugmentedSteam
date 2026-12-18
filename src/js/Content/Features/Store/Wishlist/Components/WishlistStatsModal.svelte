@@ -17,7 +17,7 @@
     import ExtensionResources from "@Core/ExtensionResources";
     import WishlistStats from "@Content/Features/Store/Wishlist/Components/WishlistStats.svelte";
     import {StoreItem} from "@Protobufs/Compiled/proto.bundle";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
 
     const itadIcon = ExtensionResources.getURL("img/itad.png");
     const steamdbIcon = ExtensionResources.getURL("img/ico/steamdb.png");

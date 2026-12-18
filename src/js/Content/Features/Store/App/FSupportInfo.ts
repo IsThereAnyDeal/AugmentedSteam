@@ -1,5 +1,5 @@
 import self_ from "./FSupportInfo.svelte";
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import type CApp from "@Content/Features/Store/App/CApp";
 import Settings from "@Core/Storage/Settings.svelte";
 import Feature from "@Content/Modules/Context/Feature";

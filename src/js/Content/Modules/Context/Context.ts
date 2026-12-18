@@ -1,5 +1,5 @@
 import type Language from "@Core/Localization/Language";
-import type UserInterface from "@Core/User/UserInterface";
+import type UserInterface from "@Content/Modules/User/UserInterface";
 import {EBootstrapMode} from "@Content/bootstrap";
 
 export class ContextParams {

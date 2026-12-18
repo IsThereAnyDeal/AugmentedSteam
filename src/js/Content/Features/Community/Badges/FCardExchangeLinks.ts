@@ -1,4 +1,4 @@
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import Settings from "@Core/Storage/Settings.svelte";
 import Feature from "@Content/Modules/Context/Feature";
 import type CBadges from "@Content/Features/Community/Badges/CBadges";

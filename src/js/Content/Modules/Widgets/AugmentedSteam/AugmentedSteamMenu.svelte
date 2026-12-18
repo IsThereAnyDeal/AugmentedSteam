@@ -11,7 +11,7 @@
     } from "@Strings/_strings";
     import Config from "config";
     import external from "@Content/externalLink";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
     import CacheApiFacade from "@Content/Facades/CacheApiFacade";
     import {mount, onMount, unmount} from "svelte";
     import {fade} from "svelte/transition";

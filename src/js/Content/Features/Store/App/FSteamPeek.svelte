@@ -2,7 +2,7 @@
     import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
     import {onMount} from "svelte";
     import ServiceFactory from "@Protobufs/ServiceFactory";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
     import {__moreOnSteampeek} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import SessionCacheApiFacade from "@Content/Facades/SessionCacheApiFacade";

@@ -1,6 +1,6 @@
 import Feature from "@Content/Modules/Context/Feature";
 import HighlightsTagsUtils2, {EHighlightStyle, type ItemSetup} from "@Content/Modules/Highlights/HighlightsTagsUtils2";
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import {MountTargetError} from "@Core/Errors/Errors";
 import type Context from "@Content/Modules/Context/Context";
 import Settings from "@Core/Storage/Settings.svelte";
