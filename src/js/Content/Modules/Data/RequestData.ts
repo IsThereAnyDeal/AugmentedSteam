@@ -11,7 +11,6 @@ export default class RequestData {
      * access the fetch function of the content window.
      * See https://bugzilla.mozilla.org/show_bug.cgi?id=1579347#c5
      */
-    // FIXME this will not work anymore in Manifest V3
     private static _fetchFn
         = (typeof content !== "undefined" && content && content.fetch)
         || fetch.bind(window);

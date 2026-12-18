@@ -3,12 +3,12 @@ import type CAccount from "./CAccount";
 import Feature from "@Content/Modules/Context/Feature";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FUsefulLinks extends Feature<CAccount> {
 
     public override async isEnabled(): Promise<boolean> {
-        // FIXME add settings
-        return true;
+        return Settings.misc_store;
     }
 
     public override async apply(): Promise<void> {

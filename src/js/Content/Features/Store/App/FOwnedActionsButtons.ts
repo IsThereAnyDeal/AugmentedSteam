@@ -14,10 +14,9 @@ import GetHelpButton from "@Content/Features/Store/App/Components/OwnedActionsBu
 export default class FOwnedActionsButtons extends Feature<CApp> {
 
     override async isEnabled(): Promise<boolean> {
-        return (this.context.user.isSignedIn
-                && (Settings.installsteam !== "show" || Settings.showviewinlibrary)
-            )
-            || true // FIXME "get help" button settings
+        return Settings.installsteam !== "show"
+            || Settings.showviewinlibrary
+            || Settings.misc_store // "get help" button
         ;
     }
 
@@ -31,17 +30,19 @@ export default class FOwnedActionsButtons extends Feature<CApp> {
         const appid = this.context.appid;
 
         // handle Install Steam button
-        const btn = node.querySelector<HTMLAnchorElement>("a[href^='https://store.steampowered.com/about/']")!;
-        const option = Settings.installsteam;
-        if (option === "hide") {
-            btn.remove();
-        } else if (option === "replace") {
-            btn.querySelector("span")!.textContent = L(__viewinclient);
-            btn.href = `steam://store/${appid}`;
+        if (Settings.installsteam !== "show") {
+            const btn = node.querySelector<HTMLAnchorElement>("a[href^='https://store.steampowered.com/about/']")!;
+            const option = Settings.installsteam;
+            if (option === "hide") {
+                btn.remove();
+            } else if (option === "replace") {
+                btn.querySelector("span")!.textContent = L(__viewinclient);
+                btn.href = `steam://store/${appid}`;
+            }
         }
 
         // add view in library button
-        if (Settings.showviewinlibrary) {
+        if (Settings.showviewinlibrary && this.context.user.isSignedIn) {
             mount(ViewInLibraryButton, {
                 target: node,
                 anchor: node.firstElementChild ?? undefined,
@@ -50,10 +51,12 @@ export default class FOwnedActionsButtons extends Feature<CApp> {
         }
 
         // add help button
-        mount(GetHelpButton, {
-            target: node.parentElement!,
-            anchor: node.nextElementSibling ?? undefined,
-            props: { appid }
-        });
+        if (Settings.misc_store) {
+            mount(GetHelpButton, {
+                target: node.parentElement!,
+                anchor: node.nextElementSibling ?? undefined,
+                props: { appid }
+            });
+        }
     }
 }
