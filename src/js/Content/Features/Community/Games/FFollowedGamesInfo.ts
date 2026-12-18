@@ -14,6 +14,7 @@ import {
 import {DateTime} from "luxon";
 import {L} from "@Core/Localization/Localization";
 import {__coll_comingSoon} from "@Strings/_strings";
+import SessionCacheApiFacade from "@Content/Facades/SessionCacheApiFacade";
 
 export interface TFollowedGameInfo {
     released: boolean,
@@ -36,10 +37,13 @@ const PageSize = 50;
 // On desktop these are <a> elements; the mobile layout renders them as <span href>/<div href> inside a <button>
 const AppLinkSelector = '[href*="store.steampowered.com/app/"]';
 const MarkerAttr = "data-as-followed-appid";
+const CachePrefix = "followed_games_info";
 
 export default class FFollowedGamesInfo extends Feature<CGames> {
 
-    private readonly cache: Map<number, Promise<TFollowedGameInfo|null>> = new Map();
+    // In-flight lookups for this page; avoids duplicate requests while React re-renders rows.
+    // Results are persisted across page loads in the background session cache.
+    private readonly pending: Map<number, Promise<TFollowedGameInfo|null>> = new Map();
     private scheduled: boolean = false;
 
     override async isEnabled(): Promise<boolean> {
@@ -71,7 +75,7 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
     private scan(): void {
         if (!this.isFollowedTab()) { return; }
 
-        const pending: Array<{appid: number, anchor: HTMLElement}> = [];
+        const rows: Array<{appid: number, anchor: HTMLElement}> = [];
 
         // Each row has two links to the store page (image and title); use the title link as the anchor
         for (const link of document.querySelectorAll<HTMLElement>(`span > ${AppLinkSelector}`)) {
@@ -88,14 +92,14 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
                 existing.remove();
             }
 
-            pending.push({appid, anchor});
+            rows.push({appid, anchor});
         }
 
-        if (pending.length === 0) { return; }
+        if (rows.length === 0) { return; }
 
-        this.load(pending.map(p => p.appid));
+        this.load(rows.map(p => p.appid));
 
-        for (const {appid, anchor} of pending) {
+        for (const {appid, anchor} of rows) {
             const container = document.createElement("div");
             container.setAttribute(MarkerAttr, String(appid));
             // The row is a CSS grid; the "playtime" area (right under the title) is empty for followed games
@@ -106,7 +110,7 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
             container.style.zIndex = "1";
             anchor.after(container);
 
-            this.cache.get(appid)!.then(info => {
+            this.pending.get(appid)!.then(info => {
                 if (!info || !container.isConnected || container.getAttribute(MarkerAttr) !== String(appid)) {
                     return;
                 }
@@ -115,17 +119,53 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
         }
     }
 
+    private cacheKey(appid: number): string {
+        // Prices, review labels and release text depend on store country and language
+        return `${appid}/${this.context.user.storeCountry}/${this.context.language?.name ?? ""}`;
+    }
+
     private load(appids: number[]): void {
-        const missing = [...new Set(appids)].filter(appid => !this.cache.has(appid));
+        const missing = [...new Set(appids)].filter(appid => !this.pending.has(appid));
+        if (missing.length === 0) { return; }
 
-        for (let offset = 0; offset < missing.length; offset += PageSize) {
-            const chunk = missing.slice(offset, offset + PageSize);
-            const request = this.fetchChunk(chunk);
-
-            for (const appid of chunk) {
-                this.cache.set(appid, request.then(map => map.get(appid) ?? null));
-            }
+        const resolvers = new Map<number, (info: TFollowedGameInfo|null) => void>();
+        for (const appid of missing) {
+            this.pending.set(appid, new Promise(resolve => resolvers.set(appid, resolve)));
         }
+
+        (async () => {
+            const cached = await Promise.all(missing.map(async appid => {
+                try {
+                    return await SessionCacheApiFacade.get<TFollowedGameInfo>(CachePrefix, this.cacheKey(appid));
+                } catch {
+                    return null;
+                }
+            }));
+
+            const toFetch: number[] = [];
+            missing.forEach((appid, i) => {
+                const info = cached[i];
+                if (info) {
+                    resolvers.get(appid)!(info);
+                } else {
+                    toFetch.push(appid);
+                }
+            });
+
+            for (let offset = 0; offset < toFetch.length; offset += PageSize) {
+                const chunk = toFetch.slice(offset, offset + PageSize);
+                this.fetchChunk(chunk).then(map => {
+                    for (const appid of chunk) {
+                        const info = map.get(appid) ?? null;
+                        // Failures aren't cached, so the next visit retries them
+                        if (info) {
+                            SessionCacheApiFacade.set(CachePrefix, this.cacheKey(appid), info);
+                        }
+                        resolvers.get(appid)!(info);
+                    }
+                });
+            }
+        })();
     }
 
     private async fetchChunk(appids: number[]): Promise<Map<number, TFollowedGameInfo>> {
