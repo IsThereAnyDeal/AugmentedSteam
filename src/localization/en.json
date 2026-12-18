@@ -544,7 +544,6 @@
             "note": "Links will only show up if the required URL replacement can be satisfied"
         },
         "auto_detect": "Auto-detect",
-        "add_to_waitlist": "Show \"Add to Waitlist\" dropdown on app pages",
         "collection_banner_not_owned": "Only show In Collection banner when I don't own the game on Steam",
         "maintainers": "Project Maintainers",
         "about": {
@@ -623,6 +622,7 @@
     },
     "itad": {
         "show_disconnect_popup": "Show popup when connection with ITAD expires",
+        "add_to_waitlist": "Show \"Add to Waitlist\" button on app pages",
         "enable_sync_library": "Enable library sync",
         "enable_sync_wishlist": "Enable wishlist sync",
         "enable_sync_ignored": "Enable sync of ignored games to ITAD",
