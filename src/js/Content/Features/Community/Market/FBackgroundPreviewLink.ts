@@ -4,14 +4,14 @@ import {mount, unmount} from "svelte";
 import dynamicNode from "@Content/Modules/DOM/DynamicNode";
 import SelectorMap from "@Content/SelectorMap";
 import CMarket, {EItemClass, MarketPage} from "@Content/Features/Community/Market/CMarket";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FBackgroundPreviewLink extends Feature<CMarket> {
 
     #mounted: self_|null = null;
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

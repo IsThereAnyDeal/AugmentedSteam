@@ -1,12 +1,12 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CEditGuide from "@Content/Features/Community/EditGuide/CEditGuide";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FMaxLengthIndicator extends Feature<CEditGuide> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

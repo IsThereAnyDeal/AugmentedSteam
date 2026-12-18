@@ -4,6 +4,7 @@ import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 import {MountTargetError} from "@Core/Errors/Errors";
 import {mount} from "svelte";
 import ItemCount from "@Content/Features/Community/TradeOffer/Components/ItemCount.svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FCountTradeItems extends Feature<CTradeOffer> {
 
@@ -15,8 +16,7 @@ export default class FCountTradeItems extends Feature<CTradeOffer> {
     }
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

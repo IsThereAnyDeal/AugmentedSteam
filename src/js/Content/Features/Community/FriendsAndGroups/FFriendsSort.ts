@@ -7,6 +7,7 @@ import SyncedStorage from "@Core/Storage/SyncedStorage";
 import RequestData from "@Content/Modules/Data/RequestData";
 import HTML from "@Core/Html/Html";
 import {mount} from "svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FFriendsSort extends Feature<CFriendsAndGroups> {
 
@@ -14,8 +15,7 @@ export default class FFriendsSort extends Feature<CFriendsAndGroups> {
     #offlineFriends: HTMLElement[] = [];
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

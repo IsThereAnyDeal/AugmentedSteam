@@ -4,14 +4,14 @@ import CProfileEdit, {CurrentPage} from "@Content/Features/Community/ProfileEdit
 import {mount, unmount} from "svelte";
 import SelectorMap from "@Content/SelectorMap";
 import CustomBackground from "@Content/Features/Community/CustomBackground.svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FBackgroundSelection extends Feature<CProfileEdit> {
 
     #mounted: any = null;
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

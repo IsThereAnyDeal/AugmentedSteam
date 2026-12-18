@@ -8,6 +8,7 @@ import {mount} from "svelte";
 import RequestData from "@Content/Modules/Data/RequestData";
 import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
 import SessionCacheApiFacade from "@Content/Facades/SessionCacheApiFacade";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export interface TMarketSearchAsset {
     asset_description: {
@@ -30,8 +31,7 @@ export interface TMarketSearchPriceMap {
 export default class FCardMarketLinks extends Feature<CGameCard> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

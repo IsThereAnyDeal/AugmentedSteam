@@ -5,6 +5,7 @@ import dynamicNode from "@Content/Modules/DOM/DynamicNode";
 import {mount} from "svelte";
 import SelectorMap from "@Content/SelectorMap";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 /*
  * Also need to test when viewing the item directly, e.g.
@@ -15,11 +16,15 @@ import {MountTargetError} from "@Core/Errors/Errors";
 export default class FBackgroundPreviewLink extends Feature<CPointsShop> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return this.context.user.isSignedIn;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {
+        if (!this.context.user.isSignedIn) {
+            this.message("Not signed in");
+            return;
+        }
+
         const modalEl = await dynamicNode({
             selector: () => document.querySelector<HTMLElement>(SelectorMap.store.pointsShop.modal)
         });

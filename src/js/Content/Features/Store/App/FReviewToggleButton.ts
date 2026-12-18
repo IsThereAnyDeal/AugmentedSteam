@@ -3,6 +3,7 @@ import type CApp from "@Content/Features/Store/App/CApp";
 import Feature from "@Content/Modules/Context/Feature";
 import { mount } from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 /**
  * Adds button that shows/hides "Write a review" form on app pages,
@@ -11,8 +12,7 @@ import {MountTargetError} from "@Core/Errors/Errors";
 export default class FReviewToggleButton extends Feature<CApp> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

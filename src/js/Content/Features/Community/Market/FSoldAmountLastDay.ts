@@ -5,14 +5,14 @@ import RequestData from "@Content/Modules/Data/RequestData";
 import SelectorMap from "@Content/SelectorMap";
 import {mount, unmount} from "svelte";
 import CMarket, {MarketPage} from "@Content/Features/Community/Market/CMarket";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FSoldAmountLastDay extends Feature<CMarket> {
 
     #mounted: self_|null = null;
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

@@ -3,6 +3,7 @@ import Feature from "@Content/Modules/Context/Feature";
 import type CApp from "@Content/Features/Store/App/CApp";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 /**
  * Demo links may appear in the main section above purchase options, or in the right column as a small button.
@@ -14,8 +15,7 @@ import {MountTargetError} from "@Core/Errors/Errors";
 export default class FDemoAbovePurchase extends Feature<CApp> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

@@ -4,12 +4,12 @@ import {__inviteToGroup} from "@Strings/_strings";
 import {L} from "@Core/Localization/Localization";
 import HTML from "@Core/Html/Html";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FInviteButton extends Feature<CFriendsAndGroups> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

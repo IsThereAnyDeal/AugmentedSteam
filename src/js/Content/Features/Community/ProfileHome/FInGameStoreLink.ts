@@ -5,6 +5,7 @@ import type CProfileHome from "@Content/Features/Community/ProfileHome/CProfileH
 import Feature from "@Content/Modules/Context/Feature";
 import RequestData from "@Content/Modules/Data/RequestData";
 import HTML from "@Core/Html/Html";
+import Settings from "@Core/Storage/Settings.svelte";
 
 /**
  * Makes game in "currently in game" status clickable
@@ -12,8 +13,7 @@ import HTML from "@Core/Html/Html";
 export default class FInGameStoreLink extends Feature<CProfileHome> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

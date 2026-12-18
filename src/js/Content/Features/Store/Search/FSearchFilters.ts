@@ -5,6 +5,7 @@ import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import {MountTargetError} from "@Core/Errors/Errors";
 import {mount} from "svelte";
 import "./FSearchFilters.css";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export type FilterFn = (row: HTMLElement) => boolean;
 export type RegisterFilterFn = (enabled: boolean, fn: FilterFn) => void;
@@ -14,8 +15,7 @@ export default class FSearchFilters extends Feature<CSearch> {
     #filters: Set<FilterFn> = new Set<FilterFn>();
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

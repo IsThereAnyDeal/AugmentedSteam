@@ -3,12 +3,12 @@ import Feature from "@Content/Modules/Context/Feature";
 import type CGroupHome from "@Content/Features/Community/GroupHome/CGroupHome";
 import { mount } from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FFriendsInviteButton extends Feature<CGroupHome> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

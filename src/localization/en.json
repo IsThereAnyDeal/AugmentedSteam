@@ -565,6 +565,11 @@
             "title": "AI/LLM",
             "killswitch": "AI/LLM features",
             "killswitch_info": "Toggles all AI/LLM features"
+        },
+        "misc": {
+            "info": "We consider some features, that Augmented Steam adds, to be small and unobtrusive enough that they don't warrant to have their own setting, so we have grouped them to one store/community toggle.",
+            "store": "Misc. store features",
+            "community": "Misc. community features"
         }
     },
     "ready": {

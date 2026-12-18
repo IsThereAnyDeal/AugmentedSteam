@@ -4,12 +4,12 @@ import Feature from "@Content/Modules/Context/Feature";
 import HTML from "@Core/Html/Html";
 import type {ASEvent} from "@Content/Modules/Events/ASEventHandler";
 import "./FAchievementLink.css";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FAchievementLink extends Feature<CProfileActivity> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

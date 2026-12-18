@@ -12,8 +12,7 @@ import {MountTargetError} from "@Core/Errors/Errors";
 export default class FExtraLinksAppError extends Feature<CApp> {
 
     public override async isEnabled(): Promise<boolean> {
-        // FIXME settings?
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

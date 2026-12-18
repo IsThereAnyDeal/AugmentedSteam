@@ -21,6 +21,7 @@ import HTML from "@Core/Html/Html";
 import BlockingWaitDialog from "@Core/Modals/BlockingWaitDialog";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FReviewSort extends Feature<CRecommended> {
 
@@ -32,8 +33,7 @@ export default class FReviewSort extends Feature<CRecommended> {
     #reviews: TReview[]|undefined = undefined;
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

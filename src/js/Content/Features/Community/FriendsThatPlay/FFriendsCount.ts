@@ -1,12 +1,12 @@
 import HTML from "@Core/Html/Html";
 import Feature from "@Content/Modules/Context/Feature";
 import type CFriendsThatPlay from "@Content/Features/Community/FriendsThatPlay/CFriendsThatPlay";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FFriendsCount extends Feature<CFriendsThatPlay> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

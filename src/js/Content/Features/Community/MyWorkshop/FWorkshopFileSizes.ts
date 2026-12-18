@@ -14,6 +14,7 @@ import SteamCommunityApiFacade from "@Content/Facades/SteamCommunityApiFacade";
 import BlockingWaitDialog from "@Core/Modals/BlockingWaitDialog";
 import {MountTargetError} from "@Core/Errors/Errors";
 import {mount} from "svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FWorkshopFileSizes extends Feature<CMyWorkshop> {
 
@@ -23,8 +24,7 @@ export default class FWorkshopFileSizes extends Feature<CMyWorkshop> {
     #total: number = 0;
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

@@ -4,12 +4,12 @@ import Feature from "@Content/Modules/Context/Feature";
 import type CApp from "@Content/Features/Store/App/CApp";
 import HTML from "@Core/Html/Html";
 import SteamFacade from "@Content/Facades/SteamFacade";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FReplaceDevPubLinks extends Feature<CApp> {
 
     public override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     public override async apply(): Promise<void> {

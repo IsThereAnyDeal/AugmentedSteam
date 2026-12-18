@@ -1,12 +1,12 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FPatchBlotterFunc extends Feature<CProfileActivity> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

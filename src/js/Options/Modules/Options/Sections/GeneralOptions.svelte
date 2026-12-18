@@ -5,7 +5,7 @@
         __options_contextMenu,
         __options_disablelinkfilter,
         __options_general,
-        __options_installSteamButton,
+        __options_installSteamButton, __options_misc_community, __options_misc_info, __options_misc_store,
         __options_openinnewtab,
         __options_replaceViewClient,
         __options_sendAgeInfo,
@@ -55,6 +55,22 @@
         ]} />
     </OptionGroup>
 
+    <OptionGroup>
+        <p>{L(__options_misc_info)}</p>
+        <Toggle bind:value={Settings.misc_store}>{L(__options_misc_store)}</Toggle>
+        <Toggle bind:value={Settings.misc_community}>{L(__options_misc_community)}</Toggle>
+    </OptionGroup>
+
     <h3>{L(__options_contextMenu)}</h3>
     <ContextMenuOptions />
 </Section>
+
+
+<style>
+    p {
+        margin: var(--spacing-3) var(--spacing-4);
+        color: var(--text-sub);
+        font-size: 13px;
+        line-height: 1.5;
+    }
+</style>

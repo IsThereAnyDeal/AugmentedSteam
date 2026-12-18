@@ -2,12 +2,12 @@ import Feature from "@Content/Modules/Context/Feature";
 import {__visitStore} from "@Strings/_strings";
 import {L} from "@Core/Localization/Localization";
 import CProfileHome from "@Content/Features/Community/ProfileHome/CProfileHome";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FProfileStoreLinks extends Feature<CProfileHome> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

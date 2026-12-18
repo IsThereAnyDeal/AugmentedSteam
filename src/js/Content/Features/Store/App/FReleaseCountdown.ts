@@ -3,6 +3,7 @@ import Feature from "@Content/Modules/Context/Feature";
 import ServiceFactory from "@Protobufs/ServiceFactory";
 import {DateTime} from "luxon";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 /**
  * Adds exact release date to release countdown display in coming soon games
@@ -10,8 +11,7 @@ import {MountTargetError} from "@Core/Errors/Errors";
 export default class FReleaseCountdown extends Feature<CApp> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

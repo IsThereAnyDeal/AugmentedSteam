@@ -13,6 +13,7 @@ import ManageFriendsControl from "@Content/Features/Community/FriendsAndGroups/C
 import ConfirmDialog from "@Core/Modals/ConfirmDialog";
 import ConfirmLeaveGroupModal
     from "@Content/Features/Community/FriendsAndGroups/Components/ConfirmLeaveGroupModal.svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FGroupsManageButton extends Feature<CFriendsAndGroups> {
 
@@ -24,8 +25,7 @@ export default class FGroupsManageButton extends Feature<CFriendsAndGroups> {
     }
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

@@ -168,7 +168,10 @@ export interface SettingsSchema {
     ai_enabled: boolean,
     show_vaporlens_summary: boolean,
 
-    context_menu: TContextMenuItem[]
+    context_menu: TContextMenuItem[],
+
+    misc_store: boolean,
+    misc_community: boolean
 }
 
 export const DefaultSettings: Readonly<SettingsSchema> = {
@@ -319,7 +322,10 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     ai_enabled: true,
     show_vaporlens_summary: true,
 
-    context_menu: []
+    context_menu: [],
+
+    misc_store: true,
+    misc_community: true
 };
 
 

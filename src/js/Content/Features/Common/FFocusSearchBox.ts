@@ -1,12 +1,12 @@
 import Context from "@Content/Modules/Context/Context";
 import Feature from "@Content/Modules/Context/Feature";
 import SelectorMap from "@Content/SelectorMap";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FFocusSearchBox extends Feature<Context> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store || Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

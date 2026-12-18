@@ -6,6 +6,7 @@ import BadgeSort from "@Content/Features/Community/Badges/Components/BadgeSort.s
 import BadgeFilter from "@Content/Features/Community/Badges/Components/BadgeFilter.svelte";
 import BadgeViewOptions from "@Content/Features/Community/Badges/Components/BadgeViewOptions.svelte";
 import "./FBadgeSortAndFilter.css";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FBadgeSortAndFilter extends Feature<CBadges> {
 
@@ -18,8 +19,7 @@ export default class FBadgeSortAndFilter extends Feature<CBadges> {
     }
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

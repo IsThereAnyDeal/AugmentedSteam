@@ -4,12 +4,12 @@ import Feature from "@Content/Modules/Context/Feature";
 import HTML from "@Core/Html/Html";
 import RequestData from "@Content/Modules/Data/RequestData";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FBrowseWorkshops extends Feature<CWorkshop> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

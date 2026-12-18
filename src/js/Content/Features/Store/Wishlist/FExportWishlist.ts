@@ -7,12 +7,12 @@ import Language from "@Core/Localization/Language";
 import WishlistButton from "@Content/Features/Store/Wishlist/Components/WishlistButton.svelte";
 import {getMenuNode} from "@Content/Features/Store/Wishlist/Components/WishlistMenu";
 import {mount, unmount} from "svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FExportWishlist extends Feature<CWishlist> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

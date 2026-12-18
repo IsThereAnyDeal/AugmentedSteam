@@ -2,12 +2,12 @@ import HTMLParser from "@Core/Html/HtmlParser";
 import type CApp from "@Content/Features/Store/App/CApp";
 import Feature from "@Content/Modules/Context/Feature";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FHideReportedTags extends Feature<CApp> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

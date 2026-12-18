@@ -5,12 +5,12 @@ import Feature from "@Content/Modules/Context/Feature";
 import type Context from "@Content/Modules/Context/Context";
 import dynamicNode from "@Content/Modules/DOM/DynamicNode";
 import SelectorMap from "@Content/SelectorMap";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FCartHistoryLink extends Feature<Context> {
 
     public override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

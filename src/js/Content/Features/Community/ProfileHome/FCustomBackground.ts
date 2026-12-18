@@ -4,12 +4,12 @@ import HTML from "@Core/Html/Html";
 import CustomBackground from "@Content/Features/Community/CustomBackground.svelte";
 import ApplyPreviewBackground from "@Content/Features/Community/ProfileHome/Components/ApplyPreviewBackground.svelte";
 import {mount} from "svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FCustomBackground extends Feature<CProfileHome> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

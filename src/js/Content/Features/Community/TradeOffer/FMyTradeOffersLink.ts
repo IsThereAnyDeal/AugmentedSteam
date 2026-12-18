@@ -3,12 +3,12 @@ import CTradeOffer from "@Content/Features/Community/TradeOffer/CTradeOffer";
 import Feature from "@Content/Modules/Context/Feature";
 import {MountTargetError} from "@Core/Errors/Errors";
 import {mount} from "svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FMyTradeOffersLink extends Feature<CTradeOffer> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

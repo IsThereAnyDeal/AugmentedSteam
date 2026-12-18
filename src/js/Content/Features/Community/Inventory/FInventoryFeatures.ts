@@ -10,7 +10,7 @@ export default class FInventoryFeatures extends Feature<CInventory> {
     override async isEnabled(): Promise<boolean> {
         return Settings.quickinv
             || Settings.show1clickgoo
-            || true // FIXME setting showEquip;
+            || Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

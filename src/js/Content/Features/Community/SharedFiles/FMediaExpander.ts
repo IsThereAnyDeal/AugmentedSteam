@@ -7,12 +7,12 @@ import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import type CApp from "@Content/Features/Store/App/CApp";
 import {MountTargetError} from "@Core/Errors/Errors";
 import {mount} from "svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FMediaExpander extends Feature<CApp|CSharedFiles> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

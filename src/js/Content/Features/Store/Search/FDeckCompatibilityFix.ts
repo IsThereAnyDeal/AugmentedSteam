@@ -1,6 +1,7 @@
 import Feature from "@Content/Modules/Context/Feature";
 import type CSearch from "@Content/Features/Store/Search/CSearch";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
+import Settings from "@Core/Storage/Settings.svelte";
 
 /**
  * Fixing Steam bug where Steam deck compatibility box wasn't collapsable
@@ -8,8 +9,7 @@ import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 export default class FDeckCompatibilityFix extends Feature<CSearch> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

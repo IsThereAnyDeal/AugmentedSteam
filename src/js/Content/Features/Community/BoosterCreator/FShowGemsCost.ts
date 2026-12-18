@@ -2,6 +2,7 @@ import type CBoosterCreator from "@Content/Features/Community/BoosterCreator/CBo
 import Feature from "@Content/Modules/Context/Feature";
 import SteamFacade from "@Content/Facades/SteamFacade";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 type BoosterData = Record<string, {
     appid: number,
@@ -16,8 +17,7 @@ type BoosterData = Record<string, {
 export default class FShowGemsCost extends Feature<CBoosterCreator> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

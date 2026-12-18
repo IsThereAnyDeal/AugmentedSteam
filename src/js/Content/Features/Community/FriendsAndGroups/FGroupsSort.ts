@@ -5,12 +5,12 @@ import SortBox from "@Content/Modules/Widgets/SortBox.svelte";
 import {L} from "@Core/Localization/Localization";
 import SyncedStorage from "@Core/Storage/SyncedStorage";
 import {mount} from "svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FGroupsSort extends Feature<CFriendsAndGroups> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

@@ -15,8 +15,7 @@ export default class FToggleComments extends Feature<CProfileActivity> {
     }
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_community;
     }
 
     override async apply(): Promise<void> {

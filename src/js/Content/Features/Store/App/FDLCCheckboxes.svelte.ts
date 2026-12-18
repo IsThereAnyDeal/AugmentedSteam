@@ -12,12 +12,12 @@ import {
     wishlistedDlcs
 } from "@Content/Features/Store/App/Components/DLCCheckboxes/DLCStores.svelte";
 import AddToCart from "@Content/Features/Store/App/Components/DLCCheckboxes/AddToCart.svelte";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FDLCCheckboxes extends Feature<CApp> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

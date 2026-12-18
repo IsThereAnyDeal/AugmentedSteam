@@ -6,12 +6,12 @@ import type Context from "@Content/Modules/Context/Context";
 import {mount} from "svelte";
 import {MountTargetError} from "@Core/Errors/Errors";
 import type {TCurrency} from "@Core/Currencies";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FCustomWallet extends Feature<Context> {
 
     public override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return true;
+        return Settings.misc_store;
     }
 
     override async apply(): Promise<void> {

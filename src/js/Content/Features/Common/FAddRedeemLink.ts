@@ -3,15 +3,20 @@ import Feature from "@Content/Modules/Context/Feature";
 import {__activate} from "@Strings/_strings";
 import {L} from "@Core/Localization/Localization";
 import {MountTargetError} from "@Core/Errors/Errors";
+import Settings from "@Core/Storage/Settings.svelte";
 
 export default class FAddRedeemLink extends Feature<Context> {
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME setting
-        return this.context.user.isSignedIn;
+        return Settings.misc_store || Settings.misc_community;
     }
 
     override async apply(): Promise<void> {
+        if (!this.context.user.isSignedIn) {
+            this.message("Not logged in");
+            return;
+        }
+
         const node: HTMLAnchorElement|null = document.querySelector(
             this.context.isReact
                 ? "header a[href*='/account/preferences/']"
