@@ -64,6 +64,11 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
     // Mounted components, keyed by our row container
     #mounted: Map<HTMLElement, self_> = new Map();
 
+    // Store requests run one at a time across the page, and stop for good after the first failure
+    // so we don't make Steam's throttling worse
+    #queue: Promise<void> = Promise.resolve();
+    #stopped: boolean = false;
+
     override async isEnabled(): Promise<boolean> {
         return Settings.followed_games_info;
     }
@@ -205,47 +210,73 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
                 }
             });
 
-            for (let offset = 0; offset < toFetch.length; offset += PageSize) {
-                const chunk = toFetch.slice(offset, offset + PageSize);
-                this.fetchChunk(chunk).then(map => {
-                    for (const appid of chunk) {
-                        const info = map.get(appid) ?? null;
-                        // Failures aren't cached, so the next visit retries them
-                        if (info) {
-                            SessionCacheApiFacade.set(CachePrefix, this.cacheKey(appid), info);
-                        }
-                        resolvers.get(appid)!(info);
-                    }
-                });
+            if (toFetch.length > 0) {
+                this.#queue = this.#queue.then(() => this.#fetchAll(toFetch, resolvers));
             }
         })();
+    }
+
+    async #fetchAll(appids: number[], resolvers: Map<number, (info: TFollowedGameInfo|null) => void>): Promise<void> {
+        for (let offset = 0; offset < appids.length; offset += PageSize) {
+            if (this.#stopped) {
+                for (const appid of appids.slice(offset)) {
+                    resolvers.get(appid)!(null);
+                }
+                return;
+            }
+
+            const chunk = appids.slice(offset, offset + PageSize);
+            let map: Map<number, TFollowedGameInfo>;
+            try {
+                map = await this.fetchChunk(chunk);
+            } catch (e) {
+                this.logError(e, "Failed to load followed games info, stopping");
+                this.#stopped = true;
+                this.message("Stopped loading after a failed request");
+                for (const appid of appids.slice(offset)) {
+                    resolvers.get(appid)!(null);
+                }
+                return;
+            }
+
+            for (const appid of chunk) {
+                const info = map.get(appid) ?? null;
+                // Missing games aren't cached, so the next visit retries them
+                if (info) {
+                    SessionCacheApiFacade.set(CachePrefix, this.cacheKey(appid), info);
+                }
+                resolvers.get(appid)!(info);
+            }
+        }
     }
 
     private async fetchChunk(appids: number[]): Promise<Map<number, TFollowedGameInfo>> {
         const result = new Map<number, TFollowedGameInfo>();
 
-        try {
-            const service = ServiceFactory.StoreBrowseService(this.context.user, EOrigin.Community);
-            const response = await service.getItems(new CStoreBrowse_GetItems_Request({
-                ids: appids.map(appid => new StoreItemID({appid})),
-                context: new StoreBrowseContext({
-                    language: this.context.language?.name,
-                    countryCode: this.context.user.storeCountry,
-                    steamRealm: 1
-                }),
-                dataRequest: new StoreBrowseItemDataRequest({
-                    includeRelease: true,
-                    includeReviews: true
-                })
-            }));
+        const service = ServiceFactory.StoreBrowseService(this.context.user, EOrigin.Community);
+        const response = await service.getItems(new CStoreBrowse_GetItems_Request({
+            ids: appids.map(appid => new StoreItemID({appid})),
+            context: new StoreBrowseContext({
+                language: this.context.language?.name,
+                countryCode: this.context.user.storeCountry,
+                steamRealm: 1
+            }),
+            dataRequest: new StoreBrowseItemDataRequest({
+                includeRelease: true,
+                includeReviews: true
+            })
+        }));
 
-            for (const item of response.storeItems) {
-                if (item.appid && item.success === 1) {
-                    result.set(item.appid, this.toInfo(item));
-                }
+        // Error responses (e.g. throttling) don't always throw, but decode to an empty list;
+        // unavailable games still come back, just with success !== 1
+        if (response.storeItems.length === 0) {
+            throw new Error("Empty GetItems response");
+        }
+
+        for (const item of response.storeItems) {
+            if (item.appid && item.success === 1) {
+                result.set(item.appid, this.toInfo(item));
             }
-        } catch (e) {
-            this.logError(e, "Failed to load followed games info");
         }
 
         return result;
