@@ -7,6 +7,7 @@
     import AppPageOptions from "@Options/Modules/Options/Sections/AppPageOptions.svelte";
     import StoreOptions from "@Options/Modules/Options/Sections/StoreOptions.svelte";
     import GeneralOptions from "@Options/Modules/Options/Sections/GeneralOptions.svelte";
+    import AdvancedOptions from "@Options/Modules/Options/Sections/AdvancedOptions.svelte";
 
     interface Props {
         observer: IntersectionObserver,
@@ -29,4 +30,5 @@
     <CommunityOptions {sidebar} {observer} />
     <ITADOptions {sidebar} {observer} />
     <LLMOptions {sidebar} {observer} />
+    <AdvancedOptions {sidebar} {observer} />
 </div>

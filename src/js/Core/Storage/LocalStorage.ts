@@ -49,7 +49,8 @@ export interface LocalStorageSchema extends StorageSchema {
         expiry: number
     },
     cachedUser?: string,
-    expand_vaporlens?: boolean
+    expand_vaporlens?: boolean,
+    selector_map?: any
 }
 
 class LocalStorage<Schema extends StorageSchema> extends Storage<ns.LocalStorageArea, Schema>{

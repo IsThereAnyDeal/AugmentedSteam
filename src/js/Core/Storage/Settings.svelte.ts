@@ -172,7 +172,9 @@ export interface SettingsSchema {
     context_menu: TContextMenuItem[],
 
     misc_store: boolean,
-    misc_community: boolean
+    misc_community: boolean,
+
+    override_selector_map: boolean
 }
 
 export const DefaultSettings: Readonly<SettingsSchema> = {
@@ -327,7 +329,9 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     context_menu: [],
 
     misc_store: true,
-    misc_community: true
+    misc_community: true,
+
+    override_selector_map: false
 };
 
 

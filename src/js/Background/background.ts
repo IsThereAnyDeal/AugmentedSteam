@@ -9,7 +9,7 @@ import browser, {type Runtime, type Storage as ns} from "webextension-polyfill";
 import type MessageHandlerInterface from "@Background/MessageHandlerInterface";
 import InventoryApi from "@Background/Modules/Inventory/InventoryApi";
 import CacheApi from "@Background/Modules/Cache/CacheApi";
-import {SettingsStore} from "@Core/Storage/Settings.svelte";
+import {type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
 import Environment, {ContextType} from "@Core/Environment";
 import SettingsMigration from "@Core/Update/SettingsMigration";
 import Version from "@Core/Version";
@@ -18,6 +18,7 @@ import VaporLensApi from "@Background/Modules/VaporLens/VaporLensApi";
 import Storage from "@Core/Storage/Storage";
 import WebRequestHandler from "@Background/Modules/WebRequest/WebRequestHandler";
 import SessionCacheApi from "@Background/Modules/Cache/SessionCacheApi";
+import {SyncedStorage} from "@Core/Storage/SyncedStorage";
 
 Environment.CurrentContext = ContextType.Background;
 
@@ -49,6 +50,10 @@ browser.runtime.onInstalled.addListener(async (detail) => {
         const localStorage = new Storage<ns.LocalStorageArea, {es_guide_tags: Record<string, string[]>}>(browser.storage.local);
         await localStorage.remove("es_guide_tags");
     })();
+
+    // reset selector map override
+    await (new SyncedStorage<SettingsSchema>()).remove("override_selector_map");
+    console.log("Selector map override reset");
 
     console.log("Update done");
 });

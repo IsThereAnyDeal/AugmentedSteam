@@ -1,4 +1,3 @@
-
 const map = {
     global: {
         isReact: "#StoreTemplate,#CommunityTemplate",
@@ -86,4 +85,53 @@ const map = {
 }
 
 
-export default map;
+let override: any = null;
+export function overrideSelectorMap(newMap: any): void {
+    override = newMap && typeof newMap === "object"
+        ? newMap
+        : null;
+}
+
+const cache = new WeakMap();
+
+function createProxy(target: any, path: PropertyKey[] = []) {
+    if (cache.has(target)) {
+        return cache.get(target);
+    }
+
+    const proxy = new Proxy(target, {
+        get(target, prop, receiver) {
+            const value = Reflect.get(target, prop, receiver);
+
+            if (typeof value === "object" && value !== null) {
+                return createProxy(value, [...path, prop]);
+            }
+
+            let current = override;
+            for (const p of path) {
+                if (!current) {
+                    break;
+                }
+                current = current[p];
+            }
+
+            const other = current?.[prop];
+            return typeof other === typeof value
+                ? other
+                : value;
+        },
+        set() {
+            throw new Error("SelectorMap cannot be directly modified");
+        },
+        deleteProperty() {
+            throw new Error("SelectorMap cannot be directly modified");
+        }
+    });
+    cache.set(target, proxy);
+
+    return proxy;
+}
+
+const proxyMap = createProxy(map) as unknown as typeof map;
+
+export default proxyMap;
