@@ -11,9 +11,6 @@ import {
     StoreBrowseItemDataRequest,
     StoreItemID
 } from "@Protobufs/Compiled/proto.bundle";
-import {DateTime} from "luxon";
-import {L} from "@Core/Localization/Localization";
-import {__coll_comingSoon} from "@Strings/_strings";
 import SessionCacheApiFacade from "@Content/Facades/SessionCacheApiFacade";
 
 export interface TFollowedGameInfo {
@@ -28,7 +25,12 @@ export interface TFollowedGameInfo {
         percent: number,
         count: number
     },
-    releaseText?: string,
+    // Raw data for unreleased games; the component formats it for display
+    release?: {
+        date: number,
+        display: string,
+        message: string
+    },
     earlyAccess: boolean,
     demoAppid?: number
 }
@@ -96,7 +98,7 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
                 if (!info || !container.isConnected || container.getAttribute(MarkerAttr) !== String(appid)) {
                     return;
                 }
-                mount(self_, {target: container, props: {info}});
+                mount(self_, {target: container, props: {info, locale: this.context.language?.code ?? "en"}});
             });
         }
     }
@@ -211,31 +213,13 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
         }
 
         if (!released) {
-            info.releaseText = this.releaseText(release);
+            info.release = {
+                date: Number(release?.steamReleaseDate ?? 0),
+                display: release?.comingSoonDisplay ?? "",
+                message: release?.customReleaseDateMessage ?? ""
+            };
         }
 
         return info;
-    }
-
-    private releaseText(release: IStoreItem["release"]): string {
-        const fallback = release?.customReleaseDateMessage || L(__coll_comingSoon);
-        const timestamp = Number(release?.steamReleaseDate ?? 0);
-        if (!timestamp) {
-            return fallback;
-        }
-
-        const date = DateTime.fromSeconds(timestamp).setLocale(this.context.language?.code ?? "en");
-        switch (release?.comingSoonDisplay) {
-            case "date_full":
-                return date.toLocaleString(DateTime.DATE_MED);
-            case "date_month":
-                return date.toLocaleString({month: "long", year: "numeric"});
-            case "date_quarter":
-                return `Q${date.quarter} ${date.year}`;
-            case "date_year":
-                return String(date.year);
-            default:
-                return fallback;
-        }
     }
 }

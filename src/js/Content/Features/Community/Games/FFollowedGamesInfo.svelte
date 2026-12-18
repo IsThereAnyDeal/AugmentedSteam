@@ -1,6 +1,8 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
+    import {DateTime} from "luxon";
     import {
+        __coll_comingSoon,
         __coll_demo,
         __coll_free,
         __coll_release,
@@ -9,7 +11,29 @@
     } from "@Strings/_strings";
     import type {TFollowedGameInfo} from "./FFollowedGamesInfo";
 
-    let {info}: {info: TFollowedGameInfo} = $props();
+    let {info, locale}: {info: TFollowedGameInfo, locale: string} = $props();
+
+    // Format the release date with the precision Steam shows (full date, month, quarter or year).
+    // Returns null when there's no date to show, e.g. "Coming soon" or "To be announced"
+    function releaseDate(release: NonNullable<TFollowedGameInfo["release"]>): string|null {
+        if (!release.date) {
+            return null;
+        }
+
+        const date = DateTime.fromSeconds(release.date).setLocale(locale);
+        switch (release.display) {
+            case "date_full":
+                return date.toLocaleString(DateTime.DATE_MED);
+            case "date_month":
+                return date.toLocaleString({month: "long", year: "numeric"});
+            case "date_quarter":
+                return `Q${date.quarter} ${date.year}`;
+            case "date_year":
+                return String(date.year);
+            default:
+                return null;
+        }
+    }
 
     function reviewClass(score: number): string {
         if (score >= 7) { return "positive"; }
@@ -44,8 +68,11 @@
                 })})
             </span>
         {/if}
-    {:else if info.releaseText}
-        <span class="release">{L(__coll_release, {date: info.releaseText})}</span>
+    {:else if info.release}
+        {@const date = releaseDate(info.release)}
+        <span class="release">
+            {date ? L(__coll_release, {date}) : (info.release.message || L(__coll_comingSoon))}
+        </span>
     {/if}
 
     {#if info.earlyAccess}
