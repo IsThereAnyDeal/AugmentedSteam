@@ -49,6 +49,14 @@ export interface LocalStorageSchema extends StorageSchema {
         expiry: number
     },
     cachedUser?: string,
+    licenses_summary?: {
+        steamId: string,
+        language: string,
+        latest: string,
+        count: number,
+        totalCount: number|null,
+        yearly: Record<string, Record<string, number>>
+    },
     expand_vaporlens?: boolean
 }
 
