@@ -102,7 +102,7 @@
     "save": "Ment",
     "view": "Megtekint",
     "game_name": "Játék neve",
-    "notinterested": "A tétel érdektelennek jelölve",
+    "notinterested": "Mellőzött tételek",
     "news": "Hírek",
     "viewinclient": "Megtekintés a Steam kliensben",
     "custom_background": "Egyedi profilháttér",
@@ -390,6 +390,7 @@
         "friends_and_groups": "Barátok és Csoportok",
         "friends_append_nickname": "Becenevek hozzáfűzése a barátok nevéhez",
         "homepage_default_tab_free": "Felkapott ingyenes",
+        "followed": "Követett játékok",
         "show_steampeek": "Hasonló játékok mutatása a SteamPeekről"
     },
     "ready": {
@@ -824,6 +825,7 @@
     },
     "thewordunknown": "Ismeretlen",
     "badge_level": "Szint: __level__",
+    "ignored_owned": "Más platformon játszott mellőzött tételek",
     "add_fullgame_to_wishlist": "Teljes játék kivánságlistához adása",
     "add_fullgame_to_waitlist": "Teljes játék várólistához adása",
     "remove_fullgame_from_waitlist_tooltip": "Teljes játék törlése várólistáról",

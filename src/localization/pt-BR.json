@@ -389,7 +389,8 @@
             "wishlist": "Na minha lista de desejos",
             "loc": "Local de armazenamento",
             "synced_storage": "Armazenamento sincronizado/local",
-            "local": "Banco de dados local"
+            "local": "Banco de dados local",
+            "save_with_enter": "Salvar com Enter"
         },
         "show_custom_themes": "Exibir temas personalizados",
         "oneclickremovewl": "Pular confirmação ao remover itens",
@@ -410,8 +411,19 @@
         "headers": {
             "itad_price_info": "Informações de preços por isThereAnyDeal"
         },
+        "followed": "Jogos seguidos",
         "prevent_video_pause": "Impedir vídeos de pausarem quando a aba estiver inativa (experimental)",
-        "tabtitle_appname_first": "Forçar título da aba a sempre começar com o nome do jogo"
+        "tabtitle_appname_first": "Forçar título da aba a sempre começar com o nome do jogo",
+        "context_steam_lucky": "Procurar na Steam por '__query__' (Estou com sorte)",
+        "show_vaporlens_summary": "Mostrar resumo do VaporLens",
+        "show_steampeek": "Mostrar jogos semelhantes pelo SteamPeek",
+        "ai": {
+            "title": "IA/LLM",
+            "killswitch": "Features de IA/LLM",
+            "killswitch_info": "Ativa todas as features de IA/LLM"
+        },
+        "context_protondb": "Procurar no ProtonDB por '__query__'",
+        "show_wishlist_ranking": "Sempre mostrar o ranking em wishlist"
     },
     "ready": {
         "loading": "Carregando dados do Augmented Steam...",
@@ -436,7 +448,8 @@
         "notinterested": "Ignorado",
         "collection": "Na coleção",
         "waitlist": "Na lista de espera",
-        "ignored_owned": "Ignorado (possuido)"
+        "ignored_owned": "Ignorado (possuido)",
+        "followed": "Seguidos"
     },
     "wallet": {
         "custom_amount": "Adicionar quantia personalizada",
@@ -463,7 +476,10 @@
         },
         "enable_sync_library": "Habilitar sincronia de biblioteca",
         "enable_sync_wishlist": "Habilitar sincronia de permitidos",
-        "sync_events": "Sincronizando eventos"
+        "sync_events": "Sincronizando eventos",
+        "show_disconnect_popup": "Mostrar popup quando a conexão com o ITAD expirar",
+        "expired": "Sua conexão ITAD expirou",
+        "reauthorize": "Reconectar"
     },
     "tradeoffer": {
         "num_item": "__num__ item",
@@ -885,5 +901,17 @@
     "remove_fullgame_from_wishlist_and_waitlist_tooltip": "Remover o jogo da sua lista de desejos e espera",
     "ok": "Ok",
     "launch_random_game_error": "Falha ao encontrar um jogo jogável",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "saving": "Salvando...",
+    "saved": "Salvo",
+    "vaporlens": {
+        "title": "Destaques do VaporLens",
+        "view": "Ver no VaporLens",
+        "show": "Mostrar VaporLens",
+        "hide": "Esconder VaporLens",
+        "learn_more": "Saber mais/desabilitar"
+    },
+    "see_purchase_date": "Ver data de compra",
+    "since_date": "desde __date__",
+    "see_since_when_date": "ver desde quando"
 }
