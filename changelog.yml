@@ -1,3 +1,37 @@
+6.0.0: |
+  I hope you're enjoying Winter sale! 
+  
+  This is the largest update we had in years.
+  We have pretty much refactored almost entirety of the extension,
+  every feature was touched in some way, so the changelog you'll see below won't be complete.
+  I'll just highlight few noteworthy things. Before I get to that, big shout out to przemo20 for his help with this update.
+  
+  Beyond work on individual features, there were also some technical changes. Dependencies have been updated,
+  bootstrapping was rewritten... Quite a lot of time has passed since I took a good look
+  at the extension as a whole. With the increased rate of Steam updates a lot of things have changed and either broke,
+  or were made obsolete. We took a brush and combed through it all, fixed what could be fixed, made some improvements here and there,
+  and removed what could not be saved.
+  
+  You'll notice that the loading indicator of the extension is gone. Instead, there's a feature counter now.
+  On each page you can see how many features were loaded, and if you click on it you'll see their list. In this dialog,
+  features can also report their current state. This will probably further improve in the future,
+  but the idea is that you can more easily see what exactly is going on.
+    
+  Shortly, some of the other highlights:
+  - new options page, all options are now on a single page so you can Ctrl+F easily now
+  - fixed market features after latest Steam market update
+  - owned market items will now show how many you own (thanks AccelArch)
+  - add to Waitlist no longer replaces native Steam dropdown, instead we add extra button (so you can set your wishlist categories)
+  - custom app page/profile page links are now more customizable, you can change their orders too
+  - context menu is now also customizable, you can add your own links
+  - custom profile backgrounds and themes are no longer stored on server, you can still edit them, but just for yourself. Other AS users won't see them.
+    You can set custom background from backgrounds found in points shop or market. Preview them, and then apply from preview.
+    Colors of your profile can be fully customized via theme editor, instead of choosing from a few premade ones.
+  
+  There are more things that you'll probably notice, and probably things that Steam will soon break anyway, but until next version,
+  have a nice holidays and great start to the 2027!
+  
+
 5.0.0: |
   - updated protobufs and protobufs library to the latest major version (reason for the jump to v5.0)
   - fixed hidden apps display in Wishlist (thanks przemo20)
