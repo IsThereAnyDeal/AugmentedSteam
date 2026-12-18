@@ -18,7 +18,7 @@
         __options_hideannouncementcomments,
         __options_inventory,
         __options_inventoryNavText,
-        __options_market,
+        __options_market, __options_marketStats,
         __options_marketTotal,
         __options_profile,
         __options_profileLinkImages,
@@ -106,6 +106,7 @@
     </OptionGroup>
 
     <h3>{L(__options_market)}</h3>
+    <Toggle bind:value={Settings.market_stats}>{L(__options_marketStats)}</Toggle>
     <Toggle bind:value={Settings.showmarkettotal}>{L(__options_marketTotal)}</Toggle>
     <Toggle bind:value={Settings.showlowestmarketprice}>{L(__options_showlowestmarketprice)}</Toggle>
 

@@ -62,6 +62,7 @@ export interface SettingsSchema {
     regional_countries: string[],
     restore_price_cut: boolean,
 
+    market_stats: boolean,
     showmarkettotal: boolean,
     showmcus: boolean,
     showoc: boolean,
@@ -226,6 +227,7 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     regional_countries: ["us", "gb", "fr", "br", "au", "jp"],
     restore_price_cut: false,
 
+    market_stats: true,
     showmarkettotal: false,
     showmcus: true,
     showoc: true,

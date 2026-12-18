@@ -471,6 +471,7 @@
             "save_with_enter": "Save with Enter"
         },
         "inventory_nav_text": "Show advanced navigation on inventory page",
+        "market_stats": "Show Market stats",
         "market_total": "Automatically load transaction summary on Market",
         "lowestprice_coupon": "Include coupon codes in price comparison",
         "general": "General",

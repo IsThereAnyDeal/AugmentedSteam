@@ -11,8 +11,7 @@ export default class FMarketStats extends Feature<CMarket> {
     #stats: MarketStats|null = null;
 
     override async isEnabled(): Promise<boolean> {
-        // FIXME settings
-        return true;
+        return Settings.market_stats;
     }
 
     override async apply(): Promise<void> {
