@@ -40,6 +40,20 @@ const PageSize = 50;
 const AppLinkSelector = '[href*="store.steampowered.com/app/"]';
 const MarkerAttr = "data-as-followed-appid";
 const CachePrefix = "followed_games_info";
+const PlayedAttr = "data-as-played";
+
+/*
+ * Rows are CSS grids: "image title title" / "image playtime playtime" / "image links download".
+ * The playtime area (right under the title) is empty for unplayed games, so the info goes there; it sits above
+ * Steam's (empty) playtime element, which shares the cell and comes later in the DOM, so links stay clickable.
+ * Played games fill that area with stats, so the info moves to the empty bottom-right "download" cell instead.
+ * The narrow layout (Steam's 51rem breakpoint) has no bottom row, so it's hidden there for played games.
+ */
+const Styles = `
+[${MarkerAttr}] { grid-area: playtime; align-self: start; position: relative; z-index: 1; }
+[${MarkerAttr}][${PlayedAttr}] { grid-area: download; align-self: end; justify-self: end; }
+@media (max-width: 51rem) { [${MarkerAttr}][${PlayedAttr}] { display: none; } }
+`;
 
 export default class FFollowedGamesInfo extends Feature<CGames> {
 
@@ -52,6 +66,10 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
     }
 
     override async apply(): Promise<void> {
+        const style = document.createElement("style");
+        style.textContent = Styles;
+        document.head.append(style);
+
         this.context.onPageUpdate.subscribe(() => this.scan(), true);
         this.message("Observing");
     }
@@ -70,6 +88,8 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
             const existing = anchor.nextElementSibling;
             if (existing instanceof HTMLElement && existing.hasAttribute(MarkerAttr)) {
                 if (existing.getAttribute(MarkerAttr) === String(appid)) {
+                    // Steam may fill in playtime stats after first rendering the row
+                    existing.toggleAttribute(PlayedAttr, this.isPlayed(anchor));
                     continue;
                 }
                 // Row was recycled by React for another game
@@ -86,12 +106,7 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
         for (const {appid, anchor} of rows) {
             const container = document.createElement("div");
             container.setAttribute(MarkerAttr, String(appid));
-            // The row is a CSS grid; the "playtime" area (right under the title) is empty for followed games
-            container.style.gridArea = "playtime";
-            container.style.alignSelf = "start";
-            // Steam's (empty) playtime element shares the cell and comes later in the DOM; stay above it so links are clickable
-            container.style.position = "relative";
-            container.style.zIndex = "1";
+            container.toggleAttribute(PlayedAttr, this.isPlayed(anchor));
             anchor.after(container);
 
             this.pending.get(appid)!.then(info => {
@@ -106,6 +121,18 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
     private cacheKey(appid: number): string {
         // Prices, review labels and release text depend on store country and language
         return `${appid}/${this.context.user.storeCountry}/${this.context.language?.name ?? ""}`;
+    }
+
+    /**
+     * Steam's playtime element is the first sibling after the title (skipping ours); for unplayed games it only holds
+     * an empty achievements element, for played ones it has "Total played", "Last played", achievements...
+     */
+    private isPlayed(titleSpan: HTMLElement): boolean {
+        let playtime = titleSpan.nextElementSibling;
+        if (playtime?.hasAttribute(MarkerAttr)) {
+            playtime = playtime.nextElementSibling;
+        }
+        return !!playtime?.textContent?.trim();
     }
 
     private load(appids: number[]): void {
