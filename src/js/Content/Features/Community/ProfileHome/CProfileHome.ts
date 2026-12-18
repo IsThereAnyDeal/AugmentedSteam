@@ -3,7 +3,7 @@ import FWishlistProfileLink from "./FWishlistProfileLink";
 import FCustomBackground from "./FCustomBackground";
 import HTMLParser from "@Core/Html/HtmlParser";
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
-import {bootstrapLegacy, features} from "@Content/bootstrap";
+import {bootstrapLegacy, bootstrapReact, features} from "@Content/bootstrap";
 import commonFeatures from "@Content/Features/Common/_commonFeatures";
 import communityFeatures from "@Content/Features/Community/communityFeatures";
 import FProfileStoreLinks from "@Content/Features/Community/ProfileHome/FProfileStoreLinks";
@@ -14,6 +14,7 @@ import FViewSteamId from "@Content/Features/Community/ProfileHome/FViewSteamId";
 import FSteamChatButton from "@Content/Features/Community/ProfileHome/FSteamChatButton";
 import FCustomTheme from "@Content/Features/Community/ProfileHome/FCustomTheme";
 import {CCommunityBase} from "@Content/Features/Community/Common/CCommunityBase";
+import SelectorMap from "@Content/SelectorMap";
 
 export default class CProfileHome extends Context {
 
@@ -74,7 +75,10 @@ export default class CProfileHome extends Context {
  * @exclude *://steamcommunity.com/(id|profiles)/*\/reviews
  */
 export async function run(): Promise<void> {
-    const params = await bootstrapLegacy();
+    const isReact = document.querySelector(SelectorMap.global.isReact) !== null;
+    const params = isReact
+        ? await bootstrapReact()
+        : await bootstrapLegacy();
 
     // This regex can't be translated to a match pattern / glob combination in the manifest
     const isProfileHome = /^\/(?:id|profiles)\/[^/]+\/?$/.test(window.location.pathname);
