@@ -26,9 +26,9 @@ export default class ContextMenu {
             } else if (message?.asContextMenuAdd) {
                 ContextMenu.add(message?.asContextMenuAdd);
             } else if (message?.asContextMenuUpdate) {
-                ContextMenu.add(message?.asContextMenuUpdate);
+                ContextMenu.update(message?.asContextMenuUpdate);
             } else if (message?.asContextMenuDelete) {
-                ContextMenu.add(message?.asContextMenuDelete);
+                ContextMenu.delete(message?.asContextMenuDelete);
             }
         });
     }
