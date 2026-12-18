@@ -13,6 +13,12 @@
 
     let {info, locale}: {info: TFollowedGameInfo, locale: string} = $props();
 
+    let node = $state() as HTMLElement;
+
+    export function isConnected(): boolean {
+        return node.isConnected;
+    }
+
     // Format the release date with the precision Steam shows (full date, month, quarter or year).
     // Returns null when there's no date to show, e.g. "Coming soon" or "To be announced"
     function releaseDate(release: NonNullable<TFollowedGameInfo["release"]>): string|null {
@@ -45,7 +51,7 @@
 
 <!-- Row is a role=button with its own click handler; don't let our clicks reach it -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-<div class="as-followed-info" onclick={e => e.stopPropagation()}>
+<div class="as-followed-info" bind:this={node} onclick={e => e.stopPropagation()}>
     {#if info.released}
         {#if info.price}
             <span class="price">

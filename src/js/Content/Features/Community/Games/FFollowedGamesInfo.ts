@@ -3,7 +3,7 @@ import Feature from "@Content/Modules/Context/Feature";
 import type CGames from "@Content/Features/Community/Games/CGames";
 import Settings from "@Core/Storage/Settings.svelte";
 import ServiceFactory, {EOrigin} from "@Protobufs/ServiceFactory";
-import {mount} from "svelte";
+import {mount, unmount} from "svelte";
 import {
     CStoreBrowse_GetItems_Request,
     type IStoreItem,
@@ -61,6 +61,9 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
     // Results are persisted across page loads in the background session cache.
     private readonly pending: Map<number, Promise<TFollowedGameInfo|null>> = new Map();
 
+    // Mounted components, keyed by our row container
+    #mounted: Map<HTMLElement, self_> = new Map();
+
     override async isEnabled(): Promise<boolean> {
         return Settings.followed_games_info;
     }
@@ -74,8 +77,43 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
         this.message("Observing");
     }
 
+    #unmount(container: HTMLElement): void {
+        const instance = this.#mounted.get(container);
+        if (instance) {
+            unmount(instance);
+            this.#mounted.delete(container);
+        }
+        container.remove();
+    }
+
+    #unmountAll(): void {
+        const containers = document.querySelectorAll<HTMLElement>(`[${MarkerAttr}]`);
+        if (this.#mounted.size === 0 && containers.length === 0) {
+            return;
+        }
+
+        for (const container of this.#mounted.keys()) {
+            this.#unmount(container);
+        }
+        // Containers still waiting for data aren't in #mounted yet
+        for (const container of containers) {
+            container.remove();
+        }
+        this.message("Unmounted");
+    }
+
     private scan(): void {
-        if (!this.context.isFollowedTab) { return; }
+        if (!this.context.isFollowedTab) {
+            this.#unmountAll();
+            return;
+        }
+
+        // Drop components whose rows React has removed
+        for (const [container, instance] of this.#mounted) {
+            if (!instance.isConnected()) {
+                this.#unmount(container);
+            }
+        }
 
         const rows: Array<{appid: number, anchor: HTMLElement}> = [];
 
@@ -93,7 +131,7 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
                     continue;
                 }
                 // Row was recycled by React for another game
-                existing.remove();
+                this.#unmount(existing);
             }
 
             rows.push({appid, anchor});
@@ -113,7 +151,11 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
                 if (!info || !container.isConnected || container.getAttribute(MarkerAttr) !== String(appid)) {
                     return;
                 }
-                mount(self_, {target: container, props: {info, locale: this.context.language?.code ?? "en"}});
+                this.#mounted.set(container, mount(self_, {
+                    target: container,
+                    props: {info, locale: this.context.language?.code ?? "en"}
+                }) as self_);
+                this.message(`Mounted ${this.#mounted.size}`);
             });
         }
     }
