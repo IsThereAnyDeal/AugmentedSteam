@@ -10,19 +10,19 @@
         __options_settingsMngmt_reset
     } from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
-    import {DefaultSettings, type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
+    import Settings, {DefaultSettings, type SettingsSchema, SettingsStore} from "@Core/Storage/Settings.svelte";
     import Downloader from "@Core/Downloader";
     import Info from "@Core/Info";
     import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";
     import UserNotesAdapter from "@Content/Modules/UserNotes/UserNotesAdapter";
-    import ContextMenu from "@Background/Modules/ContextMenu/ContextMenu";
+    import ContextMenuFacade from "@Core/ContextMenuFacade";
 
 
     function importSettings(e: Event & {currentTarget: EventTarget & HTMLInputElement}) {
         const input = e.currentTarget;
 
         const reader = new FileReader();
-        reader.addEventListener("load", () => {
+        reader.addEventListener("load", async () => {
             const data = reader.result as string;
 
             let importedSettings;
@@ -50,8 +50,9 @@
 
             try {
                 console.log(importedSettings);
-                SettingsStore.import(importedSettings);
-                UserNotesAdapter.getAdapter().import(importedNotes);
+                await SettingsStore.import(importedSettings);
+                await UserNotesAdapter.getAdapter().import(importedNotes);
+                ContextMenuFacade.build();
             } catch (err) {
                 console.group("Import");
                 console.error("Failed to write settings to storage");
@@ -92,7 +93,7 @@
             return;
         }
         SettingsStore.clear();
-        ContextMenu.build();
+        ContextMenuFacade.build();
         window.location.reload();
     }
 </script>

@@ -339,14 +339,17 @@ let settings = $state() as SettingsSchema;
 
 export class SettingsStore {
 
-    static #promise: Promise<void>;
+    static #promise: Promise<void>|null = null;
     static #storage: StorageInterface<SettingsSchema> = new SyncedStorage<SettingsSchema>();
 
     public static async load(): Promise<void> {
         settings = await this.#storage.getObject(DefaultSettings);
     }
 
-    static init(): Promise<void> {
+    static init(force: boolean=false): Promise<void> {
+        if (force) {
+            this.#promise = null;
+        }
         this.#promise ??= this.load();
         return this.#promise;
     }
