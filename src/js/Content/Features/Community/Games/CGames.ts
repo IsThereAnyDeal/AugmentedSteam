@@ -1,4 +1,5 @@
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";
+import ASEventHandler from "@Content/Modules/Events/ASEventHandler";
 import SteamFacade from "@Content/Facades/SteamFacade";
 import type {TReactQueryData} from "@Content/Features/_types";
 import {bootstrapReact, features} from "@Content/bootstrap";
@@ -14,8 +15,17 @@ export default class CGames extends Context {
 
     public readonly games: TGame[];
 
+    onPageUpdate: ASEventHandler<void> = new ASEventHandler<void>();
+    #updateScheduled: boolean = false;
+
     constructor(params: ContextParams, queryData: TReactQueryData) {
         super(params);
+
+        const observer = new MutationObserver(() => this.#scheduleUpdate());
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
 
         let games: TGame[] = [];
         for (const query of queryData.queries) {
@@ -24,6 +34,21 @@ export default class CGames extends Context {
             }
         }
         this.games = games;
+    }
+
+    get isFollowedTab(): boolean {
+        return new URLSearchParams(window.location.search).get("tab") === "followed"
+            || /\/followedgames\/?$/.test(window.location.pathname);
+    }
+
+    // Coalesce bursts of React mutations into one dispatch per frame
+    #scheduleUpdate(): void {
+        if (this.#updateScheduled) { return; }
+        this.#updateScheduled = true;
+        requestAnimationFrame(() => {
+            this.#updateScheduled = false;
+            this.onPageUpdate.dispatch();
+        });
     }
 }
 

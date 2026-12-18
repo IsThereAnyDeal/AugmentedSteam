@@ -44,36 +44,18 @@ export default class FFollowedGamesInfo extends Feature<CGames> {
     // In-flight lookups for this page; avoids duplicate requests while React re-renders rows.
     // Results are persisted across page loads in the background session cache.
     private readonly pending: Map<number, Promise<TFollowedGameInfo|null>> = new Map();
-    private scheduled: boolean = false;
 
     override async isEnabled(): Promise<boolean> {
         return Settings.followed_games_info;
     }
 
     override async apply(): Promise<void> {
-        // Steam switches games-page tabs client-side, so keep observing and only act on the Followed tab
-        const observer = new MutationObserver(() => this.scheduleScan());
-        observer.observe(document.body, {childList: true, subtree: true});
-        this.scan();
+        this.context.onPageUpdate.subscribe(() => this.scan(), true);
         this.message("Observing");
     }
 
-    private isFollowedTab(): boolean {
-        return new URLSearchParams(window.location.search).get("tab") === "followed"
-            || /\/followedgames\/?$/.test(window.location.pathname);
-    }
-
-    private scheduleScan(): void {
-        if (this.scheduled) { return; }
-        this.scheduled = true;
-        requestAnimationFrame(() => {
-            this.scheduled = false;
-            this.scan();
-        });
-    }
-
     private scan(): void {
-        if (!this.isFollowedTab()) { return; }
+        if (!this.context.isFollowedTab) { return; }
 
         const rows: Array<{appid: number, anchor: HTMLElement}> = [];
 
