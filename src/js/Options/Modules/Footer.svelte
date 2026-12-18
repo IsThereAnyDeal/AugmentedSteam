@@ -15,6 +15,7 @@
     import Info from "@Core/Info";
     import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";
     import UserNotesAdapter from "@Content/Modules/UserNotes/UserNotesAdapter";
+    import ContextMenu from "@Background/Modules/ContextMenu/ContextMenu";
 
 
     function importSettings(e: Event & {currentTarget: EventTarget & HTMLInputElement}) {
@@ -91,6 +92,7 @@
             return;
         }
         SettingsStore.clear();
+        ContextMenu.build();
         window.location.reload();
     }
 </script>
