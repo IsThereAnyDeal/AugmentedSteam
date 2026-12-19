@@ -20,6 +20,7 @@ export default class FLicensesSummary extends Feature<CLicenses> {
         mount(self_, {
             target,
             anchor: target.firstElementChild ?? undefined,
+            props: {steamId: this.context.user.steamId},
         });
     }
 }
