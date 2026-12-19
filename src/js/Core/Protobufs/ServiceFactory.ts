@@ -1,5 +1,5 @@
 import base64 = util.base64;
-import type UserInterface from "@Core/User/UserInterface";
+import type UserInterface from "@Content/Modules/User/UserInterface";
 import {Player, Quest, StoreBrowse, Wishlist} from "@Protobufs/Compiled/proto.bundle";
 import {util} from "protobufjs";
 

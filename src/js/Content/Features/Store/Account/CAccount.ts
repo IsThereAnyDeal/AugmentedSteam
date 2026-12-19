@@ -8,7 +8,7 @@ export default class CAccount extends Context {}
 
 /**
  * @contentScript
- * @match *://*.steampowered.com/account
+ * @match *://*.steampowered.com/account[/][?*]$
  */
 export async function run() {
     const params = await bootstrapLegacy();

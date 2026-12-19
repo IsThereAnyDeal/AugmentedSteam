@@ -1,4 +1,4 @@
-import SubId from "@Core/GameId/SubId";
+import SubId from "@Content/Modules/GameId/SubId";
 import FDRMWarnings from "../Common/FDRMWarnings";
 import FITADPrices from "../Common/FITADPrices";
 import Context, {type ContextParams} from "@Content/Modules/Context/Context";

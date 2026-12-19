@@ -3,7 +3,7 @@ import DynamicStore from "@Content/Modules/Data/DynamicStore";
 import ITAD from "@Content/Modules/ITAD";
 import DOMHelper from "@Content/Modules/DOM/DOMHelper";
 import Tags from "@Content/Modules/Highlights/Tags.svelte";
-import type GameId from "@Core/GameId/GameId";
+import type GameId from "@Content/Modules/GameId/GameId";
 import {mount, tick, unmount} from "svelte";
 
 export const enum EHighlightStyle {

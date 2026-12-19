@@ -109,7 +109,7 @@
         }
 
         &.connected {
-            color: var(--color-success)
+            --color: var(--color-success)
         }
     }
 

@@ -1,11 +1,11 @@
 import Environment, {ContextType} from "@Core/Environment";
 import type Language from "@Core/Localization/Language";
-import AppConfigFactory from "@Core/AppConfig/AppConfigFactory";
+import AppConfigFactory from "@Content/Modules/AppConfig/AppConfigFactory";
 import LanguageFactory from "@Core/Localization/LanguageFactory";
-import UserFactory from "@Core/User/UserFactory";
-import type UserInterface from "@Core/User/UserInterface";
-import {SettingsStore} from "@Core/Storage/Settings.svelte";
-import bootstrapDomPurify from "../bootstrapDomPurify";
+import UserFactory from "@Content/Modules/User/UserFactory";
+import type UserInterface from "@Content/Modules/User/UserInterface";
+import Settings, {SettingsStore} from "@Core/Storage/Settings.svelte";
+import bootstrapDomPurify from "./bootstrapDomPurify";
 import Localization from "@Core/Localization/Localization";
 import CurrencyManager from "@Content/Modules/Currency/CurrencyManager";
 import Config from "config";
@@ -20,7 +20,8 @@ import SteamFacade from "@Content/Facades/SteamFacade";
 import {mount} from "svelte";
 import FeatureStatus from "@Content/Modules/Widgets/AugmentedSteam/Components/FeatureStatus.svelte";
 import FeatureReport from "@Content/Modules/Context/FeatureReport.svelte.js";
-import SelectorMap from "@Content/SelectorMap";
+import SelectorMap, {overrideSelectorMap} from "@Content/SelectorMap";
+import LocalStorage from "@Core/Storage/LocalStorage";
 
 Environment.CurrentContext = ContextType.ContentScript;
 
@@ -104,6 +105,10 @@ export async function bootstrap(config: {
         await bootstrapDomPurify();
     } catch (err) {
         console.error(err);
+    }
+
+    if (Settings.override_selector_map) {
+        overrideSelectorMap(await LocalStorage.get("selector_map"));
     }
 
     try {

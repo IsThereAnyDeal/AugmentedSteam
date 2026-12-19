@@ -1,7 +1,6 @@
 <script lang="ts">
     import {__options_context_add, __remove} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
-    import ContextMenu from "@Background/Modules/ContextMenu/ContextMenu";
     import Settings from "@Core/Storage/Settings.svelte";
     import ConfirmDialog from "@Core/Modals/ConfirmDialog";
     import type {TContextMenuItem} from "@Core/ContextMenuPresets";
@@ -12,6 +11,7 @@
     import SettingsIcon from "@Content/Icons/SettingsIcon.svelte";
     import MoveHandleIcon from "@Content/Icons/MoveHandleIcon.svelte";
     import {draggableItem, draggableList, dragHandle} from "@Options/Modules/Options/Settings/DraggableList.svelte";
+    import ContextMenuFacade from "@Core/ContextMenuFacade";
 
     let menu: TContextMenuItem[] = $derived(Settings.context_menu);
 
@@ -22,7 +22,7 @@
             return;
         }
 
-        await ContextMenu.delete(menu[index]!);
+        await ContextMenuFacade.delete(menu[index]!);
         menu.splice(index, 1);
         save();
     }
@@ -36,7 +36,7 @@
                     item.name = name;
                     item.url = url;
                     save();
-                    ContextMenu.update(item);
+                    ContextMenuFacade.update(item);
                     unmount(modal);
                 },
                 oncancel: () => {
@@ -49,7 +49,7 @@
     function ondragend(result: TContextMenuItem[]): void {
         menu = result;
         save();
-        ContextMenu.build();
+        ContextMenuFacade.build();
     }
 
     function addLink(): void {
@@ -68,7 +68,7 @@
                     };
                     menu.push(item);
                     save();
-                    ContextMenu.add(item);
+                    ContextMenuFacade.add(item);
                     unmount(modal);
                 },
                 oncancel: () => {

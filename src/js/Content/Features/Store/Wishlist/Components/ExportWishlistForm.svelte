@@ -18,7 +18,7 @@
     import {type WishlistData, WishlistExporter} from "@Content/Features/Store/Wishlist/Utils/WishlistExporter";
     import BlockingWaitDialog from "@Core/Modals/BlockingWaitDialog";
     import ServiceFactory from "@Protobufs/ServiceFactory";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
     import Long from "long";
     import {StoreItemID} from "@Protobufs/Compiled/proto.bundle";
     import type Language from "@Core/Localization/Language";

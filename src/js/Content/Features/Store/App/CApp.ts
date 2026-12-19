@@ -1,4 +1,4 @@
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 import FReplaceDevPubLinks from "./FReplaceDevPubLinks";
 import FUserNotes from "./FUserNotes";
 import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";

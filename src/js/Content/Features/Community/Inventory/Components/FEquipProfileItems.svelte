@@ -2,7 +2,7 @@
     import {__equipOnProfile, __saved, __saving} from "@Strings/_strings";
     import {L} from "@Core/Localization/Localization";
     import ServiceFactory, {EOrigin} from "@Protobufs/ServiceFactory";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
     import type {MarketInfo} from "@Content/Features/Community/Inventory/CInventory";
     import LoadingElement from "@Content/Features/Common/LoadingElement.svelte";
 

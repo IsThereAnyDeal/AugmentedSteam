@@ -1,12 +1,12 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
     import {
+        __itad_addToWaitlist,
         __itad_enableSyncIgnored,
         __itad_enableSyncLibrary,
         __itad_enableSyncWishlist,
         __itad_showDisconnectPopup,
         __itad_syncEvents,
-        __options_addToWaitlist,
         __options_collectionBannerNotOwned,
         __options_userNotes_userNotes,
         __userNote_syncInfo_1,
@@ -67,7 +67,7 @@
 
     <OptionGroup>
         <Toggle bind:value={Settings.itad_sync_wishlist}>{L(__itad_enableSyncWishlist)}</Toggle>
-        <Toggle bind:value={Settings.add_to_waitlist}>{L(__options_addToWaitlist)}</Toggle>
+        <Toggle bind:value={Settings.add_to_waitlist}>{L(__itad_addToWaitlist)}</Toggle>
     </OptionGroup>
 
     <h3>Ignore List</h3>

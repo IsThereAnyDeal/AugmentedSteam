@@ -18,6 +18,7 @@
         value: string,
         defaultColor: string,
         alpha?: boolean,
+        onchange?: (color: string) => void,
         children?: Snippet<[void]>
     }
 
@@ -25,6 +26,7 @@
         value = $bindable(),
         defaultColor,
         alpha = false,
+        onchange,
         children
     }: Props = $props();
 
@@ -55,6 +57,7 @@
             ],
             onChange: async (color: string) => {
                 if (color === "") {
+                    console.log("on change");
                     value = defaultColor;
 
                     await tick();
@@ -66,7 +69,17 @@
         // to properly update preview
         tick().then(() => {
             node.dispatchEvent(new Event('input', { bubbles: true }));
-        })
+        });
+
+        function onchangeHandler() {
+            onchange?.(value);
+        }
+
+        node.addEventListener("change", onchangeHandler);
+
+        return () => {
+            node.removeEventListener("change", onchangeHandler);
+        };
     });
 </script>
 

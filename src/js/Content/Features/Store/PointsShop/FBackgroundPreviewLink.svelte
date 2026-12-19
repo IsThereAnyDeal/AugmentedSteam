@@ -1,7 +1,7 @@
 <script lang="ts">
     import {L} from "@Core/Localization/Localization";
     import {__previewBackground} from "@Strings/_strings";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
 
     interface Props {
         user: UserInterface,

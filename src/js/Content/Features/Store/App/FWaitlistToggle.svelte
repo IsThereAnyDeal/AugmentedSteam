@@ -67,7 +67,7 @@
         cursor: pointer;
         text-decoration: none;
         color: var(--as-accent);
-        background: hsla(from var(--as-accent) / 0.2);
+        background: hsla(from var(--as-accent) h s l / 0.2);
         height: 32px;
         font-size: 18px;
 

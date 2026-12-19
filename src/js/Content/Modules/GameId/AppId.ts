@@ -1,4 +1,4 @@
-import GameId from "@Core/GameId/GameId";
+import GameId from "@Content/Modules/GameId/GameId";
 
 // TODO refactor to return instance
 export default class AppId extends GameId {

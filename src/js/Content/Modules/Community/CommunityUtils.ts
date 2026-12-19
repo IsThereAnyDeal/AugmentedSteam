@@ -1,4 +1,4 @@
-import type UserInterface from "@Core/User/UserInterface";
+import type UserInterface from "@Content/Modules/User/UserInterface";
 
 export default class CommunityUtils {
 

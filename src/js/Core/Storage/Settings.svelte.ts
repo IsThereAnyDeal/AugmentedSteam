@@ -172,7 +172,9 @@ export interface SettingsSchema {
     context_menu: TContextMenuItem[],
 
     misc_store: boolean,
-    misc_community: boolean
+    misc_community: boolean,
+
+    override_selector_map: boolean
 }
 
 export const DefaultSettings: Readonly<SettingsSchema> = {
@@ -327,7 +329,9 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     context_menu: [],
 
     misc_store: true,
-    misc_community: true
+    misc_community: true,
+
+    override_selector_map: false
 };
 
 
@@ -335,21 +339,19 @@ let settings = $state() as SettingsSchema;
 
 export class SettingsStore {
 
-    static #promise: Promise<void>;
+    static #promise: Promise<void>|null = null;
     static #storage: StorageInterface<SettingsSchema> = new SyncedStorage<SettingsSchema>();
 
     public static async load(): Promise<void> {
         settings = await this.#storage.getObject(DefaultSettings);
     }
 
-    static init(): Promise<void> {
+    static init(force: boolean=false): Promise<void> {
+        if (force) {
+            this.#promise = null;
+        }
         this.#promise ??= this.load();
         return this.#promise;
-    }
-
-    // @deprecated
-    static getDefault<K extends keyof SettingsSchema>(key: K): SettingsSchema[K] {
-        return DefaultSettings[key];
     }
 
     static get<K extends keyof SettingsSchema>(key: K): SettingsSchema[K] {

@@ -57,7 +57,8 @@ export interface LocalStorageSchema extends StorageSchema {
         totalCount: number|null,
         yearly: Record<string, Record<string, number>>
     },
-    expand_vaporlens?: boolean
+    expand_vaporlens?: boolean,
+    selector_map?: any
 }
 
 class LocalStorage<Schema extends StorageSchema> extends Storage<ns.LocalStorageArea, Schema>{

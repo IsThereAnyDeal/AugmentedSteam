@@ -5,7 +5,7 @@
     import {L} from "@Core/Localization/Localization";
     import {__regionUnavailable} from "@Strings/_strings";
     import FlagIcon from "@Icons/FlagIcon.svelte";
-    import type UserInterface from "@Core/User/UserInterface";
+    import type UserInterface from "@Content/Modules/User/UserInterface";
     import type {StoreItem_PurchaseOption} from "@Protobufs/Compiled/proto.bundle";
     import {onMount} from "svelte";
     import SteamCurrencyMap from "@Content/Modules/Currency/SteamCurrencyMap";

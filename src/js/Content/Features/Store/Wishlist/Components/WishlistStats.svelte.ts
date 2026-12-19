@@ -7,7 +7,7 @@ import {
     StoreItemID
 } from "@Protobufs/Compiled/proto.bundle";
 import type {WishlistEntry} from "@Content/Features/Store/Wishlist/CWishlist";
-import type UserInterface from "@Core/User/UserInterface";
+import type UserInterface from "@Content/Modules/User/UserInterface";
 import type Language from "@Core/Localization/Language";
 import ServiceFactory, {EOrigin} from "@Protobufs/ServiceFactory";
 import ProtobufUtils from "@Protobufs/ProtobufUtils";

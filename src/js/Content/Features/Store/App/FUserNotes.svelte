@@ -4,7 +4,6 @@
     import UserNotes from "@Content/Features/Store/Common/Components/UserNotes/UserNotes";
     import {onMount} from "svelte";
     import UserNoteIcon from "@Content/Icons/UserNoteIcon.svelte";
-    import DOMPurify from "dompurify";
 
     interface Props {
         notes: UserNotes;
@@ -24,9 +23,8 @@
         note = newNote;
     }
 
-    function parseNote(note: string): string {
-        return DOMPurify.sanitize(note, {ALLOWED_TAGS: []}) // remove all potential HTML first
-            .replaceAll(/(https?:\/\/\S+)/g, "<a href='$1' target='_blank' rel='noopener'>$1</a>"); // then convert links
+    function parseNote(note: string): string[] {
+        return note.replaceAll(/(https?:\/\/\S+)/g, "#@@#$1#@@#").split("#@@#");
     }
 
     onMount(() => {
@@ -46,7 +44,15 @@
     </span>
 
     {#if note}
-        <span class="note">{@html parseNote(note)}</span>
+        <span class="note">
+            {#each parseNote(note) as part}
+                {#if /https?:\/\//.test(part)}
+                    <a href={part} target="_blank" rel="noopener">{part}</a>
+                {:else}
+                    {part}
+                {/if}
+            {/each}
+        </span>
     {/if}
 </div>
 

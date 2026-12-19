@@ -1,5 +1,5 @@
 <script lang="ts">
-    import SubId from "@Core/GameId/SubId";
+    import SubId from "@Content/Modules/GameId/SubId";
     import {selectedDlcs} from "@Content/Features/Store/App/Components/DLCCheckboxes/DLCStores.svelte.js";
 
     interface Props {

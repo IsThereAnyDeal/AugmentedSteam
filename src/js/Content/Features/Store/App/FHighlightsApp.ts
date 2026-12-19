@@ -5,8 +5,8 @@ import HighlightsTagsUtils2, {
     type HighlightMap
 } from "@Content/Modules/Highlights/HighlightsTagsUtils2";
 import type CApp from "@Content/Features/Store/App/CApp";
-import GameId from "@Core/GameId/GameId";
-import AppId from "@Core/GameId/AppId";
+import GameId from "@Content/Modules/GameId/GameId";
+import AppId from "@Content/Modules/GameId/AppId";
 
 export default class FHighlightsApp extends Feature<CApp> {
 

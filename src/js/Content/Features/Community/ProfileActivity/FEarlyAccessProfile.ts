@@ -5,7 +5,7 @@ import AugmentedSteamApiFacade from "@Content/Facades/AugmentedSteamApiFacade";
 import Settings from "@Core/Storage/Settings.svelte";
 import type CProfileActivity from "@Content/Features/Community/ProfileActivity/CProfileActivity";
 import type {ASEvent} from "@Content/Modules/Events/ASEventHandler";
-import AppId from "@Core/GameId/AppId";
+import AppId from "@Content/Modules/GameId/AppId";
 
 export default class FEarlyAccessProfile extends Feature<CProfileActivity> {
 

@@ -544,7 +544,6 @@
             "note": "Links will only show up if the required URL replacement can be satisfied"
         },
         "auto_detect": "Auto-detect",
-        "add_to_waitlist": "Show \"Add to Waitlist\" dropdown on app pages",
         "collection_banner_not_owned": "Only show In Collection banner when I don't own the game on Steam",
         "maintainers": "Project Maintainers",
         "about": {
@@ -566,6 +565,15 @@
             "title": "AI/LLM",
             "killswitch": "AI/LLM features",
             "killswitch_info": "Toggles all AI/LLM features"
+        },
+        "advanced": {
+            "advanced": "Advanced",
+            "map": {
+                "override": "Override selector map",
+                "update_note": "Override setting is reset after extension update",
+                "load": "Load current",
+                "storage_note": "Selector map override is stored in local storage."
+            }
         },
         "misc": {
             "info": "We consider some features, that Augmented Steam adds, to be small and unobtrusive enough that they don't warrant to have their own setting, so we have grouped them to one store/community toggle.",
@@ -614,6 +622,7 @@
     },
     "itad": {
         "show_disconnect_popup": "Show popup when connection with ITAD expires",
+        "add_to_waitlist": "Show \"Add to Waitlist\" button on app pages",
         "enable_sync_library": "Enable library sync",
         "enable_sync_wishlist": "Enable wishlist sync",
         "enable_sync_ignored": "Enable sync of ignored games to ITAD",

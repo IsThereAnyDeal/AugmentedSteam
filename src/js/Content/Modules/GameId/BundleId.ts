@@ -1,10 +1,10 @@
-import GameId from "@Core/GameId/GameId";
+import GameId from "@Content/Modules/GameId/GameId";
 
 // TODO refactor to return instance
-export default class SubId extends GameId{
+export default class BundleId extends GameId{
 
     static fromUrl(url: string): number|null {
-        const m = url.match(/(?:store\.steampowered|steamcommunity)\.com\/sub\/(\d+)\/?/);
+        const m = url.match(/(?:store\.steampowered|steamcommunity)\.com\/bundle\/(\d+)\/?/);
         return m && m[1] !== undefined
             ? Number(m[1])
             : null;
@@ -15,7 +15,7 @@ export default class SubId extends GameId{
             return null;
         }
 
-        const packageid = element.dataset.dsPackageid;
+        const packageid = element.dataset.dsBundleid;
         if (packageid) {
             return Number(packageid);
         }
@@ -29,6 +29,6 @@ export default class SubId extends GameId{
     }
 
     constructor(id: number) {
-        super("sub", id);
+        super("bundle", id);
     }
 }
