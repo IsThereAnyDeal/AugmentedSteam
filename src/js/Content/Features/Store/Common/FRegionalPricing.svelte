@@ -15,14 +15,18 @@
         countries: string[];
         prices: Map<string, StoreItem_PurchaseOption.$Properties>;
         priceNode?: Element|null;
+        embedded?: boolean;
     }
 
     let {
         user,
         countries,
         prices,
-        priceNode = null
+        priceNode = null,
+        embedded = false
     }: Props = $props();
+
+    const mode = $derived(embedded ? "embedded" : Settings.showregionalprice);
 
     const errors = new Set();
 
@@ -67,7 +71,7 @@
     let container  = $state() as HTMLElement;
 
     onMount(() => {
-        if (Settings.showregionalprice === "mouse") {
+        if (mode === "mouse") {
             priceNode!.classList.add("es_regional_onmouse");
 
             if (!Settings.regional_hideworld) {
@@ -90,10 +94,11 @@
 
 
 <div class={["regional", {
-     always: Settings.showregionalprice === "always",
-     onmouse: Settings.showregionalprice === "mouse"
+     always: mode === "always",
+     onmouse: mode === "mouse",
+     embedded: mode === "embedded"
 }]} bind:this={container}>
-    {#if Settings.showregionalprice === "mouse"}
+    {#if mode === "mouse"}
         <div class="regional_arrow"></div>
     {/if}
     {#each countries as country}
@@ -167,6 +172,11 @@
             float: right;
             margin-top: auto;
             margin-top: 5px;
+        }
+
+        &.embedded {
+            background: none;
+            padding: 0;
         }
 
         &.onmouse {

@@ -4,6 +4,7 @@
         __never,
         __options_addAnotherRegion,
         __options_regionalHideworld,
+        __options_regionalOnwishlist,
         __options_regionalPriceMouse,
         __options_regionalPriceOn,
         __thewordclear,
@@ -74,6 +75,11 @@
 {/if}
 
 {#if Settings.showregionalprice !== "off"}
+    <div class="group" transition:slide={{axis: "y", duration: 200}}>
+        <OptionGroup>
+            <Toggle bind:value={Settings.regional_onwishlist}>{L(__options_regionalOnwishlist)}</Toggle>
+        </OptionGroup>
+    </div>
     <div class="group" transition:slide={{axis: "y", duration: 200}}>
         <OptionGroup>
             <div>
