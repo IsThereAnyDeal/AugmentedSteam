@@ -65,10 +65,6 @@ export default class HighlightsTagsUtils2 {
         if (HighlightsTagsUtils2.stylesInserted) { return; }
         HighlightsTagsUtils2.stylesInserted = true;
 
-        /*
-         * NOTE: the sequence of these entries determines the precendence of the highlights!
-         * The later it appears in the array, the higher its precedence
-         */
         const colors: Record<keyof Options, string> = {
             ignoredOwned: Settings.highlight_ignored_owned_color,
             ignored:      Settings.highlight_notinterested_color,
@@ -143,19 +139,9 @@ export default class HighlightsTagsUtils2 {
                 let high: Array<keyof Options> = [];
                 let tags: Array<keyof Options> = [];
 
-                if (settings.owned && dsStatus.owned.has(storeId)) {
-                    if (Settings.highlight_owned) { high.push("owned"); }
-                    if (Settings.tag_owned)       { tags.push("owned"); }
-                }
-
-                if (settings.followed && dsStatus.followed.has(storeId)) {
-                    if (Settings.highlight_followed) { high.push("followed"); }
-                    if (Settings.tag_followed)       { tags.push("followed"); }
-                }
-
-                if (settings.wishlisted && dsStatus.wishlisted.has(storeId)) {
-                    if (Settings.highlight_wishlist) { high.push("wishlisted"); }
-                    if (Settings.tag_wishlist)       { tags.push("wishlisted"); }
+                if (settings.ignoredOwned && dsStatus.ignoredOwned.has(storeId)) {
+                    if (Settings.highlight_ignored_owned) { high.push("ignoredOwned"); }
+                    if (Settings.tag_ignored_owned)       { tags.push("ignoredOwned"); }
                 }
 
                 if (settings.ignored && dsStatus.ignored.has(storeId)) {
@@ -163,9 +149,19 @@ export default class HighlightsTagsUtils2 {
                     if (Settings.tag_notinterested)       { tags.push("ignored"); }
                 }
 
-                if (settings.ignoredOwned && dsStatus.ignoredOwned.has(storeId)) {
-                    if (Settings.highlight_ignored_owned) { high.push("ignoredOwned"); }
-                    if (Settings.tag_ignored_owned)       { tags.push("ignoredOwned"); }
+                if (settings.followed && dsStatus.followed.has(storeId)) {
+                    if (Settings.highlight_followed) { high.push("followed"); }
+                    if (Settings.tag_followed)       { tags.push("followed"); }
+                }
+
+                if (inWaitlist.has(storeId)) {
+                    if (Settings.highlight_waitlist) { high.push("waitlisted"); }
+                    if (Settings.tag_waitlist)       { tags.push("waitlisted"); }
+                }
+
+                if (settings.wishlisted && dsStatus.wishlisted.has(storeId)) {
+                    if (Settings.highlight_wishlist) { high.push("wishlisted"); }
+                    if (Settings.tag_wishlist)       { tags.push("wishlisted"); }
                 }
 
                 if (inCollection.has(storeId)) {
@@ -173,9 +169,9 @@ export default class HighlightsTagsUtils2 {
                     if (Settings.tag_collection)       { tags.push("collected"); }
                 }
 
-                if (inWaitlist.has(storeId)) {
-                    if (Settings.highlight_waitlist) { high.push("waitlisted"); }
-                    if (Settings.tag_waitlist)       { tags.push("waitlisted"); }
+                if (settings.owned && dsStatus.owned.has(storeId)) {
+                    if (Settings.highlight_owned) { high.push("owned"); }
+                    if (Settings.tag_owned)       { tags.push("owned"); }
                 }
 
                 let setup: ItemSetup = null;
@@ -208,9 +204,7 @@ export default class HighlightsTagsUtils2 {
             case EHighlightStyle.Outline:    suffix = "outline";  break;
         }
 
-        for (const option of options) {
-            node.dataset[`ash${suffix}`]=option;
-        }
+        node.dataset[`ash${suffix}`] = options[options.length-1];
     }
 
     public tags(
