@@ -6,8 +6,6 @@ type MessageSender = Runtime.MessageSender;
 
 export default class ContextMenu {
 
-    static urls: Map<string, string> = new Map();
-
     static register(): void {
         browser.runtime.onStartup.addListener(ContextMenu.build);
         browser.runtime.onInstalled.addListener(ContextMenu.build);
@@ -34,7 +32,16 @@ export default class ContextMenu {
     }
 
     private static async onClick(info: Menus.OnClickData): Promise<void> {
-        let url = ContextMenu.urls.get(String(info.menuItemId));
+        await SettingsStore.init(true);
+
+        const menu: TContextMenuItem[] = Settings.context_menu;
+        let url: string|null = null;
+        for (const item of menu) {
+            if (item.id === info.menuItemId) {
+                url = item.url;
+                break;
+            }
+        }
         if (!url) {
             return;
         }
@@ -60,7 +67,6 @@ export default class ContextMenu {
     static async build(): Promise<void> {
         await SettingsStore.init(true);
         await browser.contextMenus.removeAll();
-        ContextMenu.urls.clear();
 
         for (const item of Settings.context_menu) {
             ContextMenu.add(item);
@@ -68,7 +74,6 @@ export default class ContextMenu {
     }
 
     static add(item: TContextMenuItem): void {
-        ContextMenu.urls.set(item.id, item.url);
         browser.contextMenus.create({
             id: item.id,
             title: item.name,
@@ -80,7 +85,6 @@ export default class ContextMenu {
         });
     }
     static async update(item: TContextMenuItem): Promise<void> {
-        ContextMenu.urls.set(item.id, item.url);
         return browser.contextMenus.update(item.id, {
             title: item.name,
             contexts: ["selection"]
@@ -88,7 +92,6 @@ export default class ContextMenu {
     }
 
     static async delete(item: TContextMenuItem): Promise<void> {
-        ContextMenu.urls.delete(item.id);
         return browser.contextMenus.remove(item.id);
     }
 }
