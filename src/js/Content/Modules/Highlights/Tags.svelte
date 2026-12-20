@@ -51,6 +51,7 @@
         z-index: 6;
         display: inline-block;
         margin: 0 2px;
+        user-select: none;
     }
     div span {
         padding: 3px 5px;
