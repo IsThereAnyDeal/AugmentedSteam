@@ -47,7 +47,6 @@
     "lowest_price": "Precio más bajo actualmente:",
     "view_badge_progress": "Ver progreso de insignia",
     "badge_progress": "Progreso de la Insignia",
-    "sales_total": "Ventas totales:",
     "view_normal_badge": "Ver Progreso de Insignia Normal",
     "apppage_sections": "Elige las secciones que quisieras ver en esta página",
     "website": "Página web",
@@ -77,7 +76,6 @@
     "es_supporter": "Mecenas de Enhanced Steam",
     "community": "Comunidad",
     "view_badge": "Ver Insignia",
-    "purchase_total": "Compra total:",
     "view_foil_badge": "Ver Progreso de Insignia Reflectante",
     "view_astats": "Ver Página de AStats",
     "contribute": "Contribuir (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Barra lateral",
     "drop_calc": "Haz clic aquí para calcular las obtención aleatorias restantes",
     "price": "Precio",
-    "market_transactions": "Transacciones de mercado",
-    "load_market_stats": "Cargar Estadísticas del Mercado",
     "card_drops_remaining": "Quedan __drops__ obtenciones de cromos",
     "badges_drops": "Insignias con obtenciones de cromos restantes",
     "guides": "Guías",
@@ -111,7 +107,6 @@
     "custom_style_help": "Todos los usuarios de Augmented Steam podrán ver este tema en tu perfil.  Los que no tengan Augmented Steam no verán ningún cambio.",
     "noneselected": "Ninguno seleccionado / sin cambios",
     "most_drops": "Mayores Obtenciones",
-    "net_gain": "Ganancias netas:",
     "apppage_recentupdates": "Eventos Recientes y Anuncios",
     "apppage_eaheader": "Caja de información de Acceso Anticipado",
     "apppage_eabanner": "Banner de discusiones de Acceso Anticipado",
@@ -133,7 +128,6 @@
     "purchase_date": "(Comprado el __date__)",
     "custom_background_help": "Todos los usuarios de Augmented Steam podrán ver este fondo en tu perfil.  Los que no tengan Augmented Steam no verán ningún cambio aquí.",
     "date_unlocked": "Fecha de Desbloqueo",
-    "net_spent": "Gastos netos:",
     "buy": "Comprar",
     "buy_package": "Comprar __package__",
     "more_information": "Más información",
@@ -315,7 +309,6 @@
         "profile": "Perfíl",
         "group": "Grupo",
         "group_links": "Opciones para enlaces a sitios de terceros",
-        "show_languagewarning": "Mostrar un aviso si se está navegando en otro idioma que no sea",
         "homepage": "Página de inicio",
         "homepage_default_tab": "Página de inicio por defecto",
         "homepage_default_tab_remember": "Recordar anteriores",
@@ -363,9 +356,7 @@
             "ukrainian": "ucraniano",
             "vietnamese": "Vietnamita"
         },
-        "add_custom_link": "Añadir enlace personalizado",
         "auto_detect": "Auto-detectar",
-        "add_to_waitlist": "Mostrar el menú desplegable \"Añadir a la Lista de Espera\" en las páginas de juegos",
         "profile_steamid": "Mostrar un enlace para ver SteamID",
         "settings_mngmt": {
             "import": "Importar",
@@ -376,8 +367,6 @@
         },
         "removebroadcasts": "Elimina por completo cualquier transmisión en vivo",
         "maintainers": "Responsables del proyecto",
-        "with_help_of": "con mucha ayuda de nuestros __contributors__",
-        "contributors": "maravillosos colaboradores",
         "apppage": "Página del juego",
         "exfgls": "Mostrar un aviso si el juego está excluido del Préstamo Familiar de Steam",
         "user_notes": {
@@ -390,7 +379,6 @@
         },
         "show_custom_themes": "Mostrar temas personalizados",
         "oneclickremovewl": "Omitir confirmación al remover artículos",
-        "profile_pinned_bg": "Fijar la posición del fondo de perfil mientras me mueva con la rueda del ratón",
         "replacecommunityhublinks": "Reemplazar los enlaces de puntos de encuentro con los de la tienda",
         "hideannouncementcomments": "Ocultar comentarios de todos los anuncios de grupos de forma predeterminada",
         "friend_activity": "Feed de actividad de tus amigos",
@@ -426,8 +414,7 @@
     },
     "wallet": {
         "custom_amount": "Agregar monto personalizado",
-        "custom_amount_text": "Cualquier cantidad superior a __minamount__",
-        "custom_giftcard": "Seleccione una tarjeta de regalo personalizada de __input__"
+        "custom_amount_text": "Cualquier cantidad superior a __minamount__"
     },
     "wsgf": {
         "incomplete": "Incompleto",

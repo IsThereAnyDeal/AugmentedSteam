@@ -47,7 +47,6 @@
     "lowest_price": "ราคาถูกที่สุดในขณะนี้:",
     "view_badge_progress": "ดูความคืบหน้าเหรียญตรา",
     "badge_progress": "ดูความคืบหน้าเหรียญตรา",
-    "sales_total": "ยอดการขายรวม:",
     "view_normal_badge": "ดูความคืบหน้าเหรียญตราธรรมดา",
     "apppage_sections": "เลือกหมวดที่คุณต้องการให้แสดงบนหน้านี้",
     "website": "เว็บไซต์",
@@ -77,7 +76,6 @@
     "es_supporter": "ผู้สนับสนุน Enhanced Steam",
     "community": "ชุมชน",
     "view_badge": "ดูเหรียญตรา",
-    "purchase_total": "ยอดการสั่งซื้อรวม:",
     "view_foil_badge": "ดูความคืบหน้าเหรียญตราฟอยล์",
     "view_astats": "ดูหน้า AStats",
     "contribute": "ให้การสนับสนุน (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "แถบข้าง",
     "drop_calc": "คลิกที่นี่เพื่อคำนวณการ์ดดรอปที่เหลืออยู่",
     "price": "ราคา",
-    "market_transactions": "ธุรกรรมในตลาด",
-    "load_market_stats": "โหลดสถิติบนตลาด",
     "card_drops_remaining": "คงเหลือการ์ดดรอป __drops__ ใบ",
     "badges_drops": "เหรียญตราที่ยังคงเหลือการ์ดดรอป",
     "guides": "คู่มือ",
@@ -111,7 +107,6 @@
     "custom_style_help": "ผู้ใช้ Augmented Steam ทุกคนจะมองเห็นธีมนี้บนโปรไฟล์ของคุณ ผู้ที่ไม่ได้ใช้งาน Augmented Steam จะมองไม่เห็นการเปลี่ยนแปลงของธีมใดก็ตามที่ได้ทำการเปลี่ยนแปลงในที่นี่",
     "noneselected": "ไม่ได้เลือก / ไม่เปลี่ยนแปลง",
     "most_drops": "ดรอปมากที่สุด",
-    "net_gain": "เงินที่ใช้รับสุทธิ:",
     "apppage_recentupdates": "ประกาศและกิจกรรมล่าสุด",
     "apppage_eaheader": "กล่องข้อมูลเกมเล่นระหว่างการพัฒนา",
     "apppage_eabanner": "เเบนเนอร์การสนธนาเกมเล่นระหว่างการพัฒนา",
@@ -133,7 +128,6 @@
     "purchase_date": "(สั่งซื้อเมื่อ __date__)",
     "custom_background_help": "ผู้ใช้ Augmented Steam ทั้งหมดจะมองเห็นภาพพื้นหลังนี้บนหน้าโปรไฟล์ของคุณ ผู้ที่ไม่ใช้งาน Augmented Steam จะมองเห็นเพียงภาพพื้นหลังปกติของคุณ",
     "date_unlocked": "วันที่ปลดล็อก",
-    "net_spent": "ค่าใช้จ่ายสุทธิ:",
     "buy": "ซื้อ",
     "buy_package": "ซื้อ __package__",
     "more_information": "ข้อมูลเพิ่มเติม",
@@ -315,7 +309,6 @@
         "profile": "โปรไฟล์",
         "group": "กลุ่ม",
         "group_links": "แสดงลิงก์กลุ่มไปยัง:",
-        "show_languagewarning": "แสดงคำเตือนหากกำลังเปิดดูด้วยภาษาอื่นนอกจาก",
         "homepage": "หน้าหลัก",
         "homepage_default_tab": "แท็บหน้าหลักเริ่มต้น",
         "homepage_default_tab_remember": "จดจำก่อนหน้านี้",
@@ -364,9 +357,7 @@
             "vietnamese": "เวียดนาม",
             "indonesian": "อินโดนีเซีย"
         },
-        "add_custom_link": "เพิ่มลิงก์แบบกำหนดเอง",
         "auto_detect": "ตรวจพบอัตโนมัติ",
-        "add_to_waitlist": "แสดงเมนูดรอปดาวน์ \"เพิ่มลงในสิ่งที่รอคอย\" บนหน้าแอป",
         "profile_steamid": "แสดงไอดี Steam บนโปรไฟล์",
         "settings_mngmt": {
             "import": "นำเข้า",
@@ -377,8 +368,6 @@
         },
         "removebroadcasts": "ลบการถ่ายทอดสดบนหน้าร้านค้าโดยสมบูรณ์",
         "maintainers": "ผู้ดูแลโครงการ",
-        "with_help_of": "ด้วยความช่วยเหลืออย่างมากโดย __contributors__ ของเรา",
-        "contributors": "เหล่าผู้มีส่วนร่วมที่ยอดเยี่ยม",
         "apppage": "หน้าแอป",
         "exfgls": "แสดงประกาศหากแอปถูกรวมอยู่ในการแบ่งปันครอบครัว",
         "user_notes": {
@@ -391,7 +380,6 @@
         },
         "show_custom_themes": "แสดงธีมแบบกำหนดเอง",
         "oneclickremovewl": "ข้ามการยืนยันเมื่อกำลังลบรายการ",
-        "profile_pinned_bg": "ปักหมุดตำแหน่งพื้นหลังโปรไฟล์เมื่อกำลังเลื่อน",
         "hideannouncementcomments": "ซ่อนความเห็นภายใต้กลุ่มประกาศทั้งหมดตามค่าเริ่มต้น",
         "friend_activity": "ฟีดกิจกรรมของเพื่อน",
         "confirmdeletecomment": "แสดงการยืนยันเมื่อกำลังลบความเห็น",
@@ -434,8 +422,7 @@
         "ignored_owned": "ละเว้น (เป็นเจ้าของแล้ว)"
     },
     "wallet": {
-        "custom_amount": "เพิ่มจำนวนแบบกำหนดเอง",
-        "custom_giftcard": "เลือกบัตรของขวัญแบบกำหนดเอง __input__"
+        "custom_amount": "เพิ่มจำนวนแบบกำหนดเอง"
     },
     "wsgf": {
         "incomplete": "ไม่สมบูรณ์",

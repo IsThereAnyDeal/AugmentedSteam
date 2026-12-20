@@ -47,7 +47,6 @@
     "lowest_price": "当前最低价：",
     "view_badge_progress": "查看徽章进度",
     "badge_progress": "徽章进度",
-    "sales_total": "出售总计：",
     "view_normal_badge": "查看普通徽章进度",
     "apppage_sections": "请选择您希望在该页面中看到的版块",
     "website": "访问网站",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced Steam 支持者",
     "community": "社区",
     "view_badge": "查看徽章",
-    "purchase_total": "消费总计：",
     "view_foil_badge": "查看闪亮徽章进度",
     "view_astats": "访问 AStats 页面",
     "contribute": "贡献（GitHub）",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "侧边栏",
     "drop_calc": "点击此处计算剩余掉落数",
     "price": "价格",
-    "market_transactions": "市场交易",
-    "load_market_stats": "加载市场统计",
     "card_drops_remaining": "__drops__ 张剩余卡牌掉落",
     "badges_drops": "仍可获得卡牌的徽章",
     "guides": "指南",
@@ -111,7 +107,6 @@
     "custom_style_help": "所有 Augmented Steam 的用户都会在您的个人资料页面看到这个主题。非 Augmented Steam 用户则不会看到任何主题变化。",
     "noneselected": "未选择/不修改",
     "most_drops": "最多掉落",
-    "net_gain": "净收益：",
     "apppage_recentupdates": "最新活动与通知",
     "apppage_eaheader": "抢先体验信息栏",
     "apppage_eabanner": "抢先体验讨论横幅",
@@ -133,7 +128,6 @@
     "purchase_date": "（购买于 __date__）",
     "custom_background_help": "所有 Augmented Steam 用户将在您的个人资料页面看到自定义背景。非 Augmented Steam 用户将看到常规背景。",
     "date_unlocked": "解锁日期",
-    "net_spent": "净消费：",
     "buy": "购买",
     "buy_package": "购买 __package__",
     "more_information": "更多信息",
@@ -316,7 +310,6 @@
         "profile": "个人资料",
         "group": "群组",
         "group_links": "链接到第三方网站的选项",
-        "show_languagewarning": "如果使用其他语言浏览，则显示警告",
         "homepage": "主页",
         "homepage_default_tab": "默认主页标签",
         "homepage_default_tab_remember": "记住上次选择",
@@ -365,9 +358,7 @@
             "vietnamese": "越南语",
             "indonesian": "印度尼西亚语"
         },
-        "add_custom_link": "添加自定义链接",
         "auto_detect": "自动检测",
-        "add_to_waitlist": "在商店页面显示“添加到观察列表”下拉菜单",
         "profile_steamid": "在个人资料页面显示 SteamID",
         "settings_mngmt": {
             "import": "导入",
@@ -378,8 +369,6 @@
         },
         "removebroadcasts": "完全删除商店页面的实况直播",
         "maintainers": "项目维护者",
-        "with_help_of": "此项目离不开所有__contributors__的帮助",
-        "contributors": "了不起的贡献者们",
         "apppage": "商店页面",
         "exfgls": "如果游戏不支持家庭共享，则显示提醒",
         "user_notes": {
@@ -393,7 +382,6 @@
         },
         "show_custom_themes": "显示自定义主题",
         "oneclickremovewl": "删除物品时跳过确认",
-        "profile_pinned_bg": "滚动时固定个人资料背景位置",
         "replacecommunityhublinks": "在好友动态中，将社区中心链接替换为商店页面链接",
         "hideannouncementcomments": "默认隐藏所有组公告下的评论",
         "friend_activity": "好友动态",
@@ -455,8 +443,7 @@
     },
     "wallet": {
         "custom_amount": "充值自定义金额",
-        "custom_amount_text": "充值任意大于 __minamount__ 的金额",
-        "custom_giftcard": "选择 __input__ 自定义礼物卡"
+        "custom_amount_text": "充值任意大于 __minamount__ 的金额"
     },
     "wsgf": {
         "incomplete": "未完成",

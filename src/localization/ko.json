@@ -47,7 +47,6 @@
     "lowest_price": "현재 최저가:",
     "view_badge_progress": "배지 진행 상황 보기",
     "badge_progress": "배지 진행 상황",
-    "sales_total": "판매 총액:",
     "view_normal_badge": "일반 배지 진행 상황 보기",
     "apppage_sections": "이 페이지에 표시할 섹션을 선택하세요.",
     "website": "웹사이트",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced Steam 후원자",
     "community": "커뮤니티",
     "view_badge": "배지 보기",
-    "purchase_total": "구매 총액:",
     "view_foil_badge": "은박 배지 진행 상황 보기",
     "view_astats": "AStats 페이지 보기",
     "contribute": "기여하기 (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "사이드바",
     "drop_calc": "남은 카드 드롭 수를 계산하려면 여기를 클릭하세요.",
     "price": "가격",
-    "market_transactions": "장터 거래 내역",
-    "load_market_stats": "장터 통계 불러오기",
     "card_drops_remaining": "남은 카드 드롭: __drops__장",
     "badges_drops": "카드 드롭이 남은 배지",
     "guides": "가이드",
@@ -111,7 +107,6 @@
     "custom_style_help": "Augmented Steam을 사용하는 모든 사용자는 회원님의 프로필에서 이 테마를 볼 수 있습니다. Augmented Steam을 사용하지 않는 사용자는 여기에서 설정한 테마 변경 사항을 볼 수 없습니다.",
     "noneselected": "선택 안 함 / 변경 없음",
     "most_drops": "남은 카드 드롭 수가 많은 순",
-    "net_gain": "순이익:",
     "apppage_recentupdates": "최근 이벤트 및 공지사항",
     "apppage_eaheader": "앞서 해보기 안내 상자",
     "apppage_eabanner": "앞서 해보기 토론 배너",
@@ -133,7 +128,6 @@
     "purchase_date": "(__date__ 에 구매)",
     "custom_background_help": "Augmented Steam을 사용하는 사용자는 모두 프로필에서 이 배경을 볼 수 있습니다. Augmented Steam을 사용하지 않는 사용자는 당신의 일반 프로필 배경을 볼 수 있습니다.",
     "date_unlocked": "날짜 잠금 해제",
-    "net_spent": "순 소비 금액:",
     "buy": "구입",
     "buy_package": "__package__ 구매",
     "more_information": "추가 정보",
@@ -315,7 +309,6 @@
         "profile": "프로필",
         "group": "그룹",
         "group_links": "타사 사이트 링크 설정",
-        "show_languagewarning": "다른 언어로 탐색할 경우 경고 메시지 표시",
         "homepage": "홈페이지",
         "homepage_default_tab": "기본 홈페이지 탭",
         "homepage_default_tab_remember": "이전 내용을 기억",
@@ -365,9 +358,7 @@
             "vietnamese": "베트남어",
             "indonesian": "인도네시아어"
         },
-        "add_custom_link": "사용자 지정 링크 추가",
         "auto_detect": "자동 감지",
-        "add_to_waitlist": "앱 페이지에 \"대기 목록에 추가\" 드롭다운 메뉴 표시",
         "profile_steamid": "SteamID를 볼 수 있는 링크 표시",
         "settings_mngmt": {
             "import": "가져오기",
@@ -378,8 +369,6 @@
         },
         "removebroadcasts": "라이브 방송을 전부 없애기",
         "maintainers": "프로젝트 관리자",
-        "with_help_of": "__contributors__의 많은 도움 덕분에 가능했습니다",
-        "contributors": "훌륭한 기여자들",
         "apppage": "앱 페이지",
         "exfgls": "앱이 가족 공유에서 제외된 경우 알림을 표시",
         "user_notes": {
@@ -393,7 +382,6 @@
         },
         "show_custom_themes": "사용자 지정 테마 표시",
         "oneclickremovewl": "항목 삭제 시 확인 절차 건너뛰기",
-        "profile_pinned_bg": "스크롤하는 동안 프로필 배경 위치 고정",
         "replacecommunityhublinks": "커뮤니티 허브 링크를 상점 페이지 링크로 바꾸기",
         "hideannouncementcomments": "기본적으로 모든 그룹 공지사항의 댓글 숨기기",
         "friend_activity": "친구 활동 피드",
@@ -454,8 +442,7 @@
         "followed": "팔로우됨"
     },
     "wallet": {
-        "custom_amount": "사용자 지정 금액 추가",
-        "custom_giftcard": "__input__ 맞춤형 기프트 카드 선택"
+        "custom_amount": "사용자 지정 금액 추가"
     },
     "wsgf": {
         "incomplete": "불완전한",

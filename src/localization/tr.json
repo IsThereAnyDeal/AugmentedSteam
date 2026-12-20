@@ -47,7 +47,6 @@
     "lowest_price": "Şu Anki En Düşük Fiyat:",
     "view_badge_progress": "Rozet ilerlemesini görüntüle",
     "badge_progress": "Rozet İlerlemesi",
-    "sales_total": "Toplam satılan:",
     "view_normal_badge": "Normal Rozet İlerlemesine Bak",
     "apppage_sections": "Bu sayfada görünmesini istediğiniz bölümleri seçin",
     "website": "Web sitesi",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced Steam Destekçisi",
     "community": "Topluluk",
     "view_badge": "Rozeti Göster",
-    "purchase_total": "Satın alma toplamı:",
     "view_foil_badge": "Parlak Rozet İlerlemesine Bak",
     "view_astats": "Astats Sayfasına Bak",
     "contribute": "Katkıda Bulun (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Kenar çubuğu",
     "drop_calc": "Kalan düşecek kartları hesaplamak için tıklayın",
     "price": "Fiyat",
-    "market_transactions": "Pazar İşlemleri",
-    "load_market_stats": "Mağaza İstatistiklerini Yükle",
     "card_drops_remaining": "__drops__ kart düşürme hakkınız kaldı",
     "badges_drops": "Düşürülecek Kartı Kalan Rozetler",
     "guides": "Rehberler",
@@ -111,7 +107,6 @@
     "custom_style_help": "Augmented Steam kullanan tüm kullanıcılar bu temayı profilinizde görecektir. Kullanmayanlar ise burada yapılan hiçbir değişikliği göremez.",
     "noneselected": "Hiçbiri Seçili Değil / Hiç Değişiklik Yok",
     "most_drops": "En Çok Düşenler",
-    "net_gain": "Net kazanç:",
     "apppage_recentupdates": "Yakın Zamanlı Etkinlikler ve Duyurular",
     "apppage_eaheader": "Erken Erişim Bilgi Kutusu",
     "apppage_eabanner": "Erken Erişim Tartışma Afişi",
@@ -133,7 +128,6 @@
     "purchase_date": "(__date__ tarihinde satın alındı)",
     "custom_background_help": "Augmented Steam sahibi bütün kullanıcılar bu arkaplanı görecek. Augmented Steam'e sahip olmayan normal kullanıcılar ise profilinizdeki normal arkaplanınızı görecek.",
     "date_unlocked": "Açılma Tarihi",
-    "net_spent": "Net harcanan:",
     "buy": "Satın al",
     "buy_package": "__package__ satın al",
     "more_information": "Daha Fazla Bilgi",
@@ -317,7 +311,6 @@
         "profile": "Profil",
         "group": "Grup",
         "group_links": "Şuna grup bağlantılarını göster:",
-        "show_languagewarning": "Şu dilin dışında geziniliyorsa uyarı göster",
         "homepage": "Anasayfa",
         "homepage_default_tab": "Varsayılan ana sayfa sekmesi",
         "homepage_default_tab_remember": "Öncekini Hatırla",
@@ -366,9 +359,7 @@
             "vietnamese": "Vietnamca",
             "indonesian": "Endonezyaca"
         },
-        "add_custom_link": "Özel bağlantı ekle",
         "auto_detect": "Otomatik bul",
-        "add_to_waitlist": "Uygulama sayfalarında \"Bekleme Listesine Ekle\" açılır menüsünü göster",
         "profile_steamid": "Profillerde SteamID göster",
         "settings_mngmt": {
             "import": "Yükle",
@@ -379,8 +370,6 @@
         },
         "removebroadcasts": "Bütün canlı yayınları tamamen kaldır",
         "maintainers": "Proje Sorumluları",
-        "with_help_of": "__contributors__ çok fazla yardımları ile",
-        "contributors": "çok katkısı olanlar",
         "apppage": "Uygulama sayfası",
         "exfgls": "Uygulama Aile Paylaşımı yoksa bildirim göster",
         "user_notes": {
@@ -394,7 +383,6 @@
         },
         "show_custom_themes": "Özel temaları göster",
         "oneclickremovewl": "Öğeleri kaldırırken onayı atla",
-        "profile_pinned_bg": "Kaydırma yaparken profil arka plan konumunu sabitle",
         "replacecommunityhublinks": "Topluluk merkezi bağlantılarını mağaza bağlantılarıyla değiştir",
         "hideannouncementcomments": "Varsayılan olarak tüm grup duyurularının altındaki yorumları gizle",
         "friend_activity": "Arkadaş Etkinliği Akışı",
@@ -456,8 +444,7 @@
     },
     "wallet": {
         "custom_amount": "Farklı bir miktar ekle",
-        "custom_amount_text": "__minamount__ üzerindeki herhangi bir tutar",
-        "custom_giftcard": "__input__ Özel Hediye Kartını Seç"
+        "custom_amount_text": "__minamount__ üzerindeki herhangi bir tutar"
     },
     "wsgf": {
         "incomplete": "Tamamlanmamış",

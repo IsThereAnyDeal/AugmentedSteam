@@ -47,7 +47,6 @@
     "lowest_price": "Prezzo più basso:",
     "view_badge_progress": "Mostra il progresso della medaglia",
     "badge_progress": "Progresso della medaglia",
-    "sales_total": "Vendite totali:",
     "view_normal_badge": "Mostra i progressi della medaglia normale",
     "apppage_sections": "Seleziona le sezioni che vorresti vedere su questa pagina",
     "website": "Sito web",
@@ -77,7 +76,6 @@
     "es_supporter": "Sostenitore di Enhanced Steam",
     "community": "Comunità",
     "view_badge": "Mostra la medaglia",
-    "purchase_total": "Acquisti totali:",
     "view_foil_badge": "Mostra i progressi della medaglia Foil",
     "view_astats": "Visualizza le statistiche su AStats",
     "contribute": "Contributi (GitHub)",
@@ -93,8 +91,6 @@
     "homepage_sidebar": "Barra laterale",
     "drop_calc": "Clicca qui per calcolare le carte da trovare",
     "price": "Prezzo",
-    "market_transactions": "Transazioni del mercato",
-    "load_market_stats": "Carica le statistiche del mercato",
     "card_drops_remaining": "__drops__ carte ancora da trovare",
     "badges_drops": "Medaglie con carte da trovare",
     "guides": "Guide",
@@ -110,7 +106,6 @@
     "custom_style_help": "Tutti gli utenti di Augmented Steam vedranno questo tema sul tuo profilo. Gli altri invece non vedranno cambiamenti.",
     "noneselected": "Nessuno selezionato / Non cambiare",
     "most_drops": "Quantità",
-    "net_gain": "Guadagno netto:",
     "apppage_recentupdates": "Eventi recenti e annunci",
     "apppage_eaheader": "Informazione sull'accesso anticipato",
     "apppage_eabanner": "Banner delle discussioni sull'accesso anticipato",
@@ -131,7 +126,6 @@
     "purchase_date": "(Acquistato il __date__)",
     "custom_background_help": "Tutti gli utenti di Augmented Steam vedranno questo sfondo sul tuo profilo. Gli altri vedranno il tuo sfondo normale.",
     "date_unlocked": "Data di sblocco",
-    "net_spent": "Spese nette:",
     "buy": "Acquista",
     "buy_package": "Acquista __package__",
     "more_information": "Altre informazioni",
@@ -313,7 +307,6 @@
         "profile": "Profilo",
         "group": "Gruppo",
         "group_links": "Opzioni per collegamenti a siti di terze parti",
-        "show_languagewarning": "Mostra un avviso quando si naviga in una lingua differente",
         "homepage": "Pagina principale",
         "homepage_default_tab": "Scheda homepage predefinita",
         "homepage_default_tab_remember": "Ricorda precedente",
@@ -362,9 +355,7 @@
             "vietnamese": "Vietnamita",
             "indonesian": "Indonesiano"
         },
-        "add_custom_link": "Aggiungi un link personalizzato",
         "auto_detect": "Rileva automaticamente",
-        "add_to_waitlist": "Mostra la tendina \"Aggiungi alla lista d'attesa\" nelle pagine dei prodotti",
         "profile_steamid": "Mostra lo SteamID sui profili",
         "settings_mngmt": {
             "import": "Importa",
@@ -375,8 +366,6 @@
         },
         "removebroadcasts": "Rimuovi tutte le trasmissioni in diretta",
         "maintainers": "Manutentori del progetto",
-        "with_help_of": "con l'aiuto dei nostri __contributors__",
-        "contributors": "meravigliosi collaboratori",
         "apppage": "Pagina app",
         "exfgls": "Mostra un avviso se l'app è esclusa dalla Condivisione familiare",
         "user_notes": {
@@ -390,7 +379,6 @@
         },
         "show_custom_themes": "Mostra temi personalizzati",
         "oneclickremovewl": "Salta la conferma quando si rimuovono prodotti",
-        "profile_pinned_bg": "Blocca la posizione dello sfondo del profilo durante lo scorrimento",
         "replacecommunityhublinks": "Sostituisci i collegamenti all'Hub della Comunità coi collegamenti alla Pagina del negozio",
         "hideannouncementcomments": "Nascondi i commenti sotto tutti gli annunci di gruppo per impostazione predefinita",
         "friend_activity": "Attività degli amici",
@@ -451,8 +439,7 @@
         "followed": "Seguito"
     },
     "wallet": {
-        "custom_amount": "Importo personalizzato",
-        "custom_giftcard": "Seleziona __input__ buono regalo personalizzato"
+        "custom_amount": "Importo personalizzato"
     },
     "wsgf": {
         "incomplete": "Incompleto",

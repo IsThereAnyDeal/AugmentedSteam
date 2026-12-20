@@ -47,7 +47,6 @@
     "lowest_price": "Aktuell niedrigster Preis:",
     "view_badge_progress": "Abzeichen-Fortschritt anzeigen",
     "badge_progress": "Abzeichen-Fortschritt",
-    "sales_total": "Gesamterträge :",
     "view_normal_badge": "Fortschritt für normales Abzeichen anzeigen",
     "apppage_sections": "Wählen Sie die Abschnitte aus, die Sie auf dieser Seite sehen möchten",
     "website": "Website",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced-Steam-Unterstützer",
     "community": "Community",
     "view_badge": "Abzeichen ansehen",
-    "purchase_total": "Kaufsumme:",
     "view_foil_badge": "Fortschritt für Glanzabzeichen anzeigen",
     "view_astats": "AStats-Seite anzeigen",
     "contribute": "Mitwirken (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Seitenleiste",
     "drop_calc": "Hier klicken, um verbleibende Kartenfunde zu berechnen",
     "price": "Preis",
-    "market_transactions": "Markt-Transaktionen",
-    "load_market_stats": "Markt-Statistiken laden",
     "card_drops_remaining": "__drops__ Kartenfunde verbleibend",
     "badges_drops": "Abzeichen mit verbleibenden Kartenfunden",
     "guides": "Guides",
@@ -111,7 +107,6 @@
     "custom_style_help": "Alle Benutzer von Augmented Steam werden dieses Theme auf Ihrem Profil sehen. Personen, die Augmented Steam nicht verwenden, werden keine Veränderungen sehen.",
     "noneselected": "Nichts ausgewählt / keine Veränderung",
     "most_drops": "Häufigste Kartenfunde",
-    "net_gain": "Nettogewinn:",
     "apppage_recentupdates": "Kürzliche Events & Ankündigungen",
     "apppage_eaheader": "Early-Access-Infokasten",
     "apppage_eabanner": "Early-Access-Diskussions-Banner",
@@ -133,7 +128,6 @@
     "purchase_date": "(Am __date__ gekauft)",
     "custom_background_help": "Alle Benutzer von Augmented Steam werden diesen Hintergrund auf Ihrem Profil sehen. Personen, die Augmented Steam nicht verwenden, sehen Ihren normalen Profilhintergrund.",
     "date_unlocked": "Freischaltdatum",
-    "net_spent": "Nettoausgaben:",
     "buy": "Kaufen",
     "buy_package": "__package__ kaufen",
     "more_information": "Mehr Informationen",
@@ -317,7 +311,6 @@
         "profile": "Profil",
         "group": "Gruppe",
         "group_links": "Optionen für Links zu Websites von Drittanbietern",
-        "show_languagewarning": "Warnung anzeigen, wenn eine andere Sprache dargestellt wird als",
         "homepage": "Startseite",
         "homepage_default_tab": "Standard-Startseiten-Tab",
         "homepage_default_tab_remember": "Vorheriges merken",
@@ -367,9 +360,7 @@
             "vietnamese": "Vietnamesisch",
             "indonesian": "Indonesisch"
         },
-        "add_custom_link": "Eigenen Link hinzufügen",
         "auto_detect": "Automatisch erkennen",
-        "add_to_waitlist": "Auf Produktseiten Dropdown „Zur Warteliste hinzufügen“ anzeigen",
         "profile_steamid": "Link zum Ansehen von SteamIDs anzeigen",
         "settings_mngmt": {
             "import": "Importieren",
@@ -380,8 +371,6 @@
         },
         "removebroadcasts": "Live-Übertragungen vollständig entfernen",
         "maintainers": "Projektbetreuer",
-        "with_help_of": "mit einer Menge Hilfe von unseren __contributors__",
-        "contributors": "großartigen Mitwirkenden",
         "apppage": "Produktseite",
         "exfgls": "Hinweis anzeigen, falls das Produkt von der Familienbibliothek ausgeschlossen ist",
         "user_notes": {
@@ -394,7 +383,6 @@
         },
         "show_custom_themes": "Eigene Themes anzeigen",
         "oneclickremovewl": "Keine Bestätigung beim Entfernen von Artikeln",
-        "profile_pinned_bg": "Position des Profilhintergrunds beim Scrollen fixieren",
         "replacecommunityhublinks": "Communityhub-Links mit Shopseiten-Links ersetzen",
         "hideannouncementcomments": "Kommentare unter allen Gruppenankündigungen standardmäßig ausblenden",
         "friend_activity": "Aktivitätsverlauf von Freunden",
@@ -436,8 +424,7 @@
     },
     "wallet": {
         "custom_amount": "Eigenen Betrag hinzufügen",
-        "custom_amount_text": "Beliebigen Betrag über __minamount__",
-        "custom_giftcard": "Geschenkkarte im Wert von __input__ auswählen"
+        "custom_amount_text": "Beliebigen Betrag über __minamount__"
     },
     "wsgf": {
         "incomplete": "Unvollständig",

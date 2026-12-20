@@ -47,7 +47,6 @@
     "lowest_price": "Prix actuel le plus bas :",
     "view_badge_progress": "Voir la progression du badge",
     "badge_progress": "Progression du badge",
-    "sales_total": "Total des ventes :",
     "view_normal_badge": "Voir la progression du badge",
     "apppage_sections": "Sélectionnez les sections que vous aimeriez voir sur cette page",
     "website": "Site web",
@@ -77,7 +76,6 @@
     "es_supporter": "Supporter Enhanced Steam",
     "community": "Communauté",
     "view_badge": "Voir le badge",
-    "purchase_total": "Total des achats :",
     "view_foil_badge": "Voir la progression du badge premium",
     "view_astats": "Voir la page AStats",
     "contribute": "Contribuer (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Barre latérale",
     "drop_calc": "Cliquez ici pour calculer le nombre de cartes restantes",
     "price": "Prix",
-    "market_transactions": "Transactions dans le marché",
-    "load_market_stats": "Charger Statistiques du marché",
     "card_drops_remaining": "__drops__ carte(s) restante(s)",
     "badges_drops": "Badges avec des cartes restantes",
     "guides": "Guides",
@@ -111,7 +107,6 @@
     "custom_style_help": "Tous les utilisateurs d&apos;Augmented Steam verront ce thème sur votre profil. Les autres utilisateurs ne verront aucune des modifications apportées ici.",
     "noneselected": "Aucun / pas de changement",
     "most_drops": "Le plus de cartes restantes",
-    "net_gain": "Bénéfice net :",
     "apppage_recentupdates": "Événements et annonces récents",
     "apppage_eaheader": "Boîte d'info accès anticipé",
     "apppage_eabanner": "Bannière de discussions sur l'accès anticipé",
@@ -133,7 +128,6 @@
     "purchase_date": "(Acheté le __date__)",
     "custom_background_help": "Tous les utilisateurs d&apos;Augmented Steam verront cet arrière-plan sur votre profil. Les autres utilisateurs verront votre arrière-plan de profil standard.",
     "date_unlocked": "Date de déblocage",
-    "net_spent": "Dépense nette :",
     "buy": "Acheter",
     "buy_package": "Acheter __package__",
     "more_information": "Plus d'informations",
@@ -317,7 +311,6 @@
         "profile": "Profil",
         "group": "Groupe",
         "group_links": "Afficher les liens de groupe vers :",
-        "show_languagewarning": "Afficher un avertissement si vous naviguez dans une langue autre que",
         "homepage": "Page d'accueil",
         "homepage_default_tab": "Onglet par défaut de la page d'accueil",
         "homepage_default_tab_remember": "Dernier choix",
@@ -367,9 +360,7 @@
             "vietnamese": "Vietnamien",
             "indonesian": "Indonésien"
         },
-        "add_custom_link": "Ajouter un lien personnalisé",
         "auto_detect": "Détection automatique",
-        "add_to_waitlist": "Afficher la liste déroulante \"Ajouter à la liste d'attente\" dans le magasin",
         "profile_steamid": "Afficher le SteamID sur les profils",
         "settings_mngmt": {
             "import": "Importer",
@@ -380,8 +371,6 @@
         },
         "removebroadcasts": "Supprimer complètement toute diffusion en direct sur les pages du magasin",
         "maintainers": "Mainteneurs de projet",
-        "with_help_of": "avec beaucoup d'aide de nos __contributors__",
-        "contributors": "merveilleux contributeurs",
         "apppage": "Pages du magasin",
         "exfgls": "Afficher une remarque si l'application est exclue du partage familial",
         "user_notes": {
@@ -395,7 +384,6 @@
         },
         "show_custom_themes": "Afficher les thèmes personnalisés",
         "oneclickremovewl": "Ignorer la confirmation lors de la suppression d'objets",
-        "profile_pinned_bg": "Épinglez la position de l'arrière-plan du profil pendant le défilement",
         "replacecommunityhublinks": "Remplacer les liens vers les hubs de la communauté par des liens vers le magasin",
         "hideannouncementcomments": "Cacher les commentaires sous toutes les annonces de groupe par défaut",
         "friend_activity": "Flux d'activité des contacts",
@@ -457,8 +445,7 @@
     },
     "wallet": {
         "custom_amount": "Ajouter un montant personnalisé",
-        "custom_amount_text": "Tout montant supérieur à __minamount__",
-        "custom_giftcard": "Sélectionner __input__ carte-cadeau personnalisée"
+        "custom_amount_text": "Tout montant supérieur à __minamount__"
     },
     "wsgf": {
         "incomplete": "Incomplet",

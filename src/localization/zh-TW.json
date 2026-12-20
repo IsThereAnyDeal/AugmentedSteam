@@ -47,7 +47,6 @@
     "lowest_price": "目前最低價格：",
     "view_badge_progress": "檢視徽章進度",
     "badge_progress": "徽章進度",
-    "sales_total": "銷售總額：",
     "view_normal_badge": "檢視普通徽章進度",
     "apppage_sections": "選擇你想在此頁面中顯示的區塊",
     "website": "網站",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced Steam 支持者",
     "community": "社群",
     "view_badge": "檢視徽章",
-    "purchase_total": "購買總額：",
     "view_foil_badge": "檢視閃亮徽章進度",
     "view_astats": "檢視 AStats 頁面",
     "contribute": "貢獻（GitHub）",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "側欄",
     "drop_calc": "按此計算剩餘的卡片掉落數",
     "price": "價格",
-    "market_transactions": "市集交易",
-    "load_market_stats": "載入市集統計資料",
     "card_drops_remaining": "還有 __drops__ 張卡片未掉落",
     "badges_drops": "仍可獲得卡片的徽章",
     "guides": "指南",
@@ -111,7 +107,6 @@
     "custom_style_help": "所有 Augmented Steam 的使用者都會在個人檔案中看到這個主題，而非 Augmented Steam 的使用者則不會看到任何主題變化。",
     "noneselected": "未選擇/不修改",
     "most_drops": "最多掉落",
-    "net_gain": "淨收益：",
     "apppage_recentupdates": "近期活動和公告",
     "apppage_eaheader": "搶先體驗資訊區塊",
     "apppage_eabanner": "搶先體驗討論區橫幅",
@@ -133,7 +128,6 @@
     "purchase_date": "（購買於 __date__）",
     "custom_background_help": "所有 Augmented Steam 的使用者都會在個人檔案中看到這個背景，而非 Augmented Steam 的使用者則會看到一般背景。",
     "date_unlocked": "解鎖日期",
-    "net_spent": "淨消費：",
     "buy": "購買",
     "buy_package": "購買 __package__",
     "more_information": "更多資訊",
@@ -317,7 +311,6 @@
         "profile": "個人檔案",
         "group": "群組",
         "group_links": "第三方網站連結相關選項",
-        "show_languagewarning": "顯示語言警告除非瀏覽語言是",
         "homepage": "首頁",
         "homepage_default_tab": "預設首頁分頁",
         "homepage_default_tab_remember": "記住先前選擇",
@@ -366,9 +359,7 @@
             "vietnamese": "越南文",
             "indonesian": "印尼語"
         },
-        "add_custom_link": "新增自訂連結",
         "auto_detect": "自動偵測",
-        "add_to_waitlist": "在應用程式頁面中顯示「新增至 Waitlist」選單",
         "profile_steamid": "在個人檔案中顯示檢視 SteamID 的連結",
         "settings_mngmt": {
             "import": "匯入",
@@ -379,8 +370,6 @@
         },
         "removebroadcasts": "移除任何進行中的實況直播",
         "maintainers": "專案維護者",
-        "with_help_of": "以及許多__contributors__",
-        "contributors": "熱心付出的貢獻者",
         "apppage": "應用程式頁面",
         "exfgls": "若應用程式無法透過親友同享功能分享顯示提示訊息",
         "user_notes": {
@@ -394,7 +383,6 @@
         },
         "show_custom_themes": "顯示自訂主題",
         "oneclickremovewl": "移除項目時跳過確認訊息",
-        "profile_pinned_bg": "捲動時固定個人檔案背景",
         "replacecommunityhublinks": "以商店連結取代社群中心連結",
         "hideannouncementcomments": "預設隱藏所有群組公告下的留言",
         "friend_activity": "好友動態",
@@ -456,8 +444,7 @@
     },
     "wallet": {
         "custom_amount": "新增自訂金額",
-        "custom_amount_text": "大於 __minamount__ 的任意金額",
-        "custom_giftcard": "選擇 __input__ 自訂禮物卡"
+        "custom_amount_text": "大於 __minamount__ 的任意金額"
     },
     "wsgf": {
         "incomplete": "不完全",

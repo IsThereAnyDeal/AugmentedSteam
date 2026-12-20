@@ -47,7 +47,6 @@
     "lowest_price": "Alin hinta nyt:",
     "view_badge_progress": "Näytä merkin edistyminen",
     "badge_progress": "Merkin edistyminen",
-    "sales_total": "Myyntitulot yhteensä:",
     "view_normal_badge": "Näytä tavallisen merkin edistyminen",
     "apppage_sections": "Valitse osiot, jotka haluat nähdä tällä sivulla",
     "website": "Verkkosivu",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced Steamin tukija",
     "community": "Yhteisö",
     "view_badge": "Näytä merkki",
-    "purchase_total": "Ostokset yhteensä:",
     "view_foil_badge": "Näytä kiiltomerkin edistyminen",
     "view_astats": "Näytä AStats-sivu",
     "contribute": "Osallistu (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Sivupalkki",
     "drop_calc": "Klikkaa tästä laskeaksesi jäljellä olevien droppien määrä",
     "price": "Hinta",
-    "market_transactions": "Kauppapaikan ostotapahtumat",
-    "load_market_stats": "Lataa Market tilastot",
     "card_drops_remaining": "__drops__ korttidroppia jäljellä",
     "badges_drops": "Merkit, joista puuttuu löydettävissä olevia kortteja",
     "guides": "Oppaat",
@@ -111,7 +107,6 @@
     "custom_style_help": "Kaikki Augmented Steam -käyttäjät näkevät tämän teeman profiilissasi. Muut kuin Augmented Steam -käyttäjät eivät näe täällä tehtyjä teemamuutoksia.",
     "noneselected": "Ei valittu / Ei muutosta",
     "most_drops": "Eniten löydettäviä kortteja",
-    "net_gain": "Nettotulot:",
     "apppage_recentupdates": "Viimeisiä tapahtumia & tiedotteita",
     "apppage_eaheader": "Early Access -infolaatikko",
     "apppage_eabanner": "Early Access -keskustelubanneri",
@@ -133,7 +128,6 @@
     "purchase_date": "(Ostettu __date__)",
     "custom_background_help": "Kaikki Augmented Steamin käyttäjät näkevät tämän taustakuvan profiilissasi.  Muut käyttäjät näkevät tavallisen taustakuvasi.",
     "date_unlocked": "Avattu",
-    "net_spent": "Nettomenot:",
     "buy": "Osta",
     "buy_package": "Osta __package__",
     "more_information": "Lisätietoja",
@@ -317,7 +311,6 @@
         "profile": "Profiili",
         "group": "Ryhmä",
         "group_links": "Asetukset kolmansien osapuolien sivustojen linkeille",
-        "show_languagewarning": "Näytä varoitus, jos selaat muulla kielellä kuin",
         "homepage": "Kotisivu",
         "homepage_default_tab": "Oletus kotisivu välilehti",
         "homepage_default_tab_remember": "Muista edelliset",
@@ -367,9 +360,7 @@
             "vietnamese": "Vietnam",
             "indonesian": "Indonesia"
         },
-        "add_custom_link": "Lisää mukautettu linkki",
         "auto_detect": "Automaattinen tunnistus",
-        "add_to_waitlist": "Näytä \"Lisää odotuslistalle\" valikko kauppasivulla",
         "profile_steamid": "Näytä linkki nähdäksesi SteamIDit",
         "settings_mngmt": {
             "import": "Tuo",
@@ -380,8 +371,6 @@
         },
         "removebroadcasts": "Poista kokonaan suorat lähetykset",
         "maintainers": "Projektin ylläpitäjät",
-        "with_help_of": "__contributors__ suurella avustuksella",
-        "contributors": "upeiden avustajiemme",
         "apppage": "Kauppasivu",
         "exfgls": "Näytä muistutus jos sovellus ei kuulu Family Sharingiin",
         "user_notes": {
@@ -395,7 +384,6 @@
         },
         "show_custom_themes": "Näytä muokattavat teemat",
         "oneclickremovewl": "Ohita varmistus poistaessa esineitä",
-        "profile_pinned_bg": "Kiinnitä profiilin taustan paikka sivua vierittäessä",
         "replacecommunityhublinks": "Korvaa yhteisö hubin linkit store sivun linkeillä",
         "hideannouncementcomments": "Piilota kommentit kaikkien ryhmä tiedotteiden alta vakiona",
         "friend_activity": "Kavereiden aktiivisuus syöte",
@@ -457,8 +445,7 @@
     },
     "wallet": {
         "custom_amount": "Lisää mukautettu summa",
-        "custom_amount_text": "Mikä tahansa summa yli __minamount__",
-        "custom_giftcard": "Valitse __input__ Mukautettu Lahjakortti"
+        "custom_amount_text": "Mikä tahansa summa yli __minamount__"
     },
     "wsgf": {
         "incomplete": "Keskeneräinen",

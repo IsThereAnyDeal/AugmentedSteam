@@ -47,7 +47,6 @@
     "lowest_price": "Aktualnie najniższa cena:",
     "view_badge_progress": "Zobacz postęp odznaki",
     "badge_progress": "Postęp odznaki",
-    "sales_total": "Wartość sprzedaży:",
     "view_normal_badge": "Zobacz postęp normalnej odznaki",
     "apppage_sections": "Wybierz sekcje, które chcesz widzieć na tej stronie",
     "website": "Strona WWW",
@@ -77,7 +76,6 @@
     "es_supporter": "Zwolennik Enhanced Steam",
     "community": "Społeczność",
     "view_badge": "Zobacz odznakę",
-    "purchase_total": "Wartość zakupów:",
     "view_foil_badge": "Zobacz postęp foliowanej odznaki",
     "view_astats": "Pokaż stronę AStats",
     "contribute": "Kod źródłowy (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Pasek boczny",
     "drop_calc": "Kliknij tutaj, by obliczyć liczbę pozostałych kart",
     "price": "Cena",
-    "market_transactions": "Transakcje na rynku",
-    "load_market_stats": "Wczytaj podsumowanie",
     "card_drops_remaining": "Możesz otrzymać jeszcze __drops__ kart(y)",
     "badges_drops": "Odznaki, które wygenerują karty",
     "guides": "Poradniki",
@@ -111,7 +107,6 @@
     "custom_style_help": "Wszyscy użytkownicy Augmented Steam zobaczą ten motyw na twoim profilu – pozostali nie zauważą żadnej zmiany.",
     "noneselected": "Nie wybrano / Bez zmian",
     "most_drops": "Liczba kart do zdobycia",
-    "net_gain": "Dochód:",
     "apppage_recentupdates": "Niedawne wydarzenia i ogłoszenia",
     "apppage_eaheader": "Informacje o wczesnym dostępie",
     "apppage_eabanner": "Baner dyskusji wczesnego dostępu",
@@ -133,7 +128,6 @@
     "purchase_date": "(Zakupiono: __date__)",
     "custom_background_help": "Wszyscy użytkownicy Augmented Steam zobaczą to tło na twoim profilu – pozostali w dalszym ciągu będą widzieć zwykłe.",
     "date_unlocked": "Data odblokowania",
-    "net_spent": "Strata:",
     "buy": "Kup",
     "buy_package": "Kup __package__",
     "more_information": "Więcej informacji",
@@ -317,7 +311,6 @@
         "profile": "Profil",
         "group": "Grupy",
         "group_links": "Wyświetlaj odnośniki do grup na:",
-        "show_languagewarning": "Wyświetlaj ostrzeżenie przy przeglądaniu Sklepu Steam w języku innym niż:",
         "homepage": "Strona główna",
         "homepage_default_tab": "Domyślna zakładka na stronie głównej:",
         "homepage_default_tab_remember": "Pamiętaj poprzednią",
@@ -367,9 +360,7 @@
             "vietnamese": "wietnamski",
             "indonesian": "indonezyjski"
         },
-        "add_custom_link": "Dodaj niestandardowy odnośnik",
         "auto_detect": "Wykryj automatycznie",
-        "add_to_waitlist": "Wyświetlaj listę rozwijaną „Dodaj do listy oczekujących” na stronach aplikacji",
         "profile_steamid": "Wyświetlaj odnośnik „Zobacz SteamID”",
         "settings_mngmt": {
             "import": "Importuj",
@@ -380,8 +371,6 @@
         },
         "removebroadcasts": "Usuń wszystkie transmisje na żywo",
         "maintainers": "Opiekunowie projektu",
-        "with_help_of": "z dużą pomocą naszych __contributors__",
-        "contributors": "super współautorów",
         "apppage": "Strona aplikacji",
         "exfgls": "Wyświetlaj ostrzeżenie, jeśli aplikacja wykluczona jest z funkcji udostępniania gier",
         "user_notes": {
@@ -395,7 +384,6 @@
         },
         "show_custom_themes": "Wyświetlaj niestandardowe motywy",
         "oneclickremovewl": "Wyłącz potwierdzenia przy usuwaniu produktów",
-        "profile_pinned_bg": "Zablokuj pozycję tła profilu podczas przewijania",
         "replacecommunityhublinks": "Odsyłaj do strony w sklepie zamiast do centrum społeczności",
         "hideannouncementcomments": "Ukrywaj domyślnie komentarze pod wszystkimi ogłoszeniami grupowymi",
         "friend_activity": "Strona aktywności znajomych",
@@ -426,7 +414,19 @@
         "price": {
             "restore_price_cut": "Przywróć wyświetlanie procentowej zniżki, gdy Steam pokazuje tylko ikonę (na stronach aplikacji)"
         },
-        "context_protondb": "Wyszukaj „__query__” na ProtonDB"
+        "context_protondb": "Wyszukaj „__query__” na ProtonDB",
+        "context": {
+            "url": "Adres URL"
+        },
+        "links": {
+            "url": "Adres URL"
+        },
+        "about": {
+            "special_thanks": "Specjalne podziękowania"
+        },
+        "advanced": {
+            "advanced": "Zaawansowane"
+        }
     },
     "ready": {
         "loading": "Wczytywanie danych Augmented Steam...",
@@ -456,8 +456,7 @@
     },
     "wallet": {
         "custom_amount": "Dodaj własną kwotę",
-        "custom_amount_text": "Kwota przekraczająca __minamount__",
-        "custom_giftcard": "Wybierz kartę podarunkową o wartości __input__"
+        "custom_amount_text": "Kwota przekraczająca __minamount__"
     },
     "wsgf": {
         "incomplete": "Niekompletne",
@@ -920,5 +919,21 @@
     "see_purchase_date": "Zobacz datę zakupu",
     "since_date": "od __date__",
     "see_since_when_date": "zobacz datę zakupu",
-    "load_card_price": "Wczytaj cenę karty"
+    "load_card_price": "Wczytaj cenę karty",
+    "badge": {
+        "search_in_market": "Przeszukaj rynek"
+    },
+    "market": {
+        "earned": "Zarobiono",
+        "spent": "Wydano",
+        "net_gain": "Zysk",
+        "net_spent": "Strata",
+        "in_events": "w ramach __count__ transakcji",
+        "market_transactions": "Transakcje na rynku",
+        "load_market_stats": "Wczytaj podsumowanie"
+    },
+    "random_game": {
+        "play": "Uruchom",
+        "another": "Wylosuj ponownie"
+    }
 }

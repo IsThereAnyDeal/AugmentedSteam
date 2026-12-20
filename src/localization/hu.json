@@ -47,7 +47,6 @@
     "lowest_price": "A jelenlegi legalacsonyabb ár:",
     "view_badge_progress": "Kitűző állapot megtekintése",
     "badge_progress": "Kitűzőállapot",
-    "sales_total": "Eladás összesen:",
     "view_normal_badge": "Közönséges kitűzőállapot megnézése",
     "apppage_sections": "Válaszd ki azokat a terméktípusokat, melyeket látni szeretnél ebben a részben",
     "website": "Weboldal",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced Steam Támogató",
     "community": "Közösség",
     "view_badge": "Kitűzők mutatása",
-    "purchase_total": "Vásárlás összesen:",
     "view_foil_badge": "Fóliás kitűzőállapot megnézése",
     "view_astats": "AStats oldal megnézése",
     "contribute": "Közreműködés (GitHub)",
@@ -93,8 +91,6 @@
     "homepage_sidebar": "Oldalsáv",
     "drop_calc": "Kattints ide, hogy megtudd hány kártya eshet még",
     "price": "Ár",
-    "market_transactions": "Piaci tranzakciók",
-    "load_market_stats": "Piaci statisztikák betöltése",
     "card_drops_remaining": "__drops__ kártya kapható még",
     "badges_drops": "További kártyát adó kitűzők",
     "guides": "Útmutatók",
@@ -110,7 +106,6 @@
     "custom_style_help": "Minden Augmented Steam felhasználó látni fogja ezt a témát a profilodon. A nem Augmented Steam felhasználók nem fogják látni a változtatásokat.",
     "noneselected": "Nincs kiválasztva / Nincs változás",
     "most_drops": "Legtöbb Esés",
-    "net_gain": "Tiszta nyereség:",
     "apppage_recentupdates": "Friss események és bejelentések",
     "apppage_eaheader": "Korai hozzáférés info doboz",
     "apppage_eabanner": "Korai hozzáférés témák banner",
@@ -131,7 +126,6 @@
     "purchase_date": "(Megvéve ekkor: __date__)",
     "custom_background_help": "Az összes Augmented Steam felhasználó ezt a hátteret fogja látni a profilodban. A nem Augmented Steam felhasználók a hagyományos profilhátteredet fogják látni.",
     "date_unlocked": "Feloldás dátuma",
-    "net_spent": "Tiszta kiadás:",
     "buy": "Vétel",
     "buy_package": "__package__ megvásárlása",
     "more_information": "További információ",
@@ -312,7 +306,6 @@
         "profile": "Profil",
         "group": "Csoport",
         "group_links": "Csoport linkek mutatása neki:",
-        "show_languagewarning": "Figyelmeztessen, ha ettől eltérő nyelven böngészek:",
         "homepage": "Főoldal",
         "homepage_default_tab": "Alapértelmezett főoldali lap",
         "homepage_default_tab_remember": "Megjegyezze az előzőt",
@@ -360,9 +353,7 @@
             "ukrainian": "Ukrán",
             "vietnamese": "vietnami"
         },
-        "add_custom_link": "Egyedi link hozzáadása",
         "auto_detect": "Auto felismerés",
-        "add_to_waitlist": "\"Kívánságlistához adás\" lenyíló mutatása app oldalakon",
         "profile_steamid": "SteamID mutatása a profilokon",
         "settings_mngmt": {
             "import": "Import",
@@ -373,8 +364,6 @@
         },
         "removebroadcasts": "Élő közvetítések eltávolítása teljesen",
         "maintainers": "Projekt karbantartók",
-        "with_help_of": "sok segítséggel __contributors__",
-        "contributors": "nagyszerű közreműködőinktől",
         "apppage": "App oldal",
         "exfgls": "Figyelmeztetés ha egy app ki van zárva a Családi Megosztásból",
         "user_notes": {
@@ -418,8 +407,7 @@
         "waitlist": "Kivánságlistán"
     },
     "wallet": {
-        "custom_amount": "Egyéni összeg hozzáadása",
-        "custom_giftcard": "Válassz __input__ egyedi ajándékkártyát"
+        "custom_amount": "Egyéni összeg hozzáadása"
     },
     "wsgf": {
         "incomplete": "Nem teljes",

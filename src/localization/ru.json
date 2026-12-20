@@ -47,7 +47,6 @@
     "lowest_price": "Самая низкая цена:",
     "view_badge_progress": "Просмотреть прогресс значка",
     "badge_progress": "Прогресс значка",
-    "sales_total": "Общая стоимость:",
     "view_normal_badge": "Просмотреть прогресс обычного значка",
     "apppage_sections": "Выберите разделы, которые вы бы хотели видеть на этой странице",
     "website": "Веб-сайт",
@@ -77,7 +76,6 @@
     "es_supporter": "Спонсор «Enhanced Steam»",
     "community": "Сообщество",
     "view_badge": "Просмотреть значок",
-    "purchase_total": "Всего покупок:",
     "view_foil_badge": "Прогресс металлического значка",
     "view_astats": "Просмотреть страницу AStats",
     "contribute": "Внести вклад (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Боковая панель",
     "drop_calc": "Щёлкните здесь, чтобы вычислить остающиеся выпадения",
     "price": "Цена",
-    "market_transactions": "Операции на площадке",
-    "load_market_stats": "Загрузить статистику торговой площадки",
     "card_drops_remaining": "Ещё выпадет карточек: __drops__",
     "badges_drops": "Значков с возможностью выпадения карточек",
     "guides": "Руководства",
@@ -111,7 +107,6 @@
     "custom_style_help": "Все пользователи Augmented Steam увидят эту тему в вашем профиле. Пользователи без этого расширения не увидят каких-либо изменений.",
     "noneselected": "Не выбрано / без изменений",
     "most_drops": "Большинство выпадений",
-    "net_gain": "Чистый доход:",
     "apppage_recentupdates": "Недавние события и объявления",
     "apppage_eaheader": "Информация о раннем доступе",
     "apppage_eabanner": "Баннер обсуждений раннего доступа",
@@ -133,7 +128,6 @@
     "purchase_date": "(Куплено __date__)",
     "custom_background_help": "Все пользователи Augmented Steam увидят этот фон в вашем профиле. Пользователи, у которых не установлен Augmented Steam, увидят выбранный вами фон выше.",
     "date_unlocked": "Дата открытия",
-    "net_spent": "Потрачено:",
     "buy": "Купить",
     "buy_package": "Купить __package__",
     "more_information": "Больше",
@@ -317,7 +311,6 @@
         "profile": "Профиль",
         "group": "Группы",
         "group_links": "Показывать ссылки в группах на:",
-        "show_languagewarning": "Показывать предупреждение, если страница открыта на другом языке",
         "homepage": "Начальная страница",
         "homepage_default_tab": "Вкладка начальной страницы по умолчанию",
         "homepage_default_tab_remember": "Запомнить предыдущие",
@@ -367,9 +360,7 @@
             "vietnamese": "Вьетнамский",
             "indonesian": "Индонезийский"
         },
-        "add_custom_link": "Добавить свою ссылку",
         "auto_detect": "Автоопределение",
-        "add_to_waitlist": "Показывать кнопку «Добавить в список ожидаемого» на страницах продуктов",
         "profile_steamid": "Показывать SteamID в профилях",
         "settings_mngmt": {
             "import": "Импорт",
@@ -380,8 +371,6 @@
         },
         "removebroadcasts": "Полностью удалить все прямые трансляции",
         "maintainers": "Кураторы проекта",
-        "with_help_of": "c большой помощью от наших __contributors__",
-        "contributors": "великолепных помощников",
         "apppage": "Страница в магазине",
         "exfgls": "Показывать уведомление, если приложение исключено из Family Sharing",
         "user_notes": {
@@ -395,7 +384,6 @@
         },
         "show_custom_themes": "Показывать пользовательские темы",
         "oneclickremovewl": "Пропускать подтверждение удаления продуктов",
-        "profile_pinned_bg": "Закрепить положение фонового изображения во время прокрутки",
         "replacecommunityhublinks": "Заменить ссылки на центры сообществ ссылками на страницы магазинов в ленте активности",
         "hideannouncementcomments": "Скрыть комментарии под всеми объявлениями в группах по умолчанию",
         "friend_activity": "Лента активности друзей",
@@ -457,8 +445,7 @@
     },
     "wallet": {
         "custom_amount": "Добавить определённую сумму",
-        "custom_amount_text": "Любая сумма свыше __minamount__",
-        "custom_giftcard": "Подарочная карта на __input__"
+        "custom_amount_text": "Любая сумма свыше __minamount__"
     },
     "wsgf": {
         "incomplete": "Не завершено",

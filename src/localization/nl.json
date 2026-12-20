@@ -47,7 +47,6 @@
     "lowest_price": "Huidige Laagste Prijs:",
     "view_badge_progress": "Bekijk badge voortgang",
     "badge_progress": "Badgevoortgang",
-    "sales_total": "Verkoop totaal:",
     "view_normal_badge": "Bekijk normale Badge progressie",
     "apppage_sections": "Selecteer de secties die u wilt zien op deze pagina",
     "website": "Webpagina",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced Steam Supporter",
     "community": "Gemeenschap",
     "view_badge": "Bekijk Badge",
-    "purchase_total": "Gekocht totaal:",
     "view_foil_badge": "Bekijk Folie Badge Progressie",
     "view_astats": "Bekijk AStats pagina",
     "contribute": "Bijdragen (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Zijbalk",
     "drop_calc": "Klik hier om resterende drops te berekenen",
     "price": "Prijs",
-    "market_transactions": "Market Transacties",
-    "load_market_stats": "Laadt Market Statistieken",
     "card_drops_remaining": "__drops__ kaart drops overblijvende",
     "badges_drops": "Badges Met Kaart Drops Resterende",
     "guides": "Gidsen",
@@ -111,7 +107,6 @@
     "custom_style_help": "Alle gebruikers van Augmented Steam zullen dit thema zien op uw profiel. Niet-Augmented Steam gebruikers zullen eventuele thema veranderingen hier niet zien.",
     "noneselected": "Niets geselecteerd / Geen wijziging",
     "most_drops": "Meeste Gevallen",
-    "net_gain": "Nettowinst:",
     "apppage_recentupdates": "Recente Evenementen & Aankondigen",
     "apppage_eaheader": "Early Access Info Box",
     "apppage_eabanner": "Early Access Discussie Banner",
@@ -133,7 +128,6 @@
     "purchase_date": "(Gekocht op __date__)",
     "custom_background_help": "Alle gebruikers van Augmented Steam zullen deze achtergrond op jouw profiel zien. Niet Augmented Steam gebruikers zullen jouw normale achtergrond zien.",
     "date_unlocked": "Datum Ontgrendelt",
-    "net_spent": "Netto uitgegeven:",
     "buy": "Koop",
     "buy_package": "Koop __package__",
     "more_information": "Meer Informatie",
@@ -316,7 +310,6 @@
         "profile": "Profiel",
         "group": "Groep",
         "group_links": "Toon groeplinks aan:",
-        "show_languagewarning": "Toon waarschuwing als browser in een andere taal dan",
         "homepage": "Thuispagina",
         "homepage_default_tab": "Standaard thuispagina tabblad",
         "homepage_default_tab_remember": "Onthoud vorige",
@@ -364,9 +357,7 @@
             "ukrainian": "Oekraïens",
             "vietnamese": "Vietnamees"
         },
-        "add_custom_link": "Voeg aangepaste link toe",
         "auto_detect": "Automatisch detecteren",
-        "add_to_waitlist": "Toon \"Add to Wachtlijst\" menu op app pagina's",
         "profile_steamid": "Laat SteamID op profielen zien",
         "settings_mngmt": {
             "import": "Importeer",
@@ -377,8 +368,6 @@
         },
         "removebroadcasts": "Elke live broadcast helemaal verwijderen",
         "maintainers": "Project Onderhouders",
-        "with_help_of": "met heel veel help van onze",
-        "contributors": "geweldige bijdragers",
         "apppage": "App pagina",
         "exfgls": "Laat een bericht zien als Family Sharing niet mogelijk is voor een app",
         "user_notes": {
@@ -391,7 +380,6 @@
         },
         "show_custom_themes": "Laat aangepaste thema's zien",
         "oneclickremovewl": "Bevestiging bij het verwijderen van voorwerpen overslaan",
-        "profile_pinned_bg": "Positie van profielachtergrond vastzetten tijdens scrollen",
         "replacecommunityhublinks": "Links naar communityhubs vervangen door winkelpagina's",
         "hideannouncementcomments": "Opmerkingen onder alle groepsaankondigingen standaard verbergen",
         "friend_activity": "Vriendenactiviteitsfeed",
@@ -423,8 +411,7 @@
     },
     "wallet": {
         "custom_amount": "Voeg custom getal toe",
-        "custom_amount_text": "Elke hoeveelheid hoger dan __minamount__",
-        "custom_giftcard": "Selecteer __input__ aangepaste cadeaukaart"
+        "custom_amount_text": "Elke hoeveelheid hoger dan __minamount__"
     },
     "wsgf": {
         "incomplete": "Onvolledig ",

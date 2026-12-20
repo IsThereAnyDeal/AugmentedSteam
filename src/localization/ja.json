@@ -39,7 +39,7 @@
     "activate_products": "製品を有効化",
     "coupon_application_note": "インベントリにあるクーポンは支払い時に自動的に適用されます。",
     "hide": "非表示",
-    "cards_owned": "__possible__枚のカード中__owned__枚所有しています",
+    "cards_owned": "__possible__枚中__owned__枚のカードを所有",
     "library_menu": "ライブラリ",
     "clear_cache": "キャッシュデータをクリア",
     "translation": "翻訳",
@@ -47,9 +47,8 @@
     "lowest_price": "現在の最安値:",
     "view_badge_progress": "バッジの進捗状況を表示",
     "badge_progress": "バッジの進捗状況",
-    "sales_total": "売却合計:",
     "view_normal_badge": "通常バッジの進捗状況を表示",
-    "apppage_sections": "このページに表示したいセクションを選択してください",
+    "apppage_sections": "このページに表示するセクションを選択してください",
     "website": "ウェブサイト",
     "games": "ゲーム",
     "badge_completion_cost": "バッジ完成までのコスト: __cost__",
@@ -58,13 +57,13 @@
     "quick_sell": "__amount__でクイック売却",
     "quick_sell_desc": "現在のSteamマーケット最安出品価格との差額: __modifier__",
     "instant_sell": "__amount__で今すぐ売却",
-    "instant_sell_desc": "現在のSteamマーケットにおける最高買い注文価格",
+    "instant_sell_desc": "現在のSteamマーケットの最高買い注文価格",
     "starting_at": "最低価格: __price__",
     "homepage_tabs": "ホームページタブ",
     "store": "ストア",
     "view_in_store": "ストアで表示",
     "view_on_website": "__website__で表示",
-    "drm_third_party": "警告: このタイトルはサードパーティーのDRM「__drmlist__」を使用します。",
+    "drm_third_party": "警告: このタイトルはサードパーティーDRM「__drmlist__」を使用しています。",
     "hours_short": "__hours__時間",
     "spam_comment_show": "このページでは__num__件のスパムコメントが非表示になっています。表示するにはここをクリックしてください。",
     "add_to_wishlist": "ウィッシュリストに追加",
@@ -77,7 +76,6 @@
     "es_supporter": "Enhanced Steamサポーター",
     "community": "コミュニティ",
     "view_badge": "バッジを表示",
-    "purchase_total": "購入合計:",
     "view_foil_badge": "キラバッジの進捗状況を表示",
     "view_astats": "AStatsページを表示",
     "contribute": "開発に貢献（GitHub）",
@@ -94,9 +92,7 @@
     "homepage_sidebar": "サイドバー",
     "drop_calc": "残りのドロップを計算するにはここをクリックしてください",
     "price": "価格",
-    "market_transactions": "マーケットでの取引",
-    "load_market_stats": "マーケット統計を読み込む",
-    "card_drops_remaining": "残りカードドロップは__drops__枚です",
+    "card_drops_remaining": "残りのカードドロップ: __drops__枚",
     "badges_drops": "カードドロップが残っているバッジ",
     "guides": "ガイド",
     "highlight": "強調表示",
@@ -111,7 +107,6 @@
     "custom_style_help": "Augmented Steamを使用しているユーザーには、あなたのプロフィールにこのテーマが表示されます。使用していないユーザーには、ここで行ったテーマの変更は表示されません。",
     "noneselected": "選択なし / 変更なし",
     "most_drops": "ドロップ数が多い順",
-    "net_gain": "純利益:",
     "apppage_recentupdates": "最近のイベントとお知らせ",
     "apppage_eaheader": "早期アクセス情報ボックス",
     "apppage_eabanner": "早期アクセス掲示板バナー",
@@ -126,14 +121,13 @@
     "drops_worth_avg": "およその価値",
     "visit_store": "ストアページを表示",
     "all": "すべて",
-    "external_funds": "外部資金での使用額",
+    "external_funds": "外部からの支払額",
     "games_with_drops": "__dropsgames__本のゲームにドロップが残っています",
     "binder_view": "バインダー表示",
     "visit_trade_forum": "トレードフォーラムを開く",
     "purchase_date": "（購入日: __date__）",
     "custom_background_help": "Augmented Steamを使用しているユーザーには、あなたのプロフィールにこの背景が表示されます。使用していないユーザーには、通常のプロフィール背景が表示されます。",
     "date_unlocked": "解除日時",
-    "net_spent": "純支出:",
     "buy": "購入",
     "buy_package": "__package__を購入",
     "more_information": "詳細情報",
@@ -162,7 +156,7 @@
     "none": "なし",
     "empty_wishlist": {
         "title": "ウィッシュリストを空にする",
-        "removing": "__total__個中__cur__個目のアプリを削除しています…"
+        "removing": "__total__件中__cur__件目のアプリを削除中…"
     },
     "about": "この拡張機能について",
     "never": "表示しない",
@@ -177,17 +171,17 @@
     "wiki_article": "__pcgw__の記事を表示",
     "view_all": "すべて表示",
     "games_with_booster": "__boostergames__本のゲームにブースターパックの受取資格があります",
-    "sort_by": "並び替え:",
+    "sort_by": "並べ替え:",
     "playtime": "プレイ時間",
     "year": "年",
     "lastonline": "最終オンライン",
     "members": "メンバー",
     "name": "名前",
-    "drm_third_party_sub": "警告: このパッケージ内の1つ以上のタイトルがサードパーティーのDRM「__drmlist__」を使用しています。",
+    "drm_third_party_sub": "警告: このパッケージ内の1つ以上のタイトルがサードパーティーDRM「__drmlist__」を使用しています。",
     "customize": "カスタマイズ",
     "bundle_saving_text": "このバンドルの購入でお得になる金額",
     "thewordoptions": "オプション",
-    "discussions": "掲示板",
+    "discussions": "スレッド",
     "pricing": {
         "lowest_price": "現在最安:",
         "historical_low": "史上最安:",
@@ -209,7 +203,7 @@
     "show_progressbar": "Augmented Steamの進行状況・ステータスバーを表示",
     "achievements": {
         "option": "実績の達成状況バーを表示",
-        "summary": "__total__個中__unlocked__個（__percentage__%）の実績を解除しました:"
+        "summary": "__total__個中__unlocked__個（__percentage__%）の実績を解除:"
     },
     "bundle": {
         "offer_ends": "販売終了:",
@@ -232,7 +226,7 @@
         "main": "メインストーリー"
     },
     "options": {
-        "community_default_tab": "デフォルトのコミュニティホームページタブ",
+        "community_default_tab": "コミュニティホームのデフォルトタブ",
         "videos": "動画",
         "broadcasts": "ブロードキャスト",
         "artwork": "作品",
@@ -258,12 +252,12 @@
         "show_alternative_linux_icon": "代替のLinuxアイコンを表示",
         "metacritic": "Metacriticのユーザースコアを表示",
         "opencritic": "OpenCriticの評価とレビューを表示",
-        "hideactivelistings": "デフォルトでマーケットホームページの出品中アイテムをすべて非表示",
+        "hideactivelistings": "マーケットホームの出品中アイテムをデフォルトですべて非表示",
         "showlowestmarketprice": "出品中のアイテムにマーケットの最安値を表示",
         "clear": "本当にすべてのオプションをリセットしますか？この操作は元に戻せません。",
         "show_package_info": "すべてのパッケージに「パッケージ情報」ボタンを表示",
         "wlbuttoncommunityapp": "コミュニティハブに「ウィッシュリストに追加」ボタンを表示",
-        "removeguideslanguagefilter": "ユーザーの言語でガイドを自動フィルタリングしない",
+        "removeguideslanguagefilter": "使用言語でガイドを自動フィルタリングしない",
         "disablelinkfilter": "外部サイトにアクセスする際の確認を無効化",
         "regional_price_on": "地域別価格比較を表示",
         "horizontalscrolling": "マウスホイールでの横スクロールを有効化",
@@ -295,8 +289,8 @@
         "openinnewtab": "外部リンクを新しいタブで開く",
         "collection": "ITADコレクション内のアイテム",
         "waitlist": "ITADウェイトリスト内のアイテム",
-        "showallstats": "「すべてのゲーム」ページでプレイ時間統計を表示",
-        "lowestprice_onwishlist": "ウィッシュリストのアイテムにマウスオーバー時に表示",
+        "showallstats": "「すべてのゲーム」ページにプレイ時間の統計を表示",
+        "lowestprice_onwishlist": "ウィッシュリストのアイテムへのマウスオーバー時に表示",
         "lowestprice": "アプリページに表示",
         "owned": "所有しているアイテム",
         "itadlinks": "IsThereAnyDealのリンクを表示",
@@ -316,18 +310,17 @@
         "profile": "プロフィール",
         "group": "グループ",
         "group_links": "サードパーティーサイトへのリンク設定",
-        "show_languagewarning": "次の言語以外で閲覧している場合に警告を表示:",
         "homepage": "ホームページ",
-        "homepage_default_tab": "デフォルトのホームページタブ",
+        "homepage_default_tab": "ホームページのデフォルトタブ",
         "homepage_default_tab_remember": "前回のタブを記憶",
         "homepage_default_tab_newreleases": "人気の新作",
         "homepage_default_tab_topsellers": "売上上位",
         "homepage_default_tab_upcoming": "人気の近日登場",
         "homepage_default_tab_specials": "スペシャル",
-        "wishlist": "ウィッシュリストにあるアイテム",
+        "wishlist": "ウィッシュリスト内のアイテム",
         "add_another_region": "追加",
         "skip_got_steam": "「Steamをお持ちですか？」ウィンドウをスキップ",
-        "store_general_thirdparty": "サードパーティーサイトからの情報に関するオプション",
+        "store_general_thirdparty": "サードパーティーサイトから取得する情報の設定",
         "purchase_dates": "購入日を表示",
         "show_badge_progress": "バッジの進捗状況を表示",
         "show_wishlist_link": "右カラムにウィッシュリストのリンクを表示",
@@ -366,9 +359,7 @@
             "vietnamese": "ベトナム語",
             "indonesian": "インドネシア語"
         },
-        "add_custom_link": "カスタムリンクを追加",
         "auto_detect": "自動検出",
-        "add_to_waitlist": "アプリページに「ウェイトリストに追加」ドロップダウンを表示",
         "profile_steamid": "「SteamIDを表示」リンクを表示",
         "settings_mngmt": {
             "import": "インポート",
@@ -379,22 +370,19 @@
         },
         "removebroadcasts": "すべてのライブブロードキャストを完全に削除",
         "maintainers": "プロジェクトメンテナー",
-        "with_help_of": "__contributors__から多大なるご協力をいただきました。",
-        "contributors": "素晴らしい協力者の皆様",
         "apppage": "アプリページ",
-        "exfgls": "アプリがファミリーシェアリングから除外されている場合に注意を表示",
+        "exfgls": "ファミリーシェアリング対象外のアプリに注意を表示",
         "user_notes": {
             "user_notes": "ユーザーメモ",
             "app": "アプリページ",
             "wishlist": "自分のウィッシュリスト",
             "loc": "保存場所",
-            "synced_storage": "同期済み/ローカルストレージ",
+            "synced_storage": "同期/ローカルストレージ",
             "local": "ローカルデータベース",
             "save_with_enter": "Enterで保存"
         },
         "show_custom_themes": "カスタムテーマを表示",
-        "oneclickremovewl": "アイテムを削除するときに確認をスキップ",
-        "profile_pinned_bg": "スクロール中にプロフィール背景の位置を固定",
+        "oneclickremovewl": "アイテムを削除する際の確認をスキップ",
         "replacecommunityhublinks": "コミュニティハブのリンクをストアページのリンクに置き換える",
         "hideannouncementcomments": "すべてのグループアナウンスのコメントをデフォルトで非表示",
         "friend_activity": "フレンドアクティビティフィード",
@@ -405,9 +393,9 @@
         "footer_author": "原作者: jshackles",
         "show_players_info": "プレイヤー数の情報を表示",
         "friends_and_groups": "フレンドとグループ",
-        "friends_append_nickname": "フレンドの名前にニックネームを追加",
-        "collection_banner_not_owned": "Steamでゲームを所有していない場合のみ「コレクション」バナーを表示",
-        "homepage_default_tab_free": "人気の無料ゲーム",
+        "friends_append_nickname": "フレンドの名前にニックネームを併記",
+        "collection_banner_not_owned": "Steamで未所有のゲームにのみ「コレクション内」バナーを表示",
+        "homepage_default_tab_free": "話題の無料作品",
         "headers": {
             "itad_price_info": "IsThereAnyDealの価格情報"
         },
@@ -415,18 +403,52 @@
         "prevent_video_pause": "タブが非アクティブになっても動画を一時停止しない（試験的）",
         "tabtitle_appname_first": "タブのタイトルを常にゲーム名から始める",
         "context_steam_lucky": "Steamで「__query__」を検索（おまかせ）",
-        "show_vaporlens_summary": "VaporLensの概要を表示",
-        "show_steampeek": "SteamPeekで類似ゲームを表示",
+        "show_vaporlens_summary": "VaporLensの要約を表示",
+        "show_steampeek": "SteamPeekの類似ゲームを表示",
         "ai": {
             "title": "AI/LLM",
             "killswitch": "AI/LLM機能",
-            "killswitch_info": "すべてのAI/LLM機能を切り替えます"
+            "killswitch_info": "すべてのAI/LLM機能を一括で切り替え"
         },
         "price": {
             "restore_price_cut": "Steamでアイコンのみ表示される場合に割引率を復元（アプリページ）"
         },
         "context_protondb": "ProtonDBで「__query__」を検索",
-        "show_wishlist_ranking": "ウィッシュリストの順位を常に表示"
+        "show_wishlist_ranking": "ウィッシュリストの順位を常に表示",
+        "context": {
+            "item": "右クリックメニュー項目",
+            "url": "URL",
+            "common": "よく使う項目",
+            "add": "右クリックメニュー項目を追加"
+        },
+        "market_stats": "マーケットの統計情報を表示",
+        "auto_redirect_language": "Steamを使用言語に自動リダイレクト（URLから?l=パラメーターを削除）",
+        "links": {
+            "custom": "カスタムリンク",
+            "add": "カスタムリンクを追加",
+            "url": "URL",
+            "common": "よく使うリンク",
+            "note": "URLに必要な置換を行える場合のみリンクが表示されます"
+        },
+        "about": {
+            "special_thanks": "スペシャルサンクス",
+            "and_everyone_who": "__contributed__してくださったすべての方",
+            "contributed": "貢献"
+        },
+        "advanced": {
+            "advanced": "詳細設定",
+            "map": {
+                "override": "セレクターマップを上書き",
+                "update_note": "上書き設定は拡張機能のアップデート後にリセットされます",
+                "load": "現在のマップを読み込む",
+                "storage_note": "セレクターマップの上書き設定はローカルストレージに保存されます。"
+            }
+        },
+        "misc": {
+            "info": "Augmented Steamが追加する機能のうち、個別の設定項目を設けるほどではない細かな機能は、ストア用とコミュニティ用の切り替え項目にそれぞれまとめています。",
+            "store": "その他のストア機能",
+            "community": "その他のコミュニティ機能"
+        }
     },
     "ready": {
         "loading": "Augmented Steamのデータを読み込み中…",
@@ -449,7 +471,7 @@
         "inv_guestpass": "ゲストパス",
         "owned": "所有済み",
         "notinterested": "スルー",
-        "collection": "収集済み",
+        "collection": "コレクション内",
         "waitlist": "ウェイトリスト内",
         "ignored_owned": "スルー（所有済み）",
         "followed": "フォロー中"
@@ -457,7 +479,7 @@
     "wallet": {
         "custom_amount": "カスタム金額を追加",
         "custom_amount_text": "__minamount__以上の任意の金額",
-        "custom_giftcard": "__input__カスタムギフトカードを選択"
+        "custom_giftcard": "カスタムギフトカードを選択"
     },
     "wsgf": {
         "incomplete": "不完全",
@@ -474,17 +496,18 @@
         "to": "ITADへ:",
         "sync_now": "今すぐ同期",
         "info": {
-            "itad-steam": "Augmented SteamをIsThereAnyDealと接続すると、Steamで所有していないゲームであっても、IsThereAnyDealのウェイトリストやコレクションにあるゲームにAugmented Steamの強調表示やタグ付けを適用できるようになります。",
+            "itad-steam": "Augmented SteamをIsThereAnyDealと接続すると、Steamで所有していないゲームであっても、IsThereAnyDealのウェイトリストやコレクション内のゲームに対して強調表示やタグ付けを適用できるようになります。",
             "steam-itad": "さらに、精度を高めるためにSteamライブラリやウィッシュリストからIsThereAnyDealへゲームをインポートすることもできます（DLCや非公開ゲームなど）。現在この機能はタイトルの追加のみに対応しており削除はできないため、IsThereAnyDealの統合同期機能の代替ではなく、それを補完する機能としてご利用いただけます。"
         },
         "enable_sync_library": "ライブラリの同期を有効化",
         "enable_sync_wishlist": "ウィッシュリストの同期を有効化",
         "sync_events": "同期イベント",
-        "show_disconnect_popup": "ITADとの接続が期限切れになったときにポップアップを表示",
+        "show_disconnect_popup": "ITADとの接続の有効期限が切れた際にポップアップを表示",
         "expired": "ITADとの接続の有効期限が切れました",
         "reauthorize": "再接続",
         "no_sync_events": "同期イベントはありません",
-        "enable_sync_ignored": "スルーしたゲームのITADへの同期を有効化"
+        "enable_sync_ignored": "スルーしたゲームのITAD同期を有効化",
+        "add_to_waitlist": "アプリページに「ウェイトリストに追加」ボタンを表示"
     },
     "tradeoffer": {
         "num_item": "__num__個のアイテム",
@@ -493,7 +516,7 @@
     },
     "update": {
         "dont_show": "今後表示しない",
-        "updated": "Augmented Steamは__version__にアップデートされました",
+        "updated": "Augmented Steamが__version__にアップデートされました",
         "changes": "GitHubですべての変更点を見る",
         "updated_no_version": "Augmented Steamがアップデートされました"
     },
@@ -502,10 +525,10 @@
         "owned": "このオファーに含まれる製品は、すでにこのSteamアカウントで所有しています。",
         "notavail": "申し訳ございませんが、この製品はお客様の居住国ではご利用いただけません。この製品コードの有効化は行われませんでした。",
         "invalid": "入力された製品コードは無効です。キーの入力ミスがないかご確認ください。",
-        "already": "入力された製品コードは別のSteamアカウントですでに有効になっています。",
+        "already": "入力された製品コードは別のSteamアカウントですでに有効化されています。",
         "dlc": "入力された製品コードを有効化するには、ベースとなる別の製品を所有している必要があります。",
         "wallet": "入力されたコードはSteamギフトカードまたはSteamウォレットコードです。",
-        "toomany": "最近このアカウントからの有効化試行回数が多すぎます。しばらく待ってから再度お試しください。",
+        "toomany": "最近、このアカウントからの有効化の試行が多すぎます。しばらく待ってから再度お試しください。",
         "default": "予期しないエラーが発生したため、製品コードを有効化できませんでした。30分後に再度お試しください。"
     },
     "wl": {
@@ -530,10 +553,10 @@
         "add": "メモを追加",
         "update": "メモを更新",
         "add_for_game": "__gamename__のメモ",
-        "not_enough_space": "メモを保存するのに十分な容量がありません",
-        "not_enough_space_desc": "現在使用しているストレージアダプターではこれ以上データを保存できないため（ストレージ容量の約__perc__%を使用しようとしています）、Augmented Steamはこれ以上ユーザーメモを保存できません。",
-        "close_on_storage": "ストレージが不足しています",
-        "close_on_storage_desc": "現在のストレージアダプターの容量が上限に近づいているため、まもなくAugmented Steamにユーザーメモを保存できなくなります（ストレージ使用量: 約__perc__%）。",
+        "not_enough_space": "メモを保存する容量が不足しています",
+        "not_enough_space_desc": "現在のストレージアダプターではこれ以上データを保存できないため（ストレージ容量の約__perc__%を使用しようとしています）、Augmented Steamで新しいユーザーメモを保存できません。",
+        "close_on_storage": "ストレージの容量が上限に近づいています",
+        "close_on_storage_desc": "現在のストレージアダプターの容量が上限に近づいているため、まもなくAugmented Steamでユーザーメモを保存できなくなります（ストレージ使用量: 約__perc__%）。",
         "storage_warning_desc": "ユーザーメモをローカルデータベースに保存する（同期なし）か、ブラウザが提供する保存方法を引き続き使用する（古いメモを削除した場合のみ新しいメモを追加可能）かを選択できます。",
         "save_synced_storage": "同期ストレージを引き続き使用",
         "save_local": "メモをローカルに保存",
@@ -559,14 +582,14 @@
         "workshop": "ワークショップ",
         "subscriptions": "サブスクリプション",
         "subscribe_all": "すべてをサブスクライブ",
-        "subscribe_confirm": "現在のフィルターの__count__個のワークショップアイテムをすべてサブスクライブしますか？",
+        "subscribe_confirm": "現在のフィルターに該当する__count__個のワークショップアイテムをすべてサブスクライブしますか？",
         "subscribe_loading": "__i__/__count__個のワークショップアイテムをサブスクライブ中です。お待ちください…",
         "unsubscribe_all": "サブスクリプションをすべて解除",
-        "unsubscribe_confirm": "現在のフィルターの__count__個のワークショップアイテムのサブスクリプションをすべて解除しますか？",
+        "unsubscribe_confirm": "現在のフィルターに該当する__count__個のワークショップアイテムのサブスクリプションをすべて解除しますか？",
         "unsubscribe_loading": "__i__/__count__個のワークショップアイテムのサブスクリプションを解除中です。お待ちください…",
         "finished": "完了しました！__success__個成功、__fail__個失敗しました。OKをクリックしてページを再読み込みしてください。",
         "failed": "__n__個失敗",
-        "collection_sort_by": "並び替え:",
+        "collection_sort_by": "並べ替え:",
         "collection_sort_subscription": "サブスクリプション",
         "collection_sort_rating": "評価",
         "collection_sort_title": "タイトル",
@@ -602,8 +625,8 @@
         "file_size": "ファイルサイズ __size__",
         "calc_size": "合計サイズを計算",
         "total_size": "合計サイズ: __size__",
-        "calc_loading": "__i__/__count__個のワークショップアイテムを計算中です。お待ちください…",
-        "calc_finished": "完了しました！__total__個中__success__個のアイテムを計算しました。"
+        "calc_loading": "__i__/__count__個のワークショップアイテムのサイズを計算中です。お待ちください…",
+        "calc_finished": "完了しました！__total__個中__success__個のアイテムのサイズを計算しました。"
     },
     "date": "日付",
     "rating": "評価",
@@ -615,9 +638,9 @@
     "wait": "お待ちください",
     "login_warning": "Augmented Steamのすべての機能を利用するには、__link__にログインしてください。",
     "youtube_reviews": "YouTubeレビュー",
-    "download_demo_header": "__gamename__のデモをダウンロード",
+    "download_demo_header": "__gamename__の体験版をダウンロード",
     "shopping_cart_history": "カートの履歴を表示",
-    "manage_webapi_key": "Steam Web APIキーの管理",
+    "manage_webapi_key": "Steam Web APIキーを管理",
     "steam_cloud_header": "Steamクラウド",
     "steam_cloud_saves": "クラウドセーブを表示",
     "community_hub": "コミュニティハブ",
@@ -634,7 +657,7 @@
     "delete_comment_prompt": "このコメントを削除してもよろしいですか？",
     "theworderror": "エラー",
     "no_data": "データなし",
-    "quick_sell_verify": "Steam Guardの確認が必要です",
+    "quick_sell_verify": "Steamガードの確認が必要です",
     "show_all": "すべて表示",
     "coupon_learn_more": {
         "link_text": "詳しく見る",
@@ -642,7 +665,7 @@
     },
     "family_sharing_notice": {
         "notice": "注意:",
-        "desc": "このゲームはSteamファミリーシェアリングから除外されています。"
+        "desc": "このゲームはSteamファミリーシェアリングの対象外です。"
     },
     "in_cart": "カート内",
     "toomanyrequests": "リクエストが多すぎます",
@@ -837,7 +860,7 @@
         "re": "レユニオン",
         "ro": "ルーマニア",
         "rs": "セルビア",
-        "ru": "ロシア連邦",
+        "ru": "ロシア",
         "rw": "ルワンダ",
         "sa": "サウジアラビア",
         "sb": "ソロモン諸島",
@@ -880,7 +903,7 @@
         "uy": "ウルグアイ",
         "uz": "ウズベキスタン",
         "va": "バチカン市国",
-        "vc": "セントビンセント及びグレナディーン諸島",
+        "vc": "セントビンセント・グレナディーン諸島",
         "ve": "ベネズエラ",
         "vg": "イギリス領バージン諸島",
         "vi": "アメリカ領バージン諸島",
@@ -914,11 +937,43 @@
         "view": "VaporLensで表示",
         "show": "VaporLensを表示",
         "hide": "VaporLensを非表示",
-        "llm_note": "この概要は、第三者がLLMを使用して作成したものです。取得されるデータは事前に生成されており、データのリクエスト時にLLMは使用されません。",
+        "llm_note": "この要約は、第三者がLLMを使用して作成したものです。取得されるデータは事前に生成されており、データのリクエスト時にLLMは使用されません。",
         "learn_more": "詳細を確認/無効化"
     },
     "see_purchase_date": "購入日を表示",
     "since_date": "__date__から",
     "see_since_when_date": "開始日を表示",
-    "load_card_price": "カード価格を読み込む"
+    "load_card_price": "カード価格を読み込む",
+    "badge": {
+        "search_in_market": "マーケットで検索"
+    },
+    "market": {
+        "earned": "収入",
+        "spent": "支出",
+        "net_gain": "純利益",
+        "net_spent": "純支出",
+        "in_events": "販売__count__件",
+        "market_transactions": "マーケットの取引",
+        "load_market_stats": "マーケット統計を読み込む"
+    },
+    "profile": {
+        "bg": {
+            "override": "背景の上書き",
+            "info": "所有していないものを含め、Steamで利用可能なあらゆる背景でプロフィールの背景を上書きできます。この背景は自分にのみ表示されます。",
+            "howto": "ポイントショップやマーケットの背景には「プレビュー」ボタンが表示されます。プレビューをクリックすると、その背景を適用したプロフィールの見た目を確認でき、そのまま上書き用の背景として設定することもできます。",
+            "none": "カスタム背景なし"
+        },
+        "theme": {
+            "override": "カスタムテーマの上書き",
+            "info": "選択中のテーマをカスタムカラーで上書きできます。このテーマは自分にのみ表示されます。",
+            "none": "カスタムテーマなし",
+            "edit_in_editor": "テーマエディターで編集",
+            "editor": "テーマエディター"
+        }
+    },
+    "random_game": {
+        "play": "プレイ",
+        "another": "別のを試す"
+    },
+    "user_score_reviews": "ユーザーレビューを読む"
 }

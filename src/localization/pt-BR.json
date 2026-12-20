@@ -76,7 +76,6 @@
     "es_supporter": "Apoiador do Enhanced Steam",
     "community": "Comunidade",
     "view_badge": "Ver insígnia",
-    "purchase_total": "Total de compras:",
     "view_foil_badge": "Ver progresso da insígnia brilhante",
     "view_astats": "Ver página no AStats",
     "contribute": "Colaborar (GitHub)",
@@ -93,8 +92,6 @@
     "homepage_sidebar": "Barra lateral",
     "drop_calc": "Clique aqui para calcular a quantidade de cartas restantes",
     "price": "Preço",
-    "market_transactions": "Transações no Mercado",
-    "load_market_stats": "Carregar dados do Mercado",
     "card_drops_remaining": "__drops__ cartas para descobrir",
     "badges_drops": "Insígnias com cartas disponíveis",
     "guides": "Guias",
@@ -110,7 +107,6 @@
     "custom_style_help": "Todos os usuários do Augmented Steam verão este tema no seu perfil. Usuários que não possuem Augmented Steam não verão nenhuma alteração de tema realizada aqui.",
     "noneselected": "Nenhum selecionado / Inalterado",
     "most_drops": "Mais cartas para obter",
-    "net_gain": "Lucro final:",
     "apppage_recentupdates": "Eventos e anúncios recentes",
     "apppage_eaheader": "Caixa de informações de acesso antecipado",
     "apppage_eabanner": "Banner de discussões de acesso antecipado",
@@ -132,7 +128,6 @@
     "purchase_date": "(Comprado em __date__)",
     "custom_background_help": "Todos os usuários do Augmented Steam verão este plano de fundo no seu perfil. Usuários que não possuem Augmented Steam verão o seu plano de fundo normal.",
     "date_unlocked": "Desbloqueado em",
-    "net_spent": "Gastos finais:",
     "buy": "Comprar",
     "buy_package": "Comprar __package__",
     "more_information": "Mais informações",
@@ -316,7 +311,6 @@
         "profile": "Perfil",
         "group": "Grupo",
         "group_links": "Exibir links em grupos para:",
-        "show_languagewarning": "Exibir aviso caso esteja navegando em um idioma que não seja",
         "homepage": "Página",
         "homepage_default_tab": "Página inicial padrão",
         "homepage_default_tab_remember": "Lembrar anterior",
@@ -366,9 +360,7 @@
             "vietnamese": "Vietnamita",
             "indonesian": "Indonésio"
         },
-        "add_custom_link": "Adicionar link personalizado",
         "auto_detect": "Detectar automaticamente",
-        "add_to_waitlist": "Exibir botão \"Adicionar à lista de espera\" em páginas de aplicativos",
         "profile_steamid": "Exibir um link para ver IDs Steam",
         "settings_mngmt": {
             "import": "Importar",
@@ -379,8 +371,6 @@
         },
         "removebroadcasts": "Remover completamente qualquer transmissão ao vivo",
         "maintainers": "Mantenedores do projeto",
-        "with_help_of": "com muita ajuda dos nossos __contributors__",
-        "contributors": "maravilhosos contribuidores",
         "apppage": "Página de aplicativo",
         "exfgls": "Exibir um aviso se o aplicativo não estiver disponível no Compartilhamento de Biblioteca Steam",
         "user_notes": {
@@ -394,7 +384,6 @@
         },
         "show_custom_themes": "Exibir temas personalizados",
         "oneclickremovewl": "Pular confirmação ao remover itens",
-        "profile_pinned_bg": "Afixar o plano de fundo do perfil ao rolar a página",
         "replacecommunityhublinks": "Substituir links da Central da Comunidade por links da loja",
         "hideannouncementcomments": "Ocultar comentários em anúncios de grupos por padrão",
         "friend_activity": "Atividade dos amigos",
@@ -453,8 +442,7 @@
     },
     "wallet": {
         "custom_amount": "Adicionar quantia personalizada",
-        "custom_amount_text": "Adicione qualquer quantia acima de __minamount__",
-        "custom_giftcard": "Selecionar vale-presente personalizado de __input__"
+        "custom_amount_text": "Adicione qualquer quantia acima de __minamount__"
     },
     "wsgf": {
         "incomplete": "Incompleto",

@@ -47,7 +47,6 @@
     "lowest_price": "Giá thấp nhất hiện tại:",
     "view_badge_progress": "Xem tiến độ huy hiệu",
     "badge_progress": "Tiến trình huy hiệu",
-    "sales_total": "Tổng doanh số:",
     "view_normal_badge": "Xem tiến độ huy hiệu thường",
     "apppage_sections": "Chọn mục mà bạn muốn thấy trong trang này",
     "website": "Trang chủ",
@@ -77,7 +76,6 @@
     "es_supporter": "Hỗ trợ Enhanced Steam",
     "community": "Cộng đồng",
     "view_badge": "Xem Huy hiệu",
-    "purchase_total": "Tổng cộng mua bán:",
     "view_foil_badge": "Xem tiến độ của Huy hiệu Cao cấp",
     "view_astats": "Xem trang AStats",
     "contribute": "Đóng góp (GitHub)",
@@ -94,8 +92,6 @@
     "homepage_sidebar": "Thanh tiện ích",
     "drop_calc": "Nhấp vào đây để tính tỷ lệ rớt còn lại",
     "price": "Giá",
-    "market_transactions": "Giao dịch tại chợ",
-    "load_market_stats": "Tải thông số Chợ",
     "card_drops_remaining": "__drops__ thẻ còn có thể rớt",
     "badges_drops": "Các huy hiệu còn lượt rớt thẻ",
     "guides": "Hướng dẫn",
@@ -111,7 +107,6 @@
     "custom_style_help": "Tất cả người dùng tiện ích Augmented Steam sẽ nhìn thấy chủ đề tuỳ chỉnh này trên trang cá nhân của bạn. Những ai không dùng sẽ không thấy bất kì thay đổi nào về chủ đề ở đây.",
     "noneselected": "Không được chọn / Không thay đổi",
     "most_drops": "Số lượng rớt nhiều nhất",
-    "net_gain": "Lợi nhuận ròng:",
     "apppage_recentupdates": "Sự Kiện & Thông Báo Gần Đây",
     "apppage_eaheader": "Hộp Thông Tin Truy Cập Sớm",
     "apppage_eabanner": "Băng Rôn Thảo Luận Truy Cập Sớm",
@@ -133,7 +128,6 @@
     "purchase_date": "(Đã mua ngày __date__)",
     "custom_background_help": "Tất cả người dùng tiện ích Augmented Steam sẽ nhìn thấy hình nền tuỳ chỉnh này trên trang cá nhân của bạn. Những ai không dùng thì sẽ thấy hình nền được cài mặc định của bạn.",
     "date_unlocked": "Ngày mở khóa",
-    "net_spent": "Chi tiêu ròng:",
     "buy": "Mua",
     "buy_package": "Mua __package__",
     "more_information": "Thông tin thêm",
@@ -317,7 +311,6 @@
         "profile": "Trang cá nhân",
         "group": "Nhóm",
         "group_links": "Tùy chọn cho các liên kết đến trang bên thứ 3",
-        "show_languagewarning": "Hiển thị cảnh báo nếu đang lướt bằng ngôn ngữ khác ngoài",
         "homepage": "Trang chủ",
         "homepage_default_tab": "Tab trang chủ mặc định",
         "homepage_default_tab_remember": "Ghi nhớ trang trước đó",
@@ -367,9 +360,7 @@
             "vietnamese": "Tiếng Việt",
             "indonesian": "Tiếng Indonesia"
         },
-        "add_custom_link": "Thêm liên kết tự đặt",
         "auto_detect": "Tự động nhận diện",
-        "add_to_waitlist": "Hiển thị menu thả xuống \"Thêm vào Danh sách chờ\" trên trang ứng dụng",
         "profile_steamid": "Hiển thị liên kết để xem SteamID trên hồ sơ",
         "settings_mngmt": {
             "import": "Nhập",
@@ -380,8 +371,6 @@
         },
         "removebroadcasts": "Hoàn toàn loại bỏ phát sóng trực tiếp bất kỳ",
         "maintainers": "Người duy trì Dự án",
-        "with_help_of": "cùng với rất nhiều sự giúp đỡ bởi những __contributors__ của chúng tôi",
-        "contributors": "người đóng góp tuyệt vời",
         "apppage": "Trang ứng dụng",
         "exfgls": "Hiển thị chú ý nếu ứng dụng bị loại trừ khỏi Chia sẻ Gia đình",
         "user_notes": {
@@ -395,7 +384,6 @@
         },
         "show_custom_themes": "Hiển thị chủ đề tuỳ chỉnh",
         "oneclickremovewl": "Bỏ qua xác nhận khi loại bỏ vật phẩm khỏi danh sách ước",
-        "profile_pinned_bg": "Ghim vị trí nền trang cá nhân khi đang cuộn",
         "replacecommunityhublinks": "Thay thế liên kết trung tâm cộng đồng với liên kết trang cửa hàng",
         "hideannouncementcomments": "Mặc định ẩn bình luận dưới mọi thông báo nhóm",
         "friend_activity": "Hoạt động Bạn bè",
@@ -457,8 +445,7 @@
     },
     "wallet": {
         "custom_amount": "Thêm số tiền tự đặt:",
-        "custom_amount_text": "Số tiền bất kì hơn __minamount__",
-        "custom_giftcard": "Chọn Thẻ Quà Tặng Tùy Chọn giá __input__"
+        "custom_amount_text": "Số tiền bất kì hơn __minamount__"
     },
     "wsgf": {
         "incomplete": "Chưa hoàn thiện",
@@ -921,5 +908,6 @@
     "see_purchase_date": "Xem ngày mua hàng",
     "since_date": "từ __date__",
     "see_since_when_date": "xem từ lúc nào",
-    "load_card_price": "Tải giá của thẻ"
+    "load_card_price": "Tải giá của thẻ",
+    "user_score_reviews": "Đọc Đánh giá của Người dùng"
 }
