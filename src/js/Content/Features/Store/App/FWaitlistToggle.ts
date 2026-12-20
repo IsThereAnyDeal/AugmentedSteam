@@ -38,7 +38,7 @@ export default class FWaitlistToggle extends Feature<CApp> {
         }
 
         // queueBtnFollow
-        const followButton = parent.querySelector("#queueBtnFollow");
+        const followButton = parent.querySelector("#queueBtnFollow,#ignoreBtn,#shareBtn");
         if (!followButton) {
             throw new MountTargetError();
         }
