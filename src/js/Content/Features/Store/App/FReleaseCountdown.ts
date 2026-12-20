@@ -2,7 +2,6 @@ import type CApp from "@Content/Features/Store/App/CApp";
 import Feature from "@Content/Modules/Context/Feature";
 import ServiceFactory from "@Protobufs/ServiceFactory";
 import {DateTime} from "luxon";
-import {MountTargetError} from "@Core/Errors/Errors";
 import Settings from "@Core/Storage/Settings.svelte";
 
 /**
@@ -17,7 +16,8 @@ export default class FReleaseCountdown extends Feature<CApp> {
     override async apply(): Promise<void> {
         const comingSoon: HTMLElement|null = document.querySelector<HTMLDivElement>(".game_area_comingsoon");
         if (!comingSoon) {
-            throw new MountTargetError();
+            this.message("No release countdown found");
+            return;
         }
 
         const service = ServiceFactory.StoreBrowseService(this.context.user);

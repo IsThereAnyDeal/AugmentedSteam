@@ -18,7 +18,8 @@ export default class FReviewToggleButton extends Feature<CApp> {
     override async apply(): Promise<void> {
         const reviewForm = document.querySelector("#review_create");
         if (!reviewForm) {
-            throw new MountTargetError();
+            this.message("No review form found");
+            return;
         }
 
         const target = reviewForm.querySelector("h2");
