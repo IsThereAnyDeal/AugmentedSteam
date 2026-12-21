@@ -2,6 +2,7 @@
   Hotfix release
   - fix highlights priority
   - tweak custom URL pattern handling
+  - fixed default Twitch custom link preset (you may need to update the link yourself in the settings)
 
 6.0.1: |
   Hotfix release
