@@ -29,7 +29,9 @@
             ? [
                 ["NAME", data.appName],
                 ["SLUG-", slugify(data.appName, "-")],
-                ["SLUG_", slugify(data.appName, "_")]
+                ["SLUG_", slugify(data.appName, "_")],
+                ["slug-", slugify(data.appName, "-").toLocaleLowerCase()],
+                ["slug_", slugify(data.appName, "_").toLocaleLowerCase()]
             ]
             : [])
     ]));

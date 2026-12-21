@@ -49,7 +49,7 @@ export function getCustomLinkPreset(key: CustomLinkPreset): TCustomLink|null {
         case CustomLinkPreset.Twitch:
             return {
                 name: "Twitch",
-                url: "https://www.twitch.tv/directory/game/[SLUG-]",
+                url: "https://www.twitch.tv/directory/category/[slug-]",
                 icon: "extension://img/links/twitch.png",
             };
         case CustomLinkPreset.YouTube:

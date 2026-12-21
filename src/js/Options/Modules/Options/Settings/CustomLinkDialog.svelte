@@ -68,6 +68,8 @@
                     <li>[NAME]</li>
                     <li>[SLUG-]</li>
                     <li>[SLUG_]</li>
+                    <li>[slug-]</li>
+                    <li>[slug_]</li>
                 {:else if type === "community"}
                     <li>[USER_ID]</li>
                 {/if}
