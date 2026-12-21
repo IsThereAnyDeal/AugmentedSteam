@@ -28,7 +28,6 @@
         ...(data.appName
             ? [
                 ["NAME", data.appName],
-                ["NAME%", encodeURIComponent(data.appName)],
                 ["SLUG-", slugify(data.appName, "-")],
                 ["SLUG_", slugify(data.appName, "_")]
             ]
