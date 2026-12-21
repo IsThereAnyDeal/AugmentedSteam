@@ -1,3 +1,8 @@
+6.0.2: |
+  Hotfix release
+  - fix highlights priority
+  - tweak custom URL pattern handling
+
 6.0.1: |
   Hotfix release
   - fix Context menu stopped working after some time
