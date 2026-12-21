@@ -6,10 +6,17 @@ export default class UrlUtils {
             url = `https://${url}`;
         }
 
-        for (const [pattern, replacement] of Object.entries(data)) {
-            url = url.replace(`[${pattern}]`, encodeURIComponent(replacement));
+        let parsed = URL.parse(url);
+        if (!parsed) {
+            return null;
         }
 
-        return URL.parse(url)?.toString() ?? null;
+        for (const [pattern, replacement] of Object.entries(data)) {
+            parsed.pathname = parsed.pathname.replace(`[${pattern}]`, replacement);
+            parsed.search = parsed.search.replace(`[${pattern}]`, encodeURIComponent(replacement));
+            parsed.hash = parsed.hash.replace(`[${pattern}]`, encodeURIComponent(replacement));
+        }
+
+        return parsed.toString() ?? null;
     }
 }
