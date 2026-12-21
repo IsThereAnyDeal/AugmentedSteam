@@ -15,6 +15,7 @@
         onprimary?: () => void,
         onsecondary?: () => void,
         oncancel?: () => void,
+        onbackdropclick?: () => void,
         children?: Snippet;
     }
 
@@ -26,6 +27,7 @@
         onprimary = () => {},
         onsecondary = () => {},
         oncancel = () => {},
+        onbackdropclick,
         children
     }: Props = $props();
 
@@ -50,7 +52,7 @@
 
 
 <div class="container">
-    <div class="bg" in:fade={{duration: 200}}></div>
+    <div class="bg" role="presentation" onclick={onbackdropclick} in:fade={{duration: 200}}></div>
     <div class="modal">
         <div class="top-bar"></div>
         <div>

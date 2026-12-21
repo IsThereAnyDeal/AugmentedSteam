@@ -61,7 +61,7 @@ export default class FITADPrices extends Feature<Context> {
             return;
         }
 
-        prices
+        return prices
             .load({
                 subs: subs,
                 bundles: bundles

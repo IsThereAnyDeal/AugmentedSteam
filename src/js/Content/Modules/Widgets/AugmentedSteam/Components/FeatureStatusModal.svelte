@@ -24,7 +24,7 @@
 </script>
 
 
-<Modal title="Status" showClose oncancel={onclose}>
+<Modal title="Status" showClose oncancel={onclose} onbackdropclick={onclose}>
     <ul>
         {#each features as feature}
             <li class={{
