@@ -42,10 +42,10 @@ export default class FSearchFilters extends Feature<CSearch> {
 
         this.context.onMutation.subscribe(() => this.#filter(), true);
 
-        // Allow user to autocollapse the added category block just like any other
+        // Honor the stored collapse preference unless a filter is already active.
         DOMHelper.insertScript("scriptlets/Store/Search/addCollapseHandlers.js", {
             collapseName,
-            shouldCollapse: false
+            shouldCollapse: this.#filters.size === 0
         });
     }
 
