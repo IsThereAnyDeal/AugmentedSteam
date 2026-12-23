@@ -213,6 +213,13 @@ export default class SteamStoreApi extends Api implements MessageHandlerInterfac
 
         const {rgOwnedApps, rgOwnedPackages, rgIgnoredApps, rgWishlist, rgFollowedApps} = store;
 
+        // Without a store session, Steam still responds successfully, but with empty guest data.
+        // Signed in accounts always own at least package 0, so keep the cached data otherwise.
+        if (rgOwnedPackages.length === 0) {
+            await IndexedDB.setStoreExpiry("dynamicStore", 5*60);
+            return;
+        }
+
         let ignored: number[] = [];
         let ignoredOwnedElsewhere: number[] = [];
 
