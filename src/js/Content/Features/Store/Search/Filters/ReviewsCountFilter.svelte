@@ -23,7 +23,7 @@
         }
 
         if (!row.dataset.asReviewCount) {
-            let reviewCount = -1;
+            let reviewCount = 0;
 
             const reviewsNode = row.querySelector<HTMLElement>(".search_review_summary");
             if (reviewsNode) {
@@ -37,8 +37,7 @@
         }
 
         const count = Number(row.dataset.asReviewCount);
-        return count === -1
-            || ((minValue === null || minValue <= count) && (maxValue === null || count <= maxValue));
+        return (minValue === null || minValue <= count) && (maxValue === null || count <= maxValue);
     }
 
     function onchange(): void {

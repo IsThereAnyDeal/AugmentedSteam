@@ -42,7 +42,7 @@
         }
 
         const score = Number(row.dataset.asReviewPercentage);
-        return score === -1 || (minValue <= score && score <= maxValue);
+        return score !== -1 && minValue <= score && score <= maxValue;
     }
 
     function onchange(): void {
