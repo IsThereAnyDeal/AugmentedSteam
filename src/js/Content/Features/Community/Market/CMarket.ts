@@ -64,8 +64,10 @@ export default class CMarket extends Context {
     }
 
     async #fetchItemDescription(appid: number, marketHash: string): Promise<TCEconItem_Description|null> {
+        // marketHash comes from the page url, so it's still percent-encoded
+        const query = JSON.stringify([appid, decodeURIComponent(marketHash)]);
         const response = await RequestData.getJson<{data: TCEconItem_Description}>(
-            `https://steamcommunity.com/market/actions?q=QueryDescription&qp=[${appid},"${marketHash}"]`
+            `https://steamcommunity.com/market/actions?q=QueryDescription&qp=${encodeURIComponent(query)}`
         );
         return response?.data ?? null;
     }
