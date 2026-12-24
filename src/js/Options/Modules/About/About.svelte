@@ -43,6 +43,7 @@
         __website,
     } from "@Strings/_strings";
     import LocaleLegacyCredits from "./LocaleLegacyCredits";
+    import Info from "@Core/Info";
     import Localization, {L} from "@Core/Localization/Localization";
     import DOMPurify from "dompurify";
     import Config from "config";
@@ -109,6 +110,7 @@
 
 <div>
     <Section title={L(__about)} {sidebar} {observer} id="about">
+        <p class="about__version">v{Info.version}</p>
         <p>{L(__options_aboutDesc)}</p>
         <p>{@html DOMPurify.sanitize(L(__options_aboutDescLinks, {
                 website: `<a href="${Config.PublicHost}">${L(__website).toLowerCase()}</a>`,
@@ -191,6 +193,9 @@
         padding: 0;
     }
 
+    .about__version {
+        color: var(--text-sub);
+    }
     .lang {
         margin-top: 30px;
     }
