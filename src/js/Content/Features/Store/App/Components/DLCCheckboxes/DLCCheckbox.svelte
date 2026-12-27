@@ -1,4 +1,5 @@
 <script lang="ts">
+    import {on} from "svelte/events";
     import SubId from "@Content/Modules/GameId/SubId";
     import {selectedDlcs} from "@Content/Features/Store/App/Components/DLCCheckboxes/DLCStores.svelte.js";
 
@@ -8,22 +9,20 @@
 
     let { subid }: Props = $props();
 
-    function onclick(e: Event): void {
-        e.stopPropagation();
-
-        if (selectedDlcs.has(subid.number)) {
-            selectedDlcs.delete(subid.number);
-        } else {
+    function onchange(e: Event & {currentTarget: HTMLInputElement}): void {
+        if (e.currentTarget.checked) {
             selectedDlcs.add(subid.number);
+        } else {
+            selectedDlcs.delete(subid.number);
         }
     }
 </script>
 
 
 <div>
-    <!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_click_events_have_key_events -->
-    <label {onclick}>
-        <input type="checkbox" checked={selectedDlcs.has(subid.number)} />
+    <!-- Stop clicks here before they reach Steam's row handler or Svelte's delegation root. -->
+    <label {@attach label => on(label, "click", event => event.stopPropagation())}>
+        <input type="checkbox" checked={selectedDlcs.has(subid.number)} {onchange} />
     </label>
 </div>
 
