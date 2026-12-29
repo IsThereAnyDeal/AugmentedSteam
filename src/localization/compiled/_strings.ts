@@ -445,6 +445,7 @@ export const __options_storeGeneralThirdparty = "options_storeGeneralThirdparty"
 export const __options_purchaseDates = "options_purchaseDates";
 export const __options_showBadgeProgress = "options_showBadgeProgress";
 export const __options_showSteampeek = "options_showSteampeek";
+export const __options_steampeekReleasedOnly = "options_steampeekReleasedOnly";
 export const __options_showVaporlensSummary = "options_showVaporlensSummary";
 export const __options_showWishlistLink = "options_showWishlistLink";
 export const __options_showWishlistCount = "options_showWishlistCount";

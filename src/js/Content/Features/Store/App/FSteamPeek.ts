@@ -23,7 +23,8 @@ export default class FSteamPeek extends Feature<CApp> {
             props: {
                 user: this.context.user,
                 language: this.context.language?.name ?? "english",
-                appid: this.context.appid
+                appid: this.context.appid,
+                releasedOnly: Settings.steampeek_released_only
             }
         });
     }
