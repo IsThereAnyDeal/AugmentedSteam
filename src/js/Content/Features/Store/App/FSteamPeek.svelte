@@ -92,7 +92,7 @@
         <section id="steampeek">
             <header>
                 <div>SteamPeek</div>
-                <ViewOnButton href="https://steampeek.hu/?appid={appid}">{L(__moreOnSteampeek)}</ViewOnButton>
+                <ViewOnButton href="https://steampeek.hu/?appid={appid}{releasedOnly ? '&unreleased=false' : ''}">{L(__moreOnSteampeek)}</ViewOnButton>
             </header>
 
             <ul>
