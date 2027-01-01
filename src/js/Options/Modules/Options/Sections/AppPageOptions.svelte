@@ -22,6 +22,7 @@
         __options_showYoutubegameplay,
         __options_showYoutubereviews,
         __options_steamdb,
+        __options_steampeekReleasedOnly,
         __options_storeGeneralThirdparty,
         __options_storeSteamcards,
         __options_supportinfo,
@@ -33,6 +34,7 @@
     import Settings from "@Core/Storage/Settings.svelte.js";
     import OptionGroup from "../Components/OptionGroup.svelte";
     import Section from "../Components/Section.svelte";
+    import SubOptions from "../Components/SubOptions.svelte";
     import Toggle from "../Components/Toggle.svelte";
     import CustomLinks from "../Settings/CustomLinks.svelte";
     import Sidebar from "@Options/Modules/Sidebar.svelte";
@@ -74,6 +76,11 @@
 
     <OptionGroup>
         <Toggle bind:value={Settings.show_steampeek}>{L(__options_showSteampeek)}</Toggle>
+        {#if Settings.show_steampeek}
+            <SubOptions>
+                <Toggle bind:value={Settings.steampeek_released_only}>{L(__options_steampeekReleasedOnly)}</Toggle>
+            </SubOptions>
+        {/if}
     </OptionGroup>
 
     <OptionGroup>

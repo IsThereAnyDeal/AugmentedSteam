@@ -41,7 +41,8 @@ export default class AugmentedSteamApi extends Api implements MessageHandlerInte
     }
 
     private fetchSteamPeek(appid: number): Promise<TSimilarResponse> {
-        const url = this.getUrl(`similar/${appid}/v2`, {count: 15});
+        // 36 is the most the API returns; we need spare results in case unreleased games are filtered out
+        const url = this.getUrl(`similar/${appid}/v2`, {count: 36});
         return this.fetchJson(url);
     }
 

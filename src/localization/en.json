@@ -499,6 +499,7 @@
         "purchase_dates": "Show purchase date",
         "show_badge_progress": "Show badge progress",
         "show_steampeek": "Show similar games by SteamPeek",
+        "steampeek_released_only": "... only show released games",
         "show_vaporlens_summary": "Show VaporLens summary",
         "show_wishlist_link": "Show a wishlist link on the right-hand column",
         "show_wishlist_count": "Show the number of wishlisted items",

@@ -9,6 +9,8 @@
     import type {TSimilarResponse} from "@Background/Modules/AugmentedSteam/_types";
     import ViewOnButton from "@Content/Steam/ViewOnButton.svelte";
 
+    const MaxGames = 8;
+
     type TSimilarGames = Array<{
         appid: number,
         title: string,
@@ -20,9 +22,10 @@
         user: UserInterface;
         language: string;
         appid: number;
+        releasedOnly: boolean;
     }
 
-    let { user, language, appid }: Props = $props();
+    let { user, language, appid, releasedOnly }: Props = $props();
 
     let promise: Promise<TSimilarGames> = $state(new Promise(() => {}));
 
@@ -30,14 +33,16 @@
         promise = (async () => {
             let steampeek: TSimilarResponse|null = await SessionCacheApiFacade.get<TSimilarResponse>("steampeek", String(appid));
             if (!steampeek) {
-                const response = await AugmentedSteamApiFacade.fetchSteamPeek(appid);
-                steampeek = response.slice(0, 8);
+                steampeek = await AugmentedSteamApiFacade.fetchSteamPeek(appid);
                 SessionCacheApiFacade.set("steampeek", String(appid), steampeek);
             }
 
             if (steampeek.length === 0) {
                 return [];
             }
+
+            // Release status is only known after querying Steam, so when filtering we have to query all candidates
+            const candidates = releasedOnly ? steampeek : steampeek.slice(0, MaxGames);
 
             const steamResponse = await ServiceFactory.StoreBrowseService(user).getItems({
                 context: {
@@ -47,8 +52,9 @@
                 dataRequest: {
                     includeBasicInfo: false,
                     includeAssets: true,
+                    includeRelease: releasedOnly,
                 },
-                ids: steampeek.map(item => { return {
+                ids: candidates.map(item => { return {
                     appid: item.appid
                 }})
             });
@@ -57,12 +63,17 @@
                 steamResponse.storeItems.map(item => {
                     return [item.appid, {
                         asset: item.assets?.header ?? null,
-                        purchase: item.bestPurchaseOption?.formattedFinalPrice ?? null
+                        purchase: item.bestPurchaseOption?.formattedFinalPrice ?? null,
+                        isReleased: item.release ? !item.release.isComingSoon : false
                     }]
                 })
             );
 
-            return steampeek.map(item => {
+            const games = releasedOnly
+                ? candidates.filter(item => steamMap.get(item.appid)?.isReleased).slice(0, MaxGames)
+                : candidates;
+
+            return games.map(item => {
                 const steam = steamMap.get(item.appid);
                 return {
                     appid: item.appid,
@@ -81,7 +92,7 @@
         <section id="steampeek">
             <header>
                 <div>SteamPeek</div>
-                <ViewOnButton href="https://steampeek.hu/?appid={appid}">{L(__moreOnSteampeek)}</ViewOnButton>
+                <ViewOnButton href="https://steampeek.hu/?appid={appid}{releasedOnly ? '&unreleased=false' : ''}">{L(__moreOnSteampeek)}</ViewOnButton>
             </header>
 
             <ul>
