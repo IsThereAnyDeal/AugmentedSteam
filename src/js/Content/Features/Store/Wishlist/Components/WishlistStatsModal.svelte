@@ -97,7 +97,7 @@
 
 {#key stats.hiddenApps}
     {#if isHiddenOpen && stats.hiddenApps && stats.hiddenApps.length > 0}
-        <Modal title="Hidden apps" showClose oncancel={() => isHiddenOpen = false}>
+        <Modal title={L(__wl_hidden)} showClose oncancel={() => isHiddenOpen = false}>
             {#each stats.hiddenApps as app (app.id)}
                 {@const appid = app.id}
                 <div class="unlisted">
